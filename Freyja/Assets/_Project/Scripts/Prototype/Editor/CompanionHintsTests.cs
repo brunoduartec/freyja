@@ -250,6 +250,48 @@ namespace Freyja.Prototype.Tests
             }
         }
 
+        // Moradores que uma direção pode mandar procurar.
+        private static readonly string[] People =
+        {
+            "Artur", "Rosa", "Caio", "Nuno", "Rita", "Luana", "Ivo", "Mauro", "Celina", "Elisa", "Joaquim", "Tomás", "Osvaldo", "Nina", "Duda",
+            "Amélia", "Sara", "Dalva", "Inês", "Bento", "Vítor", "André"
+        };
+
+        // Aqui não há para onde apontar: ler ou comparar o que já está na bolsa ou no caderno.
+        private static readonly string[] InHand = { "Compara a folha com o que te contaram", "Tem papel na fita desse chapéu", "Dois furos, papel de maço" };
+
+        private static bool Aimed(string direction) => SpokenPlaces.First(direction) != null || SpokenPlaces.FirstPerson(direction, People) >= 0 ||
+            InHand.Any(direction.Contains);
+
+        [Test]
+        public void EveryDirectionGivesTheArmSomewhereToPoint()
+        {
+            string[] lost = Everything().Select(known => CompanionHints.For(known)).Where(hint => !hint.Quiet && !Aimed(hint.Direction.Text))
+                .Select(hint => hint.Direction.Text).Distinct().ToArray();
+            Assert.That(lost, Is.Empty);
+        }
+
+        /// <summary>Passo novo de missão cita o lugar ou a pessoa na direção, ou dá o alvo com <c>Toward</c>.</summary>
+        [Test]
+        public void EveryMissionHintGivesTheArmSomewhereToPoint()
+        {
+            var lost = new List<string>();
+            int found = 0;
+            foreach (string file in Directory.GetFiles("Assets/_Project/Scripts/Prototype/Missions", "*Mission.cs"))
+            {
+                string[] hints = File.ReadAllText(file).Split(new[] { "CompanionHints.Make(" }, StringSplitOptions.None);
+                foreach (string hint in hints.Skip(1))
+                {
+                    found++;
+                    string[] quoted = hint.Split('"');
+                    // Chave, quem fala e a direção. Com “? :”, a segunda direção vem depois e é conferida pela primeira.
+                    if (!hint.Contains(".Toward(") && !Aimed(quoted[5])) lost.Add(quoted[1] + ": " + quoted[5]);
+                }
+            }
+            Assert.Greater(found, 20);
+            Assert.That(lost, Is.Empty);
+        }
+
         [Test]
         public void AtTheMineItsOwnHintComesFirst()
         {

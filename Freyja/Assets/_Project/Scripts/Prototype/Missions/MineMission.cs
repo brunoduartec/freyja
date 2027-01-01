@@ -163,10 +163,10 @@ namespace Freyja.Prototype.Missions
         internal override CompanionHints.Hint HintFor(string lead)
         {
             if (lead != Lead || earthTaken) return null;
-            if (sided) return CompanionHints.Make("M04-ilhota", CompanionHints.Says("Breno", "O caminho do norte tá livre. A gente fica aqui fora, vigiando o sol. Difícil."));
+            if (sided) return CompanionHints.Make("M04-ilhota", CompanionHints.Says("Breno", "O caminho do norte tá livre. A gente fica aqui fora, vigiando o sol. Difícil.")).Toward(Boards);
             if (MineOpen && !Lit)
                 return HasPlan ? CompanionHints.Make("M04-luz", CompanionHints.Says("Lara", "A planta marca a alavanca da luz junto dos vagonetes. Vai devagar, gênio."),
-                        CompanionHints.Says("Breno", "Vagonete fica no trilho. Se topar com um, é ali. De preferência com a canela."))
+                        CompanionHints.Says("Breno", "Vagonete fica no trilho. Se topar com um, é ali. De preferência com a canela.")).Toward(Boards)
                     : Dialogue.Has(CrabHunt.HatId) ? CompanionHints.Make("M04-chapeu", CompanionHints.Says("Lara", "Tem papel na fita desse chapéu. Abre a bolsa e lê."),
                         CompanionHints.Says("Breno", "Chapéu de mineiro, papel de mineiro. Eu leria antes de entrar."))
                     : CompanionHints.Make("M04-escuro", CompanionHints.Says("Lara", Dialogue.CrabMission is { Called: true }
@@ -174,13 +174,13 @@ namespace Freyja.Prototype.Missions
                             : "Chapéu de mineiro? Isso é coisa do Tomás. Salão de manhã, largo depois."),
                         CompanionHints.Says("Breno", "Tá um breu aí dentro, Nilão. Mineiro nenhum trabalhava assim. Tem luz em algum canto."));
             if (MineOpen) return CompanionHints.Make("M04-mina", CompanionHints.Says("Lara", "A mina abriu. Segue os vagonetes e a placa. A gente guarda a saída. E volta, tá?"),
-                CompanionHints.Says("Breno", "Vagonete anda sozinho se o trilho deixa. Olha as setas. E sai da frente."));
+                CompanionHints.Says("Breno", "Vagonete anda sozinho se o trilho deixa. Olha as setas. E sai da frente.")).Toward(Boards);
             if (Dialogue.Has(Crowbar)) return CompanionHints.Make("M04-tabuas", CompanionHints.Says("Breno", "Com esse ferro, as tábuas da mina saem fácil. É logo abaixo da ruína, Nilão."));
             // Antes de saber da mina, o passo é ouvir Elisa.
             if (Campaign.Day < 2 && !triedBoards && !Near(Boards, 14f) && !Dialogue.HasEntry(Register) && !Dialogue.HasEntry(Date) && !Dialogue.HasEntry(Hut)) return null;
             if (Dialogue.HasEntry(Register) || !Dialogue.HasEntry(Date) || Near(Boards, 14f))
                 return CompanionHints.Make("M04-ferro", CompanionHints.Says("Lara", "A oficina em ruínas, lá na encosta, tem ferramenta. Caindo aos pedaços, tipo o Breno."),
-                    CompanionHints.Says("Breno", "Tábua pregada não sai com a mão. Eu tentei. Tem que ser com ferro."));
+                    CompanionHints.Says("Breno", "Tábua pregada não sai com a mão. Eu tentei. Tem que ser com ferro.")).Toward(Bench);
             return CompanionHints.Make("M04-registro", CompanionHints.Says("Lara", "O registro fica no armazém do cais. A Rosa lembra do dia. Falta a página, gênio."));
         }
 

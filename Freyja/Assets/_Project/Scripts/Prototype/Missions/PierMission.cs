@@ -57,7 +57,7 @@ namespace Freyja.Prototype.Missions
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : Dialogue.HasEntry(Register)
-            ? CompanionHints.Make("M07-cais", CompanionHints.Says("Lara", "O aviso expulsa. O registro diz que quem dorme a bordo não conta. Junta os dois."))
+            ? CompanionHints.Make("M07-cais", CompanionHints.Says("Lara", "O aviso expulsa. O registro diz que quem dorme a bordo não conta. Junta os dois.")).Toward(Stand + Vector3.up)
             : CompanionHints.Make("M07-livro", CompanionHints.Says("Breno", "O livro do Armazém tem as manhãs antigas. Acha uma que passou de trinta. Com café."));
 
         private void Argue()

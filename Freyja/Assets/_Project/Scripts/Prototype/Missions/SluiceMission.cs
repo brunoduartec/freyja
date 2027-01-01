@@ -147,7 +147,7 @@ namespace Freyja.Prototype.Missions
             : Wet >= 0 || !searched && !KnowsEarth ? null
             : CompanionHints.Make("M07-comportas", CompanionHints.Says("Lara", "Olha a corrente. Mexeu numa, a vizinha vai junto. Que nem fofoca."),
                 CompanionHints.Says("Breno", "É pouca água. Se dividir, não chega em lugar nenhum. Que nem pão, Nilão."),
-                CompanionHints.Says("Lara", "De manhã os dois esperam o barco no píer. A horta fica livre."));
+                CompanionHints.Says("Lara", "De manhã os dois esperam o barco no píer. A horta fica livre.")).Toward(() => leaves[1] != null ? leaves[1].position + Vector3.up * .5f : (Vector3?)null);
 
         // As comportas
 

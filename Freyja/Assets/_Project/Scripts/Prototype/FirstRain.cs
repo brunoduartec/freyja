@@ -139,7 +139,7 @@ namespace Freyja.Prototype
             }
             if (calls < Calls.Length && time >= Calls[calls].At)
             {
-                scenes.Voice.Say(Calls[calls].Speaker, Calls[calls].Text);
+                scenes.Voice.Say(Calls[calls].Speaker, Calls[calls].Text, calls < 2 ? panels.Dialogue.Spot("armazém", null) : null);
                 calls++;
             }
             if (time >= LongestRun) Clear();

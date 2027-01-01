@@ -474,7 +474,7 @@ namespace Freyja.Prototype.Missions
             : Dialogue.Has(Order) && Dialogue.Has(PhotoMission.Receipt) && !Dialogue.HasEntry(Matched)
                 ? CompanionHints.Make("M06-papel", CompanionHints.Says("Lara", "Dois furos, papel de maço. Bota um em cima do outro. Se bater, era o mesmo."))
             : (Dialogue.HasEntry(SecondMouth) || told) && !Dry(level) && Dialogue.Has(SluiceMission.Crank) && MineOpen && Board.Get<MineMission>().Lit ? CompanionHints.Make("M06-bomba", CompanionHints.Says("Breno", "A bomba tira de um trecho e joga no seguinte. Começa pela entrada. Eu torço no seco."),
-                CompanionHints.Says("Lara", "Tá vendo o risco dourado na régua? É ali que a água tem que parar. Ali, gênio."))
+                CompanionHints.Says("Lara", "Tá vendo o risco dourado na régua? É ali que a água tem que parar. Ali, gênio.")).Toward(Pump + Vector3.up * .7f)
             // Nos outros passos, Lara lê o do caderno, que já diz o que falta e onde.
             : null;
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Freyja.Audio;
 using UnityEngine;
 
@@ -119,11 +120,14 @@ namespace Freyja.Prototype.Missions
             foreach (GameObject line in lines) if (line != null) line.SetActive(false);
         }
 
+        private Vector3? NextPoint => Enumerable.Range(0, Points.Length).Where(i => rings[i].activeSelf).OrderBy(i => (Points[i] - Player.position).sqrMagnitude)
+            .Select(i => (Vector3?)(Points[i] + Vector3.up * .3f)).FirstOrDefault();
+
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : Dialogue.Has(Label)
             ? CompanionHints.Make("M05-sara", CompanionHints.Says("Lara", "A Sara dá aula com ela. Ninguém conhece melhor aquela sala. Levanta a mão antes."))
             : solved ? CompanionHints.Make("M05-sala", CompanionHints.Says("Breno", "As linhas se cruzam na escola. Vamos olhar lá dentro. Você primeiro, Nilão."))
             : CompanionHints.Make("M05-voz", CompanionHints.Says("Lara", "Fica parado num daqueles pontos e escuta. O eco chega depois e mais fraco."),
-                CompanionHints.Says("Breno", "A primeira onda é a verdadeira. O resto é parede se metendo."));
+                CompanionHints.Says("Breno", "A primeira onda é a verdadeira. O resto é parede se metendo.")).Toward(() => NextPoint);
 
         // A escuta
 

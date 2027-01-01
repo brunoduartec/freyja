@@ -147,7 +147,39 @@ namespace Freyja.Prototype
         private const float PersonInSight = 30f, AlreadyThere = 4f;
 
         /// <summary>Para onde apontar enquanto a fala é dita: o primeiro lugar citado ou, sem lugar, alguém citado que esteja à vista.</summary>
-        internal System.Func<Vector3?> Spot(string text, Transform notice)
+        internal System.Func<Vector3?> Spot(string text, Transform notice) => PlaceIn(text, notice) ?? PersonIn(text, PersonInSight);
+
+        /// <summary>Para onde apontar numa dica. Sem lugar na fala, vale o alvo do passo, depois o que a direção ou o caderno citam.</summary>
+        internal System.Func<Vector3?> Aim(CompanionHints.Hint hint, string text, Transform notice)
+        {
+            if (hint.Quiet) return Spot(text, notice);
+            string direction = hint.Direction.Text;
+            return PlaceIn(text, notice) ?? (hint.At?.Invoke() != null ? hint.At : null) ?? PlaceIn(direction, notice) ??
+                // Quem a direção manda procurar vale a qualquer distância; quem é só assunto, apenas à vista.
+                PersonIn(direction, float.PositiveInfinity) ?? PersonIn(text, PersonInSight) ?? FromLead(hint, notice);
+        }
+
+        private System.Func<Vector3?> FromLead(CompanionHints.Hint hint, Transform notice)
+        {
+            (string id, string lead) = LatestSharedLead;
+            return lead != null && Missions != null && Missions.HintFor(id)?.Key == hint.Key
+                ? PlaceIn(lead, notice) ?? PersonIn(lead, float.PositiveInfinity) : null;
+        }
+
+        /// <summary>O morador mais perto entre os que servem, ou nulo.</summary>
+        internal Vector3? Nearest(System.Predicate<string> wanted)
+        {
+            Vector3? best = null;
+            foreach (Resident one in Present(float.PositiveInfinity))
+                if (wanted(one.Name) && (best == null || (one.Anchor.position - player.position).sqrMagnitude < (best.Value - player.position).sqrMagnitude))
+                    best = one.Anchor.position;
+            return best is Vector3 there ? there + Vector3.up * 1.1f : (Vector3?)null;
+        }
+
+        private Resident[] Present(float distance) => System.Array.FindAll(residents, resident => !IsCompanion(resident) && resident.Anchor != null &&
+            resident.Anchor.gameObject.activeInHierarchy && !IsDeadResident(resident.Name) && (resident.Anchor.position - player.position).magnitude < distance);
+
+        private System.Func<Vector3?> PlaceIn(string text, Transform notice)
         {
             string place = SpokenPlaces.First(text);
             if (place != null)
@@ -161,8 +193,12 @@ namespace Freyja.Prototype
                 // Quem já está lá não precisa que apontem.
                 if (spot is Vector3 there && CompanionTrail.Flat(there - player.position).magnitude > AlreadyThere) return () => there;
             }
-            var people = System.Array.FindAll(residents, resident => !IsCompanion(resident) && resident.Anchor != null && resident.Anchor.gameObject.activeInHierarchy &&
-                !IsDeadResident(resident.Name) && (resident.Anchor.position - player.position).sqrMagnitude < PersonInSight * PersonInSight);
+            return null;
+        }
+
+        private System.Func<Vector3?> PersonIn(string text, float distance)
+        {
+            Resident[] people = Present(distance);
             int who = SpokenPlaces.FirstPerson(text, System.Array.ConvertAll(people, resident => resident.Name));
             if (who < 0) return null;
             Transform anchor = people[who].Anchor;

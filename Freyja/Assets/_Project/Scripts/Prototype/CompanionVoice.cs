@@ -333,10 +333,9 @@ namespace Freyja.Prototype
             seconds = Mathf.Clamp(1.6f + text.Length * .055f, 3f, 6f);
             if (scenes.Party == null) return;
             // O comentário da dica nem sempre cita um lugar: o braço já mostra o rumo que a direção vai dizer.
-            spot ??= panels.Dialogue.Spot(text, panels.NoticeAnchor) ??
-                (source != null && !source.Quiet ? panels.Dialogue.Spot(source.Direction.Text, panels.NoticeAnchor) : null);
-            // “Próximo passo” e “Nilo lembra” não são de ninguém: aponta quem estiver por perto.
-            string friend = name is CompanionHints.Lara or CompanionHints.Breno ? name : Near(CompanionHints.Breno) ?? Near(CompanionHints.Lara);
+            spot ??= source != null ? panels.Dialogue.Aim(source, text, panels.NoticeAnchor) : panels.Dialogue.Spot(text, panels.NoticeAnchor);
+            // “Próximo passo” e “Nilo lembra” não são de ninguém: aponta quem estiver por perto. Fala de outra pessoa, como Vítor no barco, não move os dois.
+            string friend = name is CompanionHints.Lara or CompanionHints.Breno ? name : source != null ? Near(CompanionHints.Breno) ?? Near(CompanionHints.Lara) : null;
             if (spot != null && friend != null) scenes.Party.PointOut(friend, spot, Mathf.Min(seconds, 4f));
         }
 
