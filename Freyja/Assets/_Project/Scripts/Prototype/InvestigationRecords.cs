@@ -114,65 +114,54 @@ namespace Freyja.Prototype
         private void BeginConfrontation()
         {
             pinnedEntry = selectedEntry;
-            FocusRecord(pinnedEntry);
+            focusEntry = pinnedEntry;
         }
 
         private void CompareWithAnother()
         {
-            SelectEntry(pinnedEntry);
+            SelectEntry(null);
             notebookScroll = Vector2.zero;
-            FocusRecord(pinnedEntry);
+            focusEntry = pinnedEntry;
         }
 
         private void EndConfrontation()
         {
             pinnedEntry = null;
-            if (selectedEntry != null) FocusRecord(selectedEntry);
+            focusEntry = selectedEntry;
         }
 
-        private void DrawOpenQuestion()
+        private void FocusIfAsked(NotebookEntry entry)
         {
-            (string question, string[] raisedBy) = LeadingQuestion;
-            DrawHeading(question);
-            if (PierObjective is string objective) DrawStep("Trinta e três", objective);
-            for (int i = 0; i < leads.Count; i++)
-                DrawStep(i > 0 ? null : leads.Count > 1 ? "Próximos passos" : "Próximo passo", leads[i].Text);
-            bool any = false;
-            foreach (string id in raisedBy)
-            {
-                NotebookEntry entry = notebook.Find(record => record.Id == id);
-                if (entry == null) continue;
-                if (!any) GUILayout.Space(12f);
-                any = true;
-                DrawRecord(entry, () => OpenRecord(entry), framed: true);
-            }
+            if (entry != focusEntry || Event.current.type != EventType.Repaint) return;
+            screenFocus.FocusNext();
+            focusEntry = null;
         }
 
-        private void DrawStep(string label, string text)
+        /// <summary>Linha de lista que abre no lugar, com o que se pode fazer com o registro.</summary>
+        private void DrawListed(NotebookEntry entry)
         {
-            if (label != null)
-            {
-                GUILayout.Space(8f);
-                GUILayout.Label(label, paperMeta);
-            }
-            GUILayout.Label(text, paperBody);
+            bool open = entry == selectedEntry;
+            FocusIfAsked(entry);
+            DrawRecord(entry, () => ToggleRecord(entry), open || entry == pinnedEntry, open: open);
+            if (open) DrawRecordActions(entry);
         }
 
-        /// <summary>Abre um registro citado na página da direita e leva o foco à linha dele na lista.</summary>
-        private void OpenRecord(NotebookEntry entry)
+        private void DrawRecordActions(NotebookEntry entry)
         {
-            SelectEntry(entry);
-            FocusRecord(entry);
+            // O que já foi comparado fica anotado na página.
+            foreach (NotebookEntry other in notebook)
+                if (compared.Contains(CompanionIdeas.PairKey(entry.Id, other.Id)) &&
+                    Confrontations.Verdict(entry.Id, other.Id) is var verdict && verdict != Confrontations.Nothing)
+                    GUILayout.Label($"Com “{other.Title}”: {verdict}.", paperMeta);
+            if (entry.Id == MinePlan) PaperAction("Ver a planta", OpenPlan);
+            if (pinnedEntry == null) PaperAction("Confrontar", BeginConfrontation);
         }
 
-        private void FocusRecord(NotebookEntry entry)
+        private void DrawPinned()
         {
-            if (!IsEntryVisible(entry)) return;
-            // Antes da lista vêm “Fechar”, as abas e, em Perguntas, a pergunta em aberto.
-            int option = 1 + ViewLabels.Length + (notebookView == NotebookView.Questions ? 1 : 0);
-            for (int i = notebook.Count - 1; notebook[i] != entry; i--)
-                if (IsEntryVisible(notebook[i])) option++;
-            screenFocus.Focus(option);
+            GUILayout.Space(6f);
+            GUILayout.Label($"Escolha um registro para comparar com “{pinnedEntry.Title}”.", paperMeta);
+            PaperAction("Encerrar confronto", EndConfrontation);
         }
 
         /// <summary>Ação principal da página: azul cheio, no meio.</summary>

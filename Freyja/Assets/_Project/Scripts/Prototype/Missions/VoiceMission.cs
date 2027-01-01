@@ -18,7 +18,8 @@ namespace Freyja.Prototype.Missions
         private const float CallSeconds = 1.9f, Tolerance = 32f, Ring = 1.7f;
 
         private static readonly Vector3 Plaza = new Vector3(399.5f, 7f, -4f), Source = new Vector3(412.6f, 7f, -3.2f),
-            Desk = new Vector3(415.4f, 7.98f, -1.55f), Door = new Vector3(408.6f, 9.9f, -3.2f);
+            Door = new Vector3(408.6f, 9.9f, -3.2f);
+        internal static readonly Vector3 Desk = new Vector3(415.4f, 7.98f, -1.55f);
         private static readonly Vector3[] Points = { new Vector3(401f, 7f, 2.6f), new Vector3(394f, 7f, -7.4f), new Vector3(400.5f, 7f, -10f) };
         // De que lados o eco volta em cada ponto, em graus a partir da voz.
         private static readonly float[][] Echoes = { new[] { 75f, 160f }, new[] { -80f, -150f }, new[] { -95f, 120f } };
@@ -35,10 +36,13 @@ namespace Freyja.Prototype.Missions
         internal bool Solved => solved;
         internal bool Listening => listening >= 0;
         // Da primeira chamada até a etiqueta, a dupla deixa o largo e a porta da escola.
-        internal override QuietZone? Quiet => !open && !solved || !Today || Dialogue.Has(Label) || !Near(Plaza, 20f) ? (QuietZone?)null
+        internal override QuietZone? Quiet => !open && !solved || !Today || Picked || !Near(Plaza, 20f) ? (QuietZone?)null
             : new QuietZone(Plaza, 14f, Listening);
+        // Devolvida à mesa (spec 256), ela continua contando como achada.
+        private bool Picked => Dialogue.Has(Label) || Dialogue.HasEntry(Found);
+
         // Sem a escuta, a cena ainda acontece mais tarde.
-        internal override bool Holds(string scene) => scene == Scene && !solved && !Dialogue.Has(Label) && Clock.Hour < 15f;
+        internal override bool Holds(string scene) => scene == Scene && !solved && !Picked && Clock.Hour < 15f;
 
         internal override MissionMeter? Meter => listening >= 0
             ? new MissionMeter(null, Time.time < called + CallSeconds ? "“Nilo! Me dá uma mão!”" : "Vire-se para a primeira onda e marque")
@@ -66,10 +70,10 @@ namespace Freyja.Prototype.Missions
             label.SetActive(false);
             Talk("Sara Faria", "Achei esta etiqueta riscada. A Luana costuma fazer isso?",
                 "Vamos por partes. Ela deixa cada mesa com o nome virado pra porta, pra ninguém se sentir visita. Se borra uma letra, refaz a etiqueta. Riscar o próprio nome? Nunca. Nem o Tomás faz isso, e ele risca até parede.",
-                Habit, () => Dialogue.Has(Label));
+                Habit, () => Picked);
             Talk("Sara Faria", "Os policiais entraram na sala da Luana?",
                 "Ficaram na porta. Perguntaram às crianças por três jovens. O mais alto leu os nomes das mesas em voz alta. Quando chegou no da Luana, já estava riscado.",
-                "M05_Porta", () => Campaign.Police.Present && Dialogue.Has(Label));
+                "M05_Porta", () => Campaign.Police.Present && Picked);
         }
 
         private void Pick()
@@ -83,9 +87,9 @@ namespace Freyja.Prototype.Missions
         {
             if (Campaign.Day >= 2 && !label.activeSelf && !Dialogue.HasEntry(Found)) label.SetActive(true);
             if (Dialogue.HasLead(Lead) && (Dialogue.HasEntry(Habit) || Campaign.Day > 2)) Dialogue.SetLead(Lead, null);
-            if (open && !solved && (!Today || Dialogue.Has(Label))) Close();
+            if (open && !solved && (!Today || Picked)) Close();
             Animate();
-            if (Board.Paused || Scenes.Staged || solved || !Today || Dialogue.Has(Label)) return;
+            if (Board.Paused || Scenes.Staged || solved || !Today || Picked) return;
             if (!open)
             {
                 if (Near(Plaza, 13f)) Begin();
@@ -123,7 +127,7 @@ namespace Freyja.Prototype.Missions
         private Vector3? NextPoint => Enumerable.Range(0, Points.Length).Where(i => rings[i].activeSelf).OrderBy(i => (Points[i] - Player.position).sqrMagnitude)
             .Select(i => (Vector3?)(Points[i] + Vector3.up * .3f)).FirstOrDefault();
 
-        internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : Dialogue.Has(Label)
+        internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : Picked
             ? CompanionHints.Make("M05-sara", CompanionHints.Says("Lara", "A Sara dá aula com ela. Ninguém conhece melhor aquela sala. Levanta a mão antes."))
             : solved ? CompanionHints.Make("M05-sala", CompanionHints.Says("Breno", "As linhas se cruzam na escola. Vamos olhar lá dentro. Você primeiro, Nilão."))
             : CompanionHints.Make("M05-voz", CompanionHints.Says("Lara", "Fica parado num daqueles pontos e escuta. O eco chega depois e mais fraco."),
@@ -192,7 +196,7 @@ namespace Freyja.Prototype.Missions
             if (cross.activeSelf)
             {
                 cross.transform.SetPositionAndRotation(Door + Vector3.up * (.15f * Mathf.Sin(Time.time * 3f)), Quaternion.Euler(0f, Time.time * 90f, 0f));
-                if (Dialogue.Has(Label) || Campaign.Day > 2) cross.SetActive(false);
+                if (Picked || Campaign.Day > 2) cross.SetActive(false);
             }
         }
 

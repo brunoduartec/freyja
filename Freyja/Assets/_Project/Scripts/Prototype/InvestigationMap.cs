@@ -170,7 +170,7 @@ namespace Freyja.Prototype
             if (!IslandInput.GamepadActive)
                 KeyGlyph.Draw(new Vector2(cats.xMax - 32f, cats.y + 4f), 22f, IslandInput.Button.Cats);
             PaperOption(new Rect(detail.x, bounds.yMax - 58f, 178f, 34f), "‹  Voltar ao caderno", false,
-                () => SelectNotebookView(NotebookView.Questions));
+                () => SelectNotebookView(NotebookView.Today));
         }
 
         private static void DrawInk(Rect map, Texture2D drawing)

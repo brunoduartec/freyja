@@ -216,7 +216,7 @@ namespace Freyja.Prototype
         private readonly Dictionary<int, bool> proofs = new();
         // Na ordem das mortes, para a última página.
         private readonly List<string> lostNames = new();
-        private string Reckoning => Campaign.Reckoning(proofs, lostNames, reasons, admitted, panels.Dialogue.KnowsKiller);
+        private string Reckoning => Campaign.Reckoning(proofs, lostNames, reasons, admitted, panels.Dialogue.KnowsKiller) + panels.Dialogue.IslandUnderstood;
 
         internal bool Deliver(string resident, IEnumerable<(string Source, string Id)> pointed = null)
         {

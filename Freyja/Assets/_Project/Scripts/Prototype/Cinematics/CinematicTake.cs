@@ -170,6 +170,9 @@ namespace Freyja.Prototype.Cinematics
             }
         }
 
+        /// <summary>Mais um objeto de cena, posto por quem chama: sai junto com os outros.</summary>
+        internal void Furnish(GameObject thing) => props.Add(thing);
+
         public CinematicActor Actor(string role) => actors.TryGetValue(role, out CinematicActor actor) ? actor : null;
 
         /// <summary>O papel entra sem o que carregaria.</summary>

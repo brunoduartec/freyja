@@ -1,6 +1,6 @@
 # 256 · Procurar, mexer e fazer
 
-*31/12/2026 · Etapa 1 aprovada ("Pode seguir") e feita no 3D do navegador, aguardando avaliação do Bruno. Etapas 2 a 5 esperam essa avaliação. Pedidos do Bruno: "transformar o jogo trazendo mais essa ideia que o life is strange trás de pesquisar por items e fazer coisas além de so falar" e "como guiar o jogador pra não ficar muito perdido". Análise e fontes: [documento](https://claude.ai/artifact/KR5tjKT9h5S66LcjJBtnkL).*
+*31/12/2026 · Aprovada inteira em 01/01/2027 ("Implemente e implante tudo no unity e mande pra main"). Etapa 1 no 3D do navegador; etapas 2 a 5 no Unity por código, sem abrir o Unity 6. Pedidos do Bruno: "transformar o jogo trazendo mais essa ideia que o life is strange trás de pesquisar por items e fazer coisas além de so falar" e "como guiar o jogador pra não ficar muito perdido". Análise e fontes: [documento](https://claude.ai/artifact/KR5tjKT9h5S66LcjJBtnkL).*
 
 Nilo descobre com as mãos e conversa para entender o que achou. Hoje, 18 dos 23 registros que provam quem está possuído vêm de conversa, e as missões têm ação que quase nunca ajuda a investigar (leitura do código, sem jogar).
 
@@ -47,3 +47,5 @@ No Dia 1, o objeto é o mesmo em toda partida. No inocente, mostra o segredo del
 - A cura do Dia 1 cabe em metade do dia. O roteiro automático chega ao fim nas quatro partidas.
 
 **Fora:** voltar no tempo, caça a itens espalhados, sorteio nos Dias 2 e 3. **Limite:** compilar e ver no jogo depende do Unity 6 no Codex ou no Mac.
+
+**O que mudou ao fazer:** sem soltar a galinha nem puxar a lona (mexeriam na rotina de Rita e num objeto que só existe em cena); o sino da igreja chama a dupla no Dia 2. A casa sem pista não foi trancada: os objetos de pista é que só existem no dia deles.

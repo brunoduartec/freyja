@@ -152,4 +152,20 @@ Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
 5. **Pulo:** pular logo ao sair de um degrau e apertar pouco antes de pousar. Um aperto, um pulo; nenhum depois de fechar uma conversa.
 6. **Partes soltas:** Rosa, Dalva, Elisa e Joana andando (saia sem rasgar nem atravessar demais as pernas), cabelo de Lara e mochila de Nilo correndo. Contorno de interação e cenas sem mudança. Anotar o custo no Profiler com o largo cheio.
 
+## 16. Procurar, mexer e fazer, caderno novo e escolhas (spec 256, 01/01)
+
+Tudo por código e modelos novos em `Resources/Missions`. Nada disso rodou no Unity 6.
+
+1. Importar, conferir o Console e rodar o EditMode inteiro.
+2. **Objetos no lugar:** entrar nas casas de Artur, Pires, Nogueira, Batista, Amélia Faria, Neves e Seixas e ver se algum objeto flutua, afunda ou atravessa outro. Posições em `HouseSearch.Finds.cs`.
+3. **Olhar de perto:** boné, agulha de osso, relógio e baú, com teclado, controle e mouse. A câmera não entra na parede, o objeto volta ao lugar e o botão não disputa com conversa nem porta.
+4. **Com as mãos:** tiras de Artur, fio da rede, folhas de Nuno, caderno de Rita, só com teclado e só com controle. Repetir com cada um dos quatro possuído: o mesmo objeto mostra a repetição.
+5. **Prova:** acusar com duas conversas (Lara reclama e a cura vale como palpite) e com uma coisa e uma fala (vale como prova).
+6. **Ser pego:** mexer nos papéis com Artur dentro de casa. Ele reclama, passa um quarto de hora e lembra na conversa seguinte.
+7. **Dia 2:** quadro e globo só de dentro da sala, caderno no quarto de Luana, gaveta de Sara, martelo na escada do largo. Tocar o sino: a dupla sobe à igreja por uma hora.
+8. **Dia 3:** mala no cais depois da cena, degrau solto, berço, caixas de Mauro.
+9. **Caderno:** abas Hoje, Pessoas, Ilha e Mapa, com teclado e controle; preencher uma pergunta da Ilha e ver a frase na última página.
+10. **Escolhas e festa:** rede de Celina, etiqueta de Luana, tira de Ivo; no dia seguinte alguém comenta. Na mesa da festa, os objetos assentam no tampo sem atravessar pratos nem mãos.
+11. Guardar e continuar com objetos vistos, escolhas feitas e perguntas preenchidas. Rodar o roteiro automático nas quatro partidas com cura.
+
 *Depois do passo 7, atualizar `tasks.md` da 245, da 252 e da 253 e `NOTES.md`.*

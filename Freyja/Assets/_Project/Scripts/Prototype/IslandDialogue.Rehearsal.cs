@@ -65,7 +65,7 @@ namespace Freyja.Prototype
         {
             if (!OpenNotebook()) yield break;
             yield return new WaitForSecondsRealtime(NotebookOpeningSeconds + .2f);
-            SelectNotebookView(NotebookView.Hypotheses);
+            SelectNotebookView(NotebookView.Today);
             yield return null;
             if (CanAccuse && AccusableFaces().Exists(face => face.Name == name) && FindEntry(first) != null && FindEntry(second) != null)
             {

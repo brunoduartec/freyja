@@ -106,12 +106,14 @@ namespace Freyja.Prototype.Tests
             Assert.That(back.All, Is.Empty);
         }
 
-        [TestCase("dalva caio", "None")]
+        [TestCase("dalva fio", "None")]
+        [TestCase("dalva caio", "OnlyTalk")]
+        [TestCase("fio rede", "OnlyThings")]
         [TestCase("dalva dalva2", "SameMouth")]
         [TestCase("dalva rosa", "OwnWords")]
         [TestCase("dalva mar", "OffTopic")]
         [TestCase("dalva", "TooFew")]
-        [TestCase("mar dalva caio", "None")]
+        [TestCase("mar dalva caio fio", "None")]
         public void FriendsFindTheSameFlawWhoeverIsPossessed(string names, string expected)
         {
             var all = new Dictionary<string, Accusations.Piece>
@@ -120,6 +122,8 @@ namespace Freyja.Prototype.Tests
                 ["caio"] = new("CaioOnRosa", Caio, "A mãe não dormiu.", true),
                 ["dalva2"] = new("x", Dalva, "Rosa de novo.", true),
                 ["rosa"] = new("x", Rosa, "Rosa diz que está bem.", true),
+                ["fio"] = new("RosaFio", "Rede no chão", "Um nó.", false),
+                ["rede"] = new("x", "Outra rede", "A rede de Rosa.", false),
                 ["mar"] = new("x", Caio, "O mar está rosado.", true),
             };
             var pieces = new List<Accusations.Piece>();

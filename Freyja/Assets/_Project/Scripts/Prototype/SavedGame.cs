@@ -96,6 +96,8 @@ namespace Freyja.Prototype
         public List<string> Asked = new(), NamedPlaces = new(), VisitedPlaces = new();
         public string Hypothesis = string.Empty, Pinned = string.Empty;
         public List<Accusation> Accusations = new();
+        // Lacunas da aba Ilha: Who é a frase, Text as palavras.
+        public List<Said> Answers = new();
         public int DrawingDay = -1;
         public bool MissionStarted;
 

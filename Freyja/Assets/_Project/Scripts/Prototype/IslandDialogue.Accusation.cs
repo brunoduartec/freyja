@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Freyja.Prototype
 {
-    // Página “Hipóteses”: um rosto e duas peças do caderno viram a acusação do dia (spec 254).
+    // Acusação, aberta de Hoje ou de Pessoas: um rosto e duas peças do caderno viram a acusação do dia (spec 254).
     public sealed partial class IslandDialogue
     {
         private enum AccusationStep { None, Person, Pieces }
@@ -51,6 +51,13 @@ namespace Freyja.Prototype
             TurnAccusationPage();
         }
 
+        /// <summary>Da página da pessoa: o rosto já está escolhido, faltam as peças.</summary>
+        private void AccuseFace(string name)
+        {
+            BeginAccusation();
+            ChooseAccused(name);
+        }
+
         private void ChooseAccused(string name)
         {
             // Outra pessoa, outras peças.
@@ -85,7 +92,7 @@ namespace Freyja.Prototype
         {
             CancelAccusation();
             notebookScroll = detailScroll = Vector2.zero;
-            screenFocus.Focus(1 + (int)NotebookView.Hypotheses);
+            screenFocus.Focus(1 + (int)notebookView);
         }
 
         private void CancelAccusation()
@@ -157,7 +164,7 @@ namespace Freyja.Prototype
             GUILayout.Space(14f);
             GUILayout.BeginVertical();
             GUILayout.Label(accused, paperHeading);
-            GUILayout.Label(ready ? "Duas peças escolhidas." : accusationPieces.Count == 0 ? "Escolha duas peças." : "Falta uma peça.", paperMeta);
+            GUILayout.Label(ready ? "Duas peças escolhidas." : accusationPieces.Count == 0 ? "Escolha duas peças: uma coisa que você achou e uma fala." : "Falta uma peça.", paperMeta);
             GUILayout.EndVertical();
             GUILayout.EndHorizontal();
             GUILayout.Space(8f);

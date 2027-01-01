@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Freyja.Prototype
 {
-    // Página “Rostos” do caderno: retrato, nome, uma anotação do Nilo e onde achar a pessoa de novo.
+    // Aba “Pessoas”: retrato, uma anotação do Nilo, onde achar, o que se diz da pessoa e o que ela disse.
     public sealed partial class IslandDialogue
     {
         private const int FaceColumns = 4;
@@ -44,7 +44,7 @@ namespace Freyja.Prototype
         private void DrawFaceList(Rect bounds)
         {
             GUILayout.BeginArea(bounds);
-            DrawHeading("Rostos");
+            DrawHeading("Pessoas");
             notebookScroll = GUILayout.BeginScrollView(notebookScroll);
             if (faces.All.Count == 0)
                 GUILayout.Label("Nenhum rosto anotado. Quem conversar com Nilo aparece aqui.", paperBody);
@@ -84,13 +84,11 @@ namespace Freyja.Prototype
 
             GUILayout.BeginArea(bounds);
             GUILayout.BeginHorizontal();
-            DrawPortrait(GUILayoutUtility.GetRect(LargeFaceSize.x, LargeFaceSize.y, GUILayout.ExpandWidth(false)), face.Name);
+            DrawPortrait(GUILayoutUtility.GetRect(72f, 80f, GUILayout.ExpandWidth(false)), face.Name);
             GUILayout.Space(12f);
             GUILayout.BeginVertical();
             GUILayout.Label(face.Name, paperHeading);
-            GUILayout.Space(4f);
-            GUILayout.Label("Última conversa", paperMeta);
-            GUILayout.Label(face.Place, paperMeta);
+            GUILayout.Label("Última conversa: " + face.Place, paperMeta);
             GUILayout.Label(face.Time, paperMeta);
             if (TrustIn(face.Name) is HouseTrust trust) GUILayout.Label($"{HouseAccess.HomeOf(face.Name)}: {HouseTrusts.Word(trust)}", paperMeta);
             GUILayout.EndVertical();
@@ -99,25 +97,47 @@ namespace Freyja.Prototype
 
             detailScroll = GUILayout.BeginScrollView(detailScroll);
             if (KnownFaces.Notes.TryGetValue(face.Name, out string note)) GUILayout.Label(note, paperBody);
-            foreach (NotebookEntry entry in notebook)
-            {
-                // A fonte pode ser a pessoa ou algo dela, como “Manga de Ivo Batista”.
-                if (!entry.Source.Contains(face.Name)) continue;
-                GUILayout.Space(10f);
-                DrawRecord(entry, null, framed: true, open: true);
-            }
+            bool about = DrawRecordsOf("O que se diz de " + face.FirstName, entry =>
+                Accusations.About(face.Name, entry.Id, entry.Source, entry.Content, entry.Kind == EntryKind.Depoimento));
+            bool said = DrawRecordsOf("O que " + face.FirstName + " disse", entry =>
+                entry.Kind == EntryKind.Depoimento && entry.Source == face.Name);
+            if (!about && !said) GUILayout.Label("Nada anotado sobre " + face.FirstName + " ainda.", paperMeta);
             GUILayout.EndScrollView();
-            GUILayout.Space(6f);
 
-            int landmark = System.Array.FindIndex(Landmarks, place => place.Name == face.Landmark);
-            if (landmark >= 0) PaperAction("Ver no mapa", () => ShowOnMap(landmark));
+            if (pinnedEntry != null) DrawPinned();
+            else
+            {
+                GUILayout.Space(6f);
+                Rect row = GUILayoutUtility.GetRect(RecordWidth, 34f, GUILayout.ExpandWidth(false));
+                if (CanAccuse && AccusableFaces().Contains(face))
+                    SmallButton(new Rect(row.x, row.y, 196f, 32f), "Desconfiar de " + face.FirstName, () => AccuseFace(face.Name));
+                int landmark = System.Array.FindIndex(Landmarks, place => place.Name == face.Landmark);
+                if (landmark >= 0) SmallButton(new Rect(row.xMax - 116f, row.y, 116f, 32f), "Ver no mapa", () => ShowOnMap(landmark));
+            }
             GUILayout.EndArea();
+        }
+
+        private bool DrawRecordsOf(string heading, System.Predicate<NotebookEntry> wanted)
+        {
+            bool any = false;
+            for (int i = notebook.Count - 1; i >= 0; i--)
+            {
+                if (!wanted(notebook[i])) continue;
+                if (!any)
+                {
+                    GUILayout.Space(10f);
+                    GUILayout.Label(heading, paperMeta);
+                }
+                any = true;
+                DrawListed(notebook[i]);
+            }
+            return any;
         }
 
         private void SelectFace(KnownFaces.Face face)
         {
             selectedFace = face;
-            detailScroll = Vector2.zero;
+            SelectEntry(null);
         }
 
         private void ShowOnMap(int landmark)

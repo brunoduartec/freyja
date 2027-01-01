@@ -7,10 +7,16 @@ namespace Freyja.Prototype.Missions
     public sealed class ChurchBell : CampaignMission
     {
         private const int Strokes = 3;
-        private const float StrokeSeconds = 1.7f, Pull = .42f, Swing = 30f;
+        private const float StrokeSeconds = 1.7f, Pull = .42f, Swing = 30f, CallHours = 1f;
 
         private Transform rope, bell;
         private bool ringing, joked;
+        private float calledUntil;
+
+        /// <summary>No segundo dia, o sino faz a dupla largar a escola e subir à igreja por uma hora (spec 256).</summary>
+        internal bool Calling => Campaign.Day == 2 && Clock.Hour < calledUntil;
+
+        internal override void Restore(SavedPage page) => calledUntil = 0f;
 
         protected override void Prepare()
         {
@@ -24,6 +30,7 @@ namespace Freyja.Prototype.Missions
         private IEnumerator Ring()
         {
             ringing = true;
+            if (Campaign.Day == 2) calledUntil = Clock.Hour + CallHours;
             Vector3 rest = rope.localPosition;
             var swing = new TouchMotion.Rest(bell);
             Vector3 hook = TouchMotion.Top(bell);
@@ -47,7 +54,8 @@ namespace Freyja.Prototype.Missions
             rope.localPosition = rest;
             swing.Back();
             float hour = Clock.Hour;
-            Dialogue.Announce(hour < 5.5f || hour >= 20f ? "O sino corre a ilha escura. Com isso, ninguém dorme." : "O sino corre a ilha inteira e volta do mar.");
+            Dialogue.Announce(Calling && Campaign.Police.Present ? "O sino corre a ilha. A dupla do continente sobe para ver quem tocou."
+                : hour < 5.5f || hour >= 20f ? "O sino corre a ilha escura. Com isso, ninguém dorme." : "O sino corre a ilha inteira e volta do mar.");
             if (!joked && Scenes.Party != null && Scenes.Party.CanTalk(CompanionHints.Breno, Player.position, 12f))
             {
                 joked = true;

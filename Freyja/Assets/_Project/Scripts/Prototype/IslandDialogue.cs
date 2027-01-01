@@ -394,7 +394,7 @@ namespace Freyja.Prototype
             readingNotebook = true;
             notebookOpenedAt = Time.unscaledTimeAsDouble;
             screenFocus.Reset();
-            SelectNotebookView(NotebookView.Questions);
+            SelectNotebookView(NotebookView.Today);
             session.SetModalOpen(true);
             return true;
         }
@@ -569,7 +569,7 @@ namespace Freyja.Prototype
             openScreen = null;
             cut?.Dropped();
             conversationLines.Clear();
-            readingNotebook = readingInventory = readingPlan = choosingEvidence = typing = false;
+            readingNotebook = readingInventory = readingPlan = choosingEvidence = false;
             CancelAccusation();
             // O confronto vale enquanto o caderno está aberto.
             pinnedEntry = null;

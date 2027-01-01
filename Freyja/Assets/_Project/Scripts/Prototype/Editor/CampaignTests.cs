@@ -44,7 +44,7 @@ namespace Freyja.Prototype.Tests
             {
                 Campaign.Cast(suspect);
                 Assert.That(Campaign.Cures(1, who, false), Is.EqualTo(suspect == who), suspect);
-                Assert.That(Campaign.Sustained(who, pieces), Is.EqualTo(suspect == who), suspect);
+                Assert.That(Campaign.Sustained(who, pieces), Is.False, "só conversa é palpite");
                 Assert.That(Confrontations.Verdict(a, b), suspect == who || a == "JoanaOnRita" ? Is.EqualTo(Confrontations.Supports) : Is.Not.EqualTo(Confrontations.Supports), suspect);
             }
         }
@@ -76,15 +76,20 @@ namespace Freyja.Prototype.Tests
             Assert.That(Campaign.Cures(day, resident, cured), Is.EqualTo(expected));
 
         [Test]
-        public void DeliveryNeedsTwoOriginsAboutThePerson()
+        public void DeliveryNeedsAThingAndASpeechFromDifferentOrigins()
         {
             var rosa = ("Rosa Marçal", "RosaCrossedNames");
             var caio = ("Caio Marçal", "CaioSentAway");
-            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, caio }), Is.True);
-            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, rosa }), Is.False, "mesma origem duas vezes");
+            var sheet = ("Folha no cais", "E11");
+            var strips = ("Cesto de papéis", "ArturTiras");
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { sheet, caio }), Is.True);
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, caio, strips }), Is.True);
+            Assert.That(Campaign.Reason("Artur Marçal", new[] { rosa, caio, strips }), Is.EqualTo("Rosa e uma folha em tiras"));
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, caio }), Is.False, "só conversa");
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { sheet, strips }), Is.False, "só coisas");
             Assert.That(Campaign.Sustained("Artur Marçal", new[] { caio, ("Caio Marçal", "CaioAdmits") }), Is.False, "Caio duas vezes");
-            Assert.That(Campaign.Sustained("Artur Marçal", new[] { rosa, ("Artur Marçal", "SunsetWarning") }), Is.False, "a própria pessoa não conta");
-            Assert.That(Campaign.Sustained("Rosa Marçal", new[] { rosa, caio }), Is.False, "as peças falam de Artur");
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { sheet, ("Artur Marçal", "SunsetWarning") }), Is.False, "a própria pessoa não conta");
+            Assert.That(Campaign.Sustained("Rosa Marçal", new[] { sheet, caio }), Is.False, "as peças falam de Artur");
             Assert.That(Campaign.Sustained("Artur Marçal", null), Is.False);
         }
 
@@ -94,13 +99,17 @@ namespace Freyja.Prototype.Tests
         [TestCase("Contagem", "RescueCount")]
         [TestCase("Caio Marçal", "CaioTired")]
         public void NamingThePersonIsNotASign(string source, string id) =>
-            Assert.That(Campaign.Sustained("Artur Marçal", new[] { ("Rosa Marçal", "RosaCrossedNames"), (source, id) }), Is.False);
+            Assert.That(Campaign.Sustained("Artur Marçal", new[] { ("Folha no cais", "E11"), (source, id) }), Is.False);
 
-        [TestCase("Luana Batista", "Sara Faria", "SaraOnLuana", "Helena Batista", "HelenaAdmits", true)]
+        [TestCase("Luana Batista", "Sara Faria", "SaraOnLuana", "Helena Batista", "HelenaAdmits", false)]
+        [TestCase("Luana Batista", "Caderno no quarto", "LuanaManha", "Helena Batista", "HelenaAdmits", true)]
+        [TestCase("Luana Batista", "Etiqueta de mesa", "M05_Etiqueta", "Quadro da sala", "LuanaQuadro", false)]
         [TestCase("Luana Batista", "Etiqueta de mesa", "M05_Etiqueta", "Escuta no largo", "M05_Voz", true)]
         [TestCase("Luana Batista", "Janela da sala", "C11", "Escuta no largo", "M05_Voz", false)]
         [TestCase("Luana Batista", "Sara Faria", "SaraOnLuana", "Helena Batista", "HelenaCovers", false)]
-        [TestCase("Ivo Batista", "Helena Batista", "HelenaOnIvo", "Luana Batista", "LuanaAdmits", true)]
+        [TestCase("Ivo Batista", "Helena Batista", "HelenaOnIvo", "Luana Batista", "LuanaAdmits", false)]
+        [TestCase("Ivo Batista", "Berço no quarto", "IvoBerco", "Luana Batista", "LuanaAdmits", true)]
+        [TestCase("Ivo Batista", "Ivo Batista", "C13", "Mala no cais", "IvoMala", false)]
         [TestCase("Ivo Batista", "Ivo Batista", "C13", "Osvaldo Seixas", "OsvaldoOnIvo", true)]
         [TestCase("Ivo Batista", "Helena Batista", "HelenaOnIvo", "Luana Batista", "LuanaCovers", false)]
         public void LaterDaysHaveTheirOwnSigns(string resident, string sourceA, string a, string sourceB, string b, bool expected) =>

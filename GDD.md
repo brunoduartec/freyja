@@ -90,7 +90,7 @@ O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado.
 
 Regras da spec 245, no código desde 29/12 e **ainda sem Play Mode**.
 
-- **Prova ou palpite.** Entregar à pessoa certa sempre cura. Com dois sinais dela, de origens distintas e que não sejam fala da própria pessoa, a escolha foi provada. Sem isso, o caderno e Lara dizem que foi palpite. Uma peça que só cita o nome não é sinal.
+- **Prova ou palpite.** Entregar à pessoa certa sempre cura. Com uma coisa achada e uma fala sobre ela, de origens distintas e que não sejam fala da própria pessoa, a escolha foi provada (spec 256). Sem isso, o caderno e Lara dizem que foi palpite. Uma peça que só cita o nome não é sinal.
 - **Confrontar.** Dois registros respondem "Contradiz", "Apoia a mesma leitura" ou "Nada a concluir". O caderno nunca diz quem está possuído.
 
 | Dia | Possuído | Suspeitos que não são | Quem cobre a verdade |

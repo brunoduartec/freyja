@@ -41,6 +41,18 @@ namespace Freyja.Prototype
             [Key("OsvaldoOnIvo", "LuanaAdmits")] = Supports,
             [Key("OsvaldoHeardIvo", "OsvaldoOnIvo")] = Contradicts,
             [Key("C13", "HelenaOnIvo")] = Supports,
+            // O que se acha nas casas e o que se diz (spec 256).
+            [Key("ArturTiras", "RosaCrossedNames")] = Supports,
+            [Key("RosaFio", "CaioOnRosa")] = Supports,
+            [Key("NunoCartas", "BiaOnNuno")] = Supports,
+            [Key("RitaCaderno", "JoanaOnRita")] = Supports,
+            [Key("IvoMartelo", "OsvaldoHeardIvo")] = Supports,
+            [Key("IvoMartelo", "C11")] = Contradicts,
+            [Key("LuanaManha", "HelenaAdmits")] = Supports,
+            [Key("LuanaQuadro", "SaraOnLuana")] = Supports,
+            [Key("SaraGaveta", "DudaOnSara")] = Supports,
+            [Key("MauroCaixas", "DudaOnMauro")] = Supports,
+            [Key("IvoDegrau", "HelenaOnIvo")] = Supports,
             // A crença e o que o lagarto faz.
             [Key("VillageBelief", "SunsetWarning")] = Supports,
             [Key("LizardCalms", "CaioNotMine")] = Supports,
