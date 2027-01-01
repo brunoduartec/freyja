@@ -859,6 +859,8 @@ namespace Freyja.Prototype.Cinematics
             float dt = Time.deltaTime;
             if (glow != null)
             {
+                // No auge do brilho, quem recebe o lagarto volta a si.
+                if (glowTime < glowSeconds * .5f && glowTime + dt >= glowSeconds * .5f) HitStop.Hold(.12f);
                 glowTime += dt;
                 float t = Mathf.Clamp01(glowTime / glowSeconds);
                 float power = Mathf.Sin(t * Mathf.PI) * (.85f + .15f * Mathf.Sin(glowTime * 9f));

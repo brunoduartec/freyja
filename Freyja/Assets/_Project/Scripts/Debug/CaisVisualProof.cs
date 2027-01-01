@@ -43,7 +43,8 @@ namespace Freyja.Debugging
         // Passes do shader.
         private const int PassAo = 0, PassAoBlurH = 1, PassAoBlurV = 2, PassAoApply = 3,
             PassBloomPre = 4, PassBlurH = 5, PassBlurV = 6, PassBloomCompose = 7, PassBloomOnly = 8,
-            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14, PassRamp = 15, PassBands = 16, PassInk = 17, PassDither = 18, PassHalftone = 19, PassTone = 20, PassSharpen = 21;
+            PassDown = 9, PassDof = 10, PassGrade = 11, PassFog = 12, PassOutline = 13, PassPaint = 14, PassRamp = 15, PassBands = 16, PassInk = 17, PassDither = 18, PassHalftone = 19, PassTone = 20, PassSharpen = 21,
+            PassDofDown = 22, PassDofBlurH = 23, PassDofBlurV = 24;
 
         private const string IslandScenePath = "Assets/_Project/Scenes/Ilha_Principal.unity";
         private const int CostWindowFrames = 120;
@@ -144,6 +145,15 @@ namespace Freyja.Debugging
         [SerializeField, Range(1f, 100f)] private float dofRange = 15f;
         [SerializeField, Range(0f, 1f)] private float dofStrength = 0.8f;
         [SerializeField, Range(0.5f, 4f)] private float dofRadius = 2f;
+
+        // Conversa: os dois rostos nítidos e o fundo fora de foco, sem passar pelo painel.
+        private const float TalkSeconds = 0.45f;
+        [SerializeField, Range(0f, 1f)] private float talkBlur = 0.85f;
+        private Freyja.Prototype.CaisCameraRig rig;
+        private (Vector3 First, Vector3 Second) talkFaces;
+        private Vector3 lastEye;
+        private float talk;
+        private bool Blurs => (effects & Effects.Dof) != 0 || talk > 0f;
 
         [SerializeField, Range(0f, 1f)] private float rampStrength = 0.3f;
         [SerializeField, Range(3, 12)] private int halftoneCell = 5;
@@ -315,7 +325,9 @@ namespace Freyja.Debugging
 
         private void OnPreRender()
         {
-            if (material != null) material.SetMatrix("_ProofCameraToWorld", cam.cameraToWorldMatrix);
+            if (material == null) return;
+            material.SetMatrix("_ProofCameraToWorld", cam.cameraToWorldMatrix);
+            if (Blurs) Shader.SetGlobalVector(DofParams, FocusNow());
         }
 
         private void OnDisable()
@@ -361,6 +373,7 @@ namespace Freyja.Debugging
             // Fator de noite 0..1 a partir da luminância do ambiente (meio-dia ≈ 0,53; 18 h ≈ 0,40; 22 h ≈ 0,38).
             nightFactor = Mathf.Round(Mathf.Clamp01((0.5f - ambient.grayscale) / 0.12f) * 20f) / 20f * nightBoost;
 
+            UpdateTalk();
             UpdateCharacterLight();
             if ((effects & Effects.Ramp) != 0) UpdateRamp();
             if ((effects & (Effects.Dither | Effects.Halftone)) != 0)
@@ -385,6 +398,35 @@ namespace Freyja.Debugging
                 appliedHash = hash;
             }
         }
+
+        private void UpdateTalk()
+        {
+            // O rig pode estar em outro objeto que não o da câmera.
+            if (rig == null && !TryGetComponent(out rig))
+            {
+                if (Time.frameCount % 60 == 0) rig = FindFirstObjectByType<Freyja.Prototype.CaisCameraRig>();
+                if (rig == null) return;
+            }
+            if (rig.TalkFaces is { } faces) talkFaces = faces;
+            talk = Mathf.MoveTowards(talk, rig.TalkFaces.HasValue && talkBlur > 0f ? 1f : 0f, Time.unscaledDeltaTime / TalkSeconds);
+            // Um corte logo depois da conversa não leva o foco antigo para a cena nova.
+            Vector3 eye = cam.transform.position;
+            if (!rig.TalkFaces.HasValue && (eye - lastEye).sqrMagnitude > 4f) talk = 0f;
+            lastEye = eye;
+        }
+
+        // Lido pouco antes de desenhar: a câmera já está no lugar do quadro.
+        private Vector4 FocusNow()
+        {
+            if (talk <= 0f) return new Vector4(dofFocus, dofRange, dofStrength, 0f);
+            Vector3 eye = cam.transform.position, ahead = cam.transform.forward;
+            Vector2 focus = FocusOn(Vector3.Dot(talkFaces.First - eye, ahead), Vector3.Dot(talkFaces.Second - eye, ahead));
+            return new Vector4(focus.x, focus.y, talkBlur * Mathf.SmoothStep(0f, 1f, talk), 0f);
+        }
+
+        /// <summary>Foco no meio dos dois e faixa nítida que cobre o corpo de ambos, por distante que um esteja do outro.</summary>
+        internal static Vector2 FocusOn(float first, float second) =>
+            new Vector2((first + second) * 0.5f, Mathf.Abs(first - second) + 2.6f);
 
         // Acompanha a câmera, de frente e de cima, para o personagem não virar silhueta longe dos lampiões.
         private void UpdateCharacterLight()
@@ -486,6 +528,7 @@ namespace Freyja.Debugging
                 h = h * 31 + cam.pixelHeight;
                 h = h * 31 + (cam.orthographic ? 1 : 0);
                 h = h * 31 + (debugView ? 1 : 0);
+                h = h * 31 + (Blurs ? 1 : 0);
                 h = h * 31 + (cam.allowHDR ? 1 : 0);
                 h = h * 31 + aoSamples;
                 h = h * 31 + bloomIterations;
@@ -497,7 +540,7 @@ namespace Freyja.Debugging
                 Add(gradeLift); Add(nightBoost); Add(nightExposure); Add(nightLift); Add(nightBloom); Add(nightPivot); Add(nightRamp); Add(nightSaturation); Add(nightInkLight);
                 Add(fogStart); Add(fogEnd); Add(fogStrength);
                 Add(outlineThickness); Add(outlineDepth); Add(outlineNormal); Add(outlineStrength);
-                Add(dofFocus); Add(dofRange); Add(dofStrength); Add(dofRadius);
+                Add(dofRadius);
                 Add(toneExposure); Add(toneContrast); Add(toneSaturation); Add(toneShadows); Add(toneKnee); Add(toneVignette); Add(toneTemperature);
                 Add(toneNightExposure); Add(toneNightShadows); Add(toneNightCool); Add(toneHotCore); Add(sharpenStrength); Add(sharpenSlack);
                 h = h * 31 + paintRadius; Add(paintStrength);
@@ -535,7 +578,7 @@ namespace Freyja.Debugging
 
             bool ao = (effects & Effects.AO) != 0;
             bool bloom = (effects & Effects.Bloom) != 0;
-            bool dof = (effects & Effects.Dof) != 0;
+            bool dof = Blurs;
 
             buffer.GetTemporaryRT(SceneA, w, h, 0, FilterMode.Bilinear, hdr);
             buffer.GetTemporaryRT(SceneB, w, h, 0, FilterMode.Bilinear, hdr);
@@ -546,8 +589,10 @@ namespace Freyja.Debugging
             }
             if (bloom || dof)
             {
-                buffer.GetTemporaryRT(BloomA, hw, hh, 0, FilterMode.Bilinear, hdr);
-                buffer.GetTemporaryRT(BloomB, hw, hh, 0, FilterMode.Bilinear, hdr);
+                // O desfoque guarda no alfa quanto de cada pixel está fora de foco.
+                RenderTextureFormat half = dof ? RenderTextureFormat.ARGBHalf : hdr;
+                buffer.GetTemporaryRT(BloomA, hw, hh, 0, FilterMode.Bilinear, half);
+                buffer.GetTemporaryRT(BloomB, hw, hh, 0, FilterMode.Bilinear, half);
             }
 
             Vector4 fullTexel = new Vector4(1f / w, 1f / h, 0f, 0f);
@@ -622,12 +667,11 @@ namespace Freyja.Debugging
                     {
                         buffer.SetGlobalVector(BloomParams, new Vector4(0f, 0f, 0f, dofRadius));
                         buffer.SetGlobalVector(Texel, fullTexel);
-                        buffer.Blit(src, BloomA, material, PassDown);
+                        buffer.Blit(src, BloomA, material, PassDofDown);
                         buffer.SetGlobalVector(Texel, halfTexel);
-                        buffer.Blit(BloomA, BloomB, material, PassBlurH);
-                        buffer.Blit(BloomB, BloomA, material, PassBlurV);
+                        buffer.Blit(BloomA, BloomB, material, PassDofBlurH);
+                        buffer.Blit(BloomB, BloomA, material, PassDofBlurV);
                         buffer.SetGlobalTexture(DofTex, BloomA);
-                        buffer.SetGlobalVector(DofParams, new Vector4(dofFocus, dofRange, dofStrength, 0f));
                         buffer.Blit(src, dst, material, PassDof);
                     });
                 if (bloom)
@@ -898,6 +942,8 @@ namespace Freyja.Debugging
                 dofStrength = Slider("Força", dofStrength, 0f, 1f);
                 dofRadius = Slider("Raio do desfoque", dofRadius, 0.5f, 4f);
             }
+
+            talkBlur = Slider("Desfoque nas conversas", talkBlur, 0f, 1f);
 
             GUILayout.Space(4);
             string baseline = baselineMs > 0 ? baselineMs.ToString("0.00", CultureInfo.InvariantCulture) : "—";

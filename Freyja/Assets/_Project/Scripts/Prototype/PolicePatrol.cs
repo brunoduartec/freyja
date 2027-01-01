@@ -25,9 +25,9 @@ namespace Freyja.Prototype
         private Vector3 questionFacing;
         private int next, detour;
         private float wait, replan, blocked;
-        private bool disposed, paused, planned, detectingSecond, takingDetour;
+        private bool disposed, paused, caught, planned, detectingSecond, takingDetour;
 
-        internal bool Chasing => alert.Current is Mode.Chase or Mode.Search;
+        internal bool Chasing => caught || alert.Current is Mode.Chase or Mode.Search;
         internal Func<bool> Quiet { private get; set; }
         /// <summary>O percurso que vale agora, pela hora e pelos desafios em andamento.</summary>
         internal Func<PoliceRounds.Round> Choose { private get; set; }
@@ -90,6 +90,13 @@ namespace Freyja.Prototype
                 return;
             }
             paused = false;
+            if (caught)
+            {
+                if (HitStop.Active) return;
+                caught = false;
+                Recover();
+                return;
+            }
             Vector3 feet = player.position;
             BuildingReveal building = BuildingReveal.At(feet);
             refuge.Remember(feet, building);
@@ -103,7 +110,9 @@ namespace Freyja.Prototype
                 seenSecond && sight.CanReach(second.Position, feet));
             if (alert.Step(dt, seenFirst || seenSecond, feet, reached))
             {
-                Recover();
+                // O tranco vem com a mão no ombro; só depois Nilo reaparece longe.
+                HitStop.Hold(.16f);
+                caught = true;
                 return;
             }
 
@@ -289,7 +298,7 @@ namespace Freyja.Prototype
         {
             next = detour = 0;
             wait = replan = blocked = 0f;
-            planned = detectingSecond = takingDetour = false;
+            caught = planned = detectingSecond = takingDetour = false;
             witness = null;
             Questioned = null;
         }

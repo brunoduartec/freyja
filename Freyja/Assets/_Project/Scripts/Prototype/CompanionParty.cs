@@ -47,6 +47,7 @@ namespace Freyja.Prototype
             public Transform RoomFor;
             public RainGuard Guard;
             public PointingArm Arm;
+            public GroundMarks.Gait Gait;
             // Mostra alguém por um instante, já fora da saída.
             public Func<Vector3?> Shown;
             // O alvo ficou para trás dele: para, vira e só depois alcança Nilo.
@@ -410,6 +411,7 @@ namespace Freyja.Prototype
                 if (friend.Lent && friend.Arm != null) friend.Arm.Point(Showing(friend));
                 if (!friend.Following || friend.Lent) continue;
                 if (friend.Away) Regroup(friend, nilo);
+                GroundMarks.Walk(ref friend.Gait, friend.Root);
                 // Chama olhando para Nilo e depois olha para o que achou.
                 Vector3? shown = friend.Job != null ? null : Showing(friend);
                 // No trabalho, olha para o que faz.

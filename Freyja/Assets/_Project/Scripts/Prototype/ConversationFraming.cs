@@ -42,6 +42,7 @@ namespace Freyja.Prototype
                 resident.rotation = Quaternion.LookRotation(-across);
                 Vector3 pair = (player.position + resident.position) * 0.5f + Vector3.up;
                 rig.ShowElevatedConversation(pair, screenCenter, resident);
+                rig.TalkFaces = (firstFace, secondFace);
                 return elevated;
             }
 
@@ -94,6 +95,7 @@ namespace Freyja.Prototype
                 * Mathf.Rad2Deg;
             rig.ShowConversation(bestPosition,
                 Quaternion.AngleAxis(-pan, Vector3.up) * Quaternion.LookRotation(bestFocus - bestPosition), bestFov);
+            rig.TalkFaces = (firstFace, secondFace);
             return framing;
         }
 

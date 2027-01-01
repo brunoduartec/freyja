@@ -99,6 +99,9 @@ namespace Freyja.Prototype.Missions
                 GameObject clay = Put("Terra_Clara", Ground(Vector3.Lerp(Clay, Mouth + new Vector3(.5f, 0f, .8f), i / 4f) + Vector3.right * (.18f * (i % 2 * 2 - 1))), 70f * i, trail, .8f);
                 clay.transform.localScale = Vector3.Scale(clay.transform.localScale, new Vector3(1f, .45f, 1f));
             }
+            // Fora do grupo do barro: o contorno de interação desenharia o retângulo de cada pata.
+            GroundMarks.PawTrail("Patas no barro claro", Clay, Mouth + new Vector3(.5f, 0f, .8f), GroundMarks.ClayPaw, .12f,
+                point => Ground(point));
             prints = Put("Terra_Clara", Mouth, 0f, null, .7f).transform;
             prints.gameObject.SetActive(false);
             Spot(Clay, 1.7f, () => Today && !Dialogue.HasEntry(Dry) ? "Examinar o barro claro" : null, ExamineClay, reaching: true).Thing = () => trail;

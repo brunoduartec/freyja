@@ -107,6 +107,8 @@ namespace Freyja.Prototype
         private OccluderWindow window;
         private OccludedSilhouette silhouette;
         private ClosedHouses houses;
+        /// <summary>Os rostos de quem conversa, para o foco da lente; nulo fora de conversa.</summary>
+        internal (Vector3 First, Vector3 Second)? TalkFaces { get; set; }
         internal bool UsesElevatedView => UsesExperimentalView && target != null;
 
         /// <param name="screenCenter">Posição horizontal da dupla na tela, de 0 a 1.</param>
@@ -526,6 +528,7 @@ namespace Freyja.Prototype
 
         internal void EndConversation()
         {
+            TalkFaces = null;
             elevatedConversation = false;
             if (!conversation) return;
             conversation = false;
