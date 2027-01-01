@@ -169,6 +169,20 @@ namespace Freyja.Prototype
             return () => anchor != null ? anchor.position + Vector3.up * 1.1f : (Vector3?)null;
         }
 
+        /// <summary>Moradores a mais de 12 m, do mais perto ao mais longe, para o atalho do F3.</summary>
+        internal IEnumerable<(string Name, System.Func<Vector3?> Where)> Neighbours()
+        {
+            var near = new List<(float Away, Resident Who)>();
+            foreach (Resident one in residents)
+            {
+                if (IsCompanion(one) || one.Anchor == null || !one.Anchor.gameObject.activeInHierarchy || IsDeadResident(one.Name)) continue;
+                float away = (one.Anchor.position - player.position).magnitude;
+                if (away > 12f) near.Add((away, one));
+            }
+            near.Sort((a, b) => a.Away.CompareTo(b.Away));
+            foreach (var (_, who) in near) yield return (who.Name, () => who.Anchor != null ? who.Anchor.position : (Vector3?)null);
+        }
+
         /// <summary>A pista pode ser mostrada por Lara ou Breno.</summary>
         internal bool Shareable(string id) => System.Array.IndexOf(unshared, id) < 0;
 

@@ -174,6 +174,17 @@ namespace Freyja.Diagnostics
                 foreach (var mission in cinematics.Missions.Missions)
                     foreach ((string name, System.Action go) in mission.Rehearsals)
                         if (GUILayout.Button(name)) go();
+            if (cinematics != null && cinematics.Voice != null && cinematics.Party != null)
+            {
+                GUILayout.Label("Lara e Breno (fecha o painel)");
+                foreach ((string name, System.Action go) in cinematics.Voice.Rehearsals)
+                    if (GUILayout.Button(name))
+                    {
+                        // Com o painel aberto eles ficam calados.
+                        Close();
+                        go();
+                    }
+            }
             GUILayout.Label("Câmera experimental");
             GUILayout.BeginHorizontal();
             if (GUILayout.Button("Original")) rig.SetExperimental(false);
