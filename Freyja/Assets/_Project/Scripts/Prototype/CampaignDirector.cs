@@ -256,6 +256,7 @@ namespace Freyja.Prototype
             // Errar custa tempo (spec 245): se passar das 18h, o pôr do sol chega no próximo Update.
             clock.SetHour(Campaign.AfterWrongDelivery(clock.Hour, CoastalDayNight.DayEnd));
             panels.Dialogue.RegisterDelivery(Day, resident, false, false);
+            scenes.Missions?.Get<Missions.CompanionTasks>()?.Wronged(resident);
             return true;
         }
 

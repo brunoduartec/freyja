@@ -111,6 +111,9 @@ namespace Freyja.Prototype
             else if (Place.HasValue && StaysInGarden(true, false, clock.Hour, Until)) lizard.Appear(Place.Value);
         }
 
+        /// <summary>Já saiu da horta: no ombro, gasto numa cura ou em outro lugar num dia seguinte.</summary>
+        internal bool Taken => Held || spent || home.HasValue;
+
         internal Vector3 Position => lizard.transform.position;
         internal LizardPatrol Animal => lizard;
 

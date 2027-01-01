@@ -1,0 +1,278 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Freyja.Prototype
+{
+    /// <summary>
+    /// Marcas no chão para a investigação: pegadas que somem, rastro de patas, arrasto e mancha seca. Cada conjunto é
+    /// uma malha só, rente ao relevo, desenhada por <c>Resources/GroundMarks.shader</c>.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class GroundMarks : MonoBehaviour
+    {
+        internal enum Shape { Sola, Pata, Arrasto, Mancha }
+
+        /// <summary>Pegadas guardadas de uma vez; a mais velha dá lugar à nova.</summary>
+        internal const int Capacity = 96;
+        internal const float Life = 45f;
+        private const float Lift = .015f;
+        private const float Stride = .62f, Leap = 1.2f, FootApart = .09f;
+        private const string SeaName = "Mar";
+
+        // Tons que multiplicam o chão: abaixo de 1 escurece, acima clareia.
+        private static readonly Color Print = new Color(.5f, .45f, .4f);
+        internal static readonly Color LizardPaw = new Color(.42f, .3f, .26f);
+        internal static readonly Color ClayPaw = new Color(2f, 1.9f, 1.6f);
+        internal static readonly Color Dragged = new Color(.52f, .42f, .36f);
+        internal static readonly Color DriedBlood = new Color(.4f, .13f, .1f);
+
+        private static readonly RaycastHit[] hits = new RaycastHit[12];
+        private static GroundMarks prints;
+
+        private Mesh mesh;
+        private Material ink;
+        private Vector3[] vertices;
+        private Vector4[] uvs;
+        private Color32[] colors;
+        private int perMark, rows, next;
+        private bool fading;
+        private Terrain soil;
+        private Func<Vector3, Vector3> onSoil;
+        private float sea;
+
+        /// <summary>Passada de quem não tem o próprio pé observado.</summary>
+        internal struct Gait
+        {
+            private Vector3 last;
+            private float walked;
+            private bool left, primed;
+
+            /// <summary>Verdadeiro quando um pé toca o chão; os pés se alternam. Um salto de lugar recomeça a conta.</summary>
+            internal bool Advance(Vector3 position, out Vector3 heading, out bool foot)
+            {
+                Vector3 way = position - last;
+                way.y = 0f;
+                float length = way.magnitude;
+                last = position;
+                heading = length > 0f ? way / length : Vector3.forward;
+                foot = left;
+                if (!primed || length > Leap)
+                {
+                    primed = true;
+                    walked = 0f;
+                    return false;
+                }
+                walked += length;
+                if (walked < Stride) return false;
+                walked -= Stride;
+                foot = left = !left;
+                return true;
+            }
+        }
+
+        // Contas
+
+        /// <summary>A força de uma marca: inteira até 60% da vida, depois some sem degrau.</summary>
+        internal static float Fade(float age, float life)
+        {
+            float t = Mathf.Clamp01((age - life * .6f) / (life * .4f));
+            return 1f - t * t * (3f - 2f * t);
+        }
+
+        /// <summary>A vaga da próxima marca num buffer circular.</summary>
+        internal static int Take(ref int next, int capacity)
+        {
+            int slot = next;
+            next = (next + 1) % capacity;
+            return slot;
+        }
+
+        /// <summary>Patas de um ponto a outro, alternando os lados, num caminho que serpenteia um pouco.</summary>
+        internal static List<(Vector3 Position, Vector3 Heading, bool Left)> Paws(Vector3 from, Vector3 to, float step, float apart, float sway)
+        {
+            var paws = new List<(Vector3, Vector3, bool)>();
+            Vector3 way = to - from;
+            way.y = 0f;
+            float length = way.magnitude;
+            if (length < step) return paws;
+            Vector3 forward = way / length, right = new Vector3(forward.z, 0f, -forward.x);
+            int count = Mathf.FloorToInt(length / step);
+            Vector3 Path(float t) => Vector3.Lerp(from, to, t) + right * (sway * Mathf.Sin(t * Mathf.PI * 2f));
+            for (int i = 0; i <= count; i++)
+            {
+                float t = (float)i / count;
+                Vector3 heading = Path(Mathf.Min(1f, t + .05f)) - Path(Mathf.Max(0f, t - .05f));
+                heading.y = 0f;
+                heading.Normalize();
+                bool left = i % 2 == 0;
+                Vector3 side = new Vector3(heading.z, 0f, -heading.x) * (left ? -apart : apart);
+                paws.Add((Path(t) + side, heading, left));
+            }
+            return paws;
+        }
+
+        /// <summary>Até onde uma malha plana, centrada na origem, avança num rumo.</summary>
+        internal static float Reach(Vector3[] outline, Vector3 direction)
+        {
+            float reach = 0f;
+            foreach (Vector3 point in outline)
+            {
+                var flat = new Vector3(point.x, 0f, point.z);
+                float along = Vector3.Dot(flat, direction);
+                if (along > flat.magnitude * .93f) reach = Mathf.Max(reach, along);
+            }
+            return reach;
+        }
+
+        // Pegadas
+
+        /// <summary>Marca o passo de quem anda sozinho pelo caminho (Lara e Breno).</summary>
+        internal static void Walk(ref Gait gait, Transform walker)
+        {
+            if (!gait.Advance(walker.position, out Vector3 heading, out bool left)) return;
+            Vector3 side = new Vector3(heading.z, 0f, -heading.x) * (left ? -FootApart : FootApart);
+            Footprint(walker.position + side, heading, left);
+        }
+
+        /// <summary>Deixa a sola em areia ou terra, ao ar livre e fora da água. No resto, nada.</summary>
+        internal static void Footprint(Vector3 foot, Vector3 heading, bool left)
+        {
+            if (!Soil(foot, out Terrain terrain) || BuildingReveal.At(foot) != null) return;
+            if (prints == null) prints = Pegadas();
+            if (foot.y < prints.sea) return;
+            prints.soil = terrain;
+            prints.Stamp(Take(ref prints.next, Capacity), foot, heading, new Vector2(.085f, .165f), Shape.Sola,
+                Print, Time.time, prints.onSoil, left);
+        }
+
+        private static GroundMarks Pegadas()
+        {
+            GroundMarks made = Create("Pegadas", Capacity);
+            made.fading = true;
+            // HeavyRain usa o mesmo mar; sem ele, vale o nível de sempre.
+            made.sea = 1.2f;
+            GameObject water = GameObject.Find(SeaName);
+            if (water != null && water.TryGetComponent(out Renderer surface)) made.sea = surface.bounds.max.y;
+            made.onSoil = point =>
+            {
+                point.y = made.soil.transform.position.y + made.soil.SampleHeight(point);
+                return point;
+            };
+            return made;
+        }
+
+        // O que está logo abaixo é terreno de areia ou de terra? Gente não conta.
+        private static bool Soil(Vector3 foot, out Terrain terrain)
+        {
+            terrain = null;
+            int count = Physics.RaycastNonAlloc(foot + Vector3.up * .5f, Vector3.down, hits, 1.2f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            int nearest = -1;
+            for (int i = 0; i < count; i++)
+            {
+                if (hits[i].collider.GetComponentInParent<Animator>() != null ||
+                    hits[i].collider.GetComponentInParent<CharacterController>() != null) continue;
+                if (nearest < 0 || hits[i].distance < hits[nearest].distance) nearest = i;
+            }
+            if (nearest < 0 || !(hits[nearest].collider is TerrainCollider) ||
+                !hits[nearest].collider.TryGetComponent(out terrain)) return false;
+            PlayerFootsteps.Ground ground = PlayerFootsteps.FindGround(terrain, hits[nearest].point);
+            return ground == PlayerFootsteps.Ground.Areia || ground == PlayerFootsteps.Ground.Terra;
+        }
+
+        // Marcas que ficam
+
+        /// <summary>Um conjunto vazio, com lugar para <paramref name="marks"/> marcas de <paramref name="length"/> faixas.</summary>
+        internal static GroundMarks Create(string name, int marks, int length = 2)
+        {
+            var made = new GameObject(name).AddComponent<GroundMarks>();
+            made.Build(marks, length);
+            return made;
+        }
+
+        /// <summary>Patas pequenas de um ponto a outro.</summary>
+        internal static GameObject PawTrail(string name, Vector3 from, Vector3 to, Color tint, float step, Func<Vector3, Vector3> ground)
+        {
+            List<(Vector3 Position, Vector3 Heading, bool Left)> paws = Paws(from, to, step, .055f, .06f);
+            GroundMarks made = Create(name, Mathf.Max(1, paws.Count));
+            foreach ((Vector3 position, Vector3 heading, bool left) in paws) made.Add(position, heading, new Vector2(.065f, .065f), Shape.Pata, tint, ground, left);
+            return made.gameObject;
+        }
+
+        /// <summary>Uma marca permanente. <paramref name="half"/> é metade da largura e do comprimento.</summary>
+        internal void Add(Vector3 center, Vector3 heading, Vector2 half, Shape shape, Color tint, Func<Vector3, Vector3> ground, bool mirror = false) =>
+            // Nascida no futuro: nunca envelhece.
+            Stamp(Take(ref next, vertices.Length / perMark), center, heading, half, shape, tint, 1e9f, ground, mirror);
+
+        internal static void Remove(GameObject marks)
+        {
+            if (marks != null) Destroy(marks);
+        }
+
+        private void Build(int marks, int length)
+        {
+            rows = length + 1;
+            perMark = rows * 3;
+            vertices = new Vector3[marks * perMark];
+            uvs = new Vector4[vertices.Length];
+            colors = new Color32[vertices.Length];
+            var triangles = new int[marks * length * 12];
+            int t = 0;
+            for (int mark = 0; mark < marks; mark++)
+                for (int row = 0; row < length; row++)
+                    for (int column = 0; column < 2; column++)
+                    {
+                        int a = mark * perMark + row * 3 + column, b = a + 1, c = a + 3, d = c + 1;
+                        triangles[t++] = a; triangles[t++] = c; triangles[t++] = b;
+                        triangles[t++] = b; triangles[t++] = c; triangles[t++] = d;
+                    }
+            mesh = new Mesh { name = name, hideFlags = HideFlags.DontSave };
+            mesh.MarkDynamic();
+            mesh.vertices = vertices;
+            mesh.triangles = triangles;
+            gameObject.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = gameObject.AddComponent<MeshRenderer>();
+            ink = new Material(Resources.Load<Shader>("GroundMarks")) { hideFlags = HideFlags.DontSave };
+            ink.SetFloat("_Life", Life);
+            renderer.sharedMaterial = ink;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+        }
+
+        // Escreve uma marca na sua vaga: uma grade de três colunas, cada vértice no chão.
+        private void Stamp(int slot, Vector3 center, Vector3 heading, Vector2 half, Shape shape, Color tint, float born,
+            Func<Vector3, Vector3> ground, bool mirror)
+        {
+            heading.y = 0f;
+            heading.Normalize();
+            var right = new Vector3(heading.z, 0f, -heading.x);
+            float form = (int)shape + UnityEngine.Random.Range(0f, .9f);
+            Color32 color = new Color(tint.r * .5f, tint.g * .5f, tint.b * .5f, 1f);
+            for (int row = 0; row < rows; row++)
+                for (int column = 0; column < 3; column++)
+                {
+                    float x = column - 1f, y = 2f * row / (rows - 1) - 1f;
+                    int i = slot * perMark + row * 3 + column;
+                    vertices[i] = ground(center + right * (x * half.x) + heading * (y * half.y)) + Vector3.up * Lift;
+                    uvs[i] = new Vector4(mirror ? -x : x, y, form, born);
+                    colors[i] = color;
+                }
+            mesh.SetVertices(vertices);
+            mesh.SetUVs(0, uvs);
+            mesh.SetColors(colors);
+            mesh.RecalculateBounds();
+        }
+
+        private void Update()
+        {
+            if (fading) ink.SetFloat("_Now", Time.time);
+        }
+
+        private void OnDestroy()
+        {
+            Destroy(mesh);
+            Destroy(ink);
+        }
+    }
+}

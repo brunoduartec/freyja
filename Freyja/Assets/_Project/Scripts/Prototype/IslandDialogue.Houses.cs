@@ -16,7 +16,9 @@ namespace Freyja.Prototype
 
         /// <summary>Casa em que Nilo ainda não pode entrar.</summary>
         internal bool HouseClosed(string house) => AtNight && NightPlan.Locks(house) || !HouseAccess.IsOpen(house,
-            name => faces.All.Any(face => face.Name == name), IsDeadResident);
+            name => faces.All.Any(face => face.Name == name), IsDeadResident) &&
+            // Casa que confia abre a porta mesmo sem conversa antes.
+            !(HouseAccess.IsPrivate(house) && Missions?.Get<CompanionTasks>()?.TrustOf(house) == HouseTrust.Confia);
 
         private bool IsDeadResident(string name) =>
             cinematics != null && cinematics.Campaign != null && cinematics.Campaign.IsDead(name);

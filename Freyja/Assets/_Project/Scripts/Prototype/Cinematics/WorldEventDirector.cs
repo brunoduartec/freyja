@@ -23,6 +23,7 @@ namespace Freyja.Prototype.Cinematics
         private CoastalDayNight clock;
         private NpcWorldRuntimeDriver routines;
         private LizardPatrol lizard;
+        private GameObject paws;
         private float nextCheck, nextRetry;
 
         internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight time)
@@ -87,6 +88,8 @@ namespace Freyja.Prototype.Cinematics
         {
             if (clock == null || panels == null || Time.unscaledTime < nextCheck) return;
             nextCheck = Time.unscaledTime + CheckSeconds;
+            // Pego o lagarto, as patas até ele não levam a mais nada.
+            if (paws != null && scenes.Lizard != null && scenes.Lizard.Taken) GroundMarks.Remove(paws);
             for (int i = waiting.Count - 1; i >= 0; i--)
             {
                 WorldEvent happening = waiting[i];
@@ -127,12 +130,26 @@ namespace Freyja.Prototype.Cinematics
                 !routine.Suspended && routine.CurrentIntent != null) routine.Resume(routine.CurrentIntent);
         }
 
-        private static void LeaveTrace(WorldEvent happening)
+        private void LeaveTrace(WorldEvent happening)
         {
+            LeavePaws(happening);
             if (happening.Trace == null) return;
             ReadableClue clue = Instantiate(happening.Trace, CinematicTake.Ground(happening.TracePosition),
                 Quaternion.Euler(0f, happening.TraceYaw, 0f));
             clue.name = happening.Trace.name;
+        }
+
+        // Do rastro até perto do lagarto: começa ao lado da pista e para na beira do passeio dele.
+        private void LeavePaws(WorldEvent happening)
+        {
+            if (happening.LizardRadius <= 0f) return;
+            Vector3 way = happening.LizardPosition - happening.TracePosition;
+            way.y = 0f;
+            // Longe demais ou em outro piso, uma linha reta de patas atravessaria o que estiver no meio.
+            if (way.magnitude > 6f || Mathf.Abs(happening.LizardPosition.y - happening.TracePosition.y) > 1f) return;
+            Vector3 step = way.normalized;
+            paws = GroundMarks.PawTrail("Rastro do lagarto", happening.TracePosition + step * .22f,
+                happening.LizardPosition - step * .25f, GroundMarks.LizardPaw, .1f, CinematicTake.Ground);
         }
     }
 }

@@ -47,11 +47,17 @@ namespace Freyja.Prototype
             public Transform RoomFor;
             public RainGuard Guard;
             public PointingArm Arm;
+            public GroundMarks.Gait Gait;
             // Mostra alguém por um instante, já fora da saída.
             public Func<Vector3?> Shown;
             // O alvo ficou para trás dele: para, vira e só depois alcança Nilo.
             public bool Planted;
             public float ShowUntil;
+            // Fora, numa tarefa (spec 257): onde trabalha, se já chegou e se está voltando.
+            public Func<Vector3?> Job;
+            public Vector3 JobPoint, JobGoal;
+            public bool JobThere, Coming;
+            public bool Gone => Job != null || Coming;
             // Telhado procurado em anéis em volta de RoofFrom, um por passo.
             public bool RoofSought, HasRoof;
             public Vector3 RoofFrom, Roof;
@@ -109,14 +115,14 @@ namespace Freyja.Prototype
 
         /// <summary>Quem acompanha Nilo agora.</summary>
         internal bool Has(Transform resident) => resident != null &&
-            Array.Exists(companions, friend => friend.Following && friend.Root == resident);
+            Array.Exists(companions, friend => friend.Following && friend.Job == null && friend.Root == resident);
 
         /// <summary>Anda com Nilo, ou na frente dele até o largo, e está perto o bastante para falar.</summary>
         internal bool CanTalk(string name, Vector3 nilo, float distance)
         {
             Companion friend = Array.Find(companions, other => other.Name == name);
             return friend != null && friend.Root != null && friend.Root.gameObject.activeInHierarchy &&
-                (friend.Following || friend.Lent) && !scenes.Busy(friend.Name) &&
+                (friend.Following || friend.Lent) && friend.Job == null && !scenes.Busy(friend.Name) &&
                 (friend.Root.position - nilo).sqrMagnitude <= distance * distance;
         }
 
@@ -132,12 +138,93 @@ namespace Freyja.Prototype
         private bool Send(string name, Func<Vector3?> target, bool guiding, Action arrived)
         {
             Companion friend = Array.Find(companions, other => other.Name == name);
-            if (errand != null || friend == null || !friend.Following || friend.Lent || friend.Away || Waiting || takingCover ||
+            if (errand != null || friend == null || !friend.Following || friend.Lent || friend.Away || friend.Gone || Waiting || takingCover ||
                 rally != null || IslandWeather.Raining || scenes.Staged || scenes.Busy(name)) return false;
             var next = new Errand { Friend = friend, Target = target, Guiding = guiding, Arrived = arrived, Reach = guiding ? 3.2f : .4f };
             if (!Plot(next) || next.Left > (guiding ? LongestGuide : LongestFetch)) return false;
             errand = next;
             return true;
+        }
+
+        // Tarefas (spec 257)
+
+        private const float JobPace = 3.2f, ReturnPace = 5f, JobReach = .45f, JobMoved = 2.5f, Reunited = 9f, GiveUpSeconds = 5f;
+
+        /// <summary>Sai do lado de Nilo para trabalhar num lugar, até <see cref="ComeBack"/>.</summary>
+        internal void Work(string name, Func<Vector3?> place)
+        {
+            Companion friend = Array.Find(companions, other => other.Name == name);
+            if (friend == null) return;
+            if (errand?.Friend == friend) errand = null;
+            friend.Job = place;
+            friend.JobThere = friend.Coming = friend.Away = friend.Planted = false;
+            friend.JobGoal = Vector3.positiveInfinity;
+            friend.Stuck = 0f;
+            friend.ShowUntil = 0f;
+        }
+
+        /// <summary>Já chegou, ou não há caminho e trabalha de onde parou.</summary>
+        internal bool Working(string name) => Array.Exists(companions, friend => friend.Name == name && friend.Job != null && friend.JobThere);
+
+        internal void ComeBack(string name)
+        {
+            Companion friend = Array.Find(companions, other => other.Name == name);
+            if (friend == null) return;
+            friend.Job = null;
+            friend.JobThere = false;
+            friend.Coming = true;
+            friend.Stuck = 0f;
+        }
+
+        private void Labour(Companion friend, Vector3 nilo)
+        {
+            Vector3 here = friend.Root.position;
+            bool still = friend.Walker.Velocity.sqrMagnitude < .09f;
+            if (friend.Coming)
+            {
+                friend.Stuck = still ? friend.Stuck + StepSeconds : 0f;
+                // De perto, ou sem caminho, vale o passo de sempre, que também traz de volta quem ficou para trás.
+                if (CompanionTrail.Flat(here - nilo).magnitude < Reunited || friend.Stuck > StuckSeconds || !Ground(nilo, 1.5f, out Vector3 home))
+                {
+                    friend.Coming = false;
+                    friend.Stuck = 0f;
+                }
+                else friend.Walker.Steer(home, ReturnPace, true);
+                return;
+            }
+            if (!(friend.Job() is Vector3 point))
+            {
+                // A pessoa entrou em cena ou saiu de vista: ele espera onde está.
+                friend.JobThere = true;
+                friend.Walker.Halt();
+                return;
+            }
+            if (float.IsInfinity(friend.JobGoal.x) || CompanionTrail.Flat(point - friend.JobPoint).magnitude > JobMoved)
+            {
+                friend.JobPoint = point;
+                friend.JobThere = false;
+                friend.Stuck = 0f;
+                Vector3 aside = CompanionTrail.Flat(here - point);
+                aside = aside.sqrMagnitude > .01f ? aside.normalized : Vector3.forward;
+                friend.JobGoal = point;
+                for (int turn = 0; turn < 8; turn++)
+                {
+                    Vector3 way = Quaternion.Euler(0f, 45f * ((turn + 1) / 2) * (turn % 2 == 0 ? 1f : -1f), 0f) * aside;
+                    if (!Ground(point + way * 1.4f, .5f, out Vector3 goal) || Mathf.Abs(goal.y - point.y) > 1.2f || !Connected(here, goal, out _)) continue;
+                    friend.JobGoal = goal;
+                    break;
+                }
+            }
+            if (friend.JobThere) return;
+            friend.Stuck = still ? friend.Stuck + StepSeconds : 0f;
+            if (CompanionTrail.Flat(friend.JobGoal - here).magnitude <= JobReach || friend.Stuck > GiveUpSeconds)
+            {
+                friend.JobThere = true;
+                friend.Stuck = 0f;
+                friend.Walker.Halt();
+                return;
+            }
+            friend.Walker.Steer(friend.JobGoal, JobPace, true);
         }
 
         // Quem falta ouvir também anda: o caminho é refeito a cada meio segundo.
@@ -324,9 +411,12 @@ namespace Freyja.Prototype
                 if (friend.Lent && friend.Arm != null) friend.Arm.Point(Showing(friend));
                 if (!friend.Following || friend.Lent) continue;
                 if (friend.Away) Regroup(friend, nilo);
+                GroundMarks.Walk(ref friend.Gait, friend.Root);
                 // Chama olhando para Nilo e depois olha para o que achou.
-                Vector3? shown = Showing(friend);
-                Face(friend, shown ?? nilo, shown.HasValue ? 15f : 65f);
+                Vector3? shown = friend.Job != null ? null : Showing(friend);
+                // No trabalho, olha para o que faz.
+                if (friend.Job != null) Face(friend, friend.JobThere ? friend.JobPoint : friend.Root.position, 15f);
+                else Face(friend, shown ?? nilo, shown.HasValue ? 15f : 65f);
                 friend.Arm.Point(shown);
             }
 
@@ -358,6 +448,11 @@ namespace Freyja.Prototype
             if (scenes.Busy(friend.Name) || partner != null && partner == friend.Root)
             {
                 Stop(friend);
+                return;
+            }
+            if (friend.Gone && rally == null)
+            {
+                Labour(friend, nilo);
                 return;
             }
             if (takingCover) { Stop(friend); return; }
@@ -455,7 +550,11 @@ namespace Freyja.Prototype
         {
             errand = null;
             foreach (Companion friend in companions)
+            {
+                friend.Job = null;
+                friend.Coming = friend.JobThere = false;
                 if (friend.Held) Leave(friend);
+            }
             trail.Clear();
             place = null;
             Waiting = hasLast = false;
@@ -736,6 +835,7 @@ namespace Freyja.Prototype
         private void Regroup(Companion friend, Vector3 nilo)
         {
             friend.Away = false;
+            if (friend.Gone) return;
             if (takingCover)
             {
                 var spot = PoliceDock.Cover + (friend.Name == "Lara" ? PoliceDock.Lara : PoliceDock.Breno);

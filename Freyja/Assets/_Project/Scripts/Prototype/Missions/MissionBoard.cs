@@ -62,6 +62,7 @@ namespace Freyja.Prototype.Missions
             Open<HouseSearch>();
             Open<VillageChoices>();
             Open<IslandTouches>();
+            Open<CompanionTasks>();
             Open<IslandNight>();
         }
 

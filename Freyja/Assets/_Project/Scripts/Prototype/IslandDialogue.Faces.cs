@@ -90,6 +90,7 @@ namespace Freyja.Prototype
             GUILayout.Label(face.Name, paperHeading);
             GUILayout.Label("Última conversa: " + face.Place, paperMeta);
             GUILayout.Label(face.Time, paperMeta);
+            if (TrustIn(face.Name) is HouseTrust trust) GUILayout.Label($"{HouseAccess.HomeOf(face.Name)}: {HouseTrusts.Word(trust)}", paperMeta);
             GUILayout.EndVertical();
             GUILayout.EndHorizontal();
             GUILayout.Space(8f);

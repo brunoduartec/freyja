@@ -72,6 +72,7 @@ namespace Freyja.Prototype
         private SkinnedMeshRenderer outline;
         private GameObject body;
         private GameObject pool;
+        private GameObject drag;
         private PlayableGraph bodyGraph;
         private GUIStyle card;
         private string label = string.Empty;
@@ -313,6 +314,7 @@ namespace Freyja.Prototype
                     session.CameraRig.ObstacleMask);
                 pool.transform.localScale = Vector3.one * .6f;
             }
+            ShowDrag(animator, chest, spot.position.y);
             // O capim alto esconderia a poça.
             foreach (CoastalGrass grass in FindObjectsByType<CoastalGrass>(FindObjectsSortMode.None))
             {
@@ -324,6 +326,33 @@ namespace Freyja.Prototype
             Vector3 eye = focus + spot.rotation * bodyCameraOffset;
             session.CameraRig.ShowConversation(eye, Quaternion.LookRotation(focus - eye), bodyFov);
             session.CameraRig.Tick(1f);
+        }
+
+        // Arrasto curto pelo lado dos pés, com gotas secas, da beira da poça para fora. Nunca por cima dela.
+        private void ShowDrag(Animator animator, Vector3 chest, float height)
+        {
+            Vector3 feet = (animator.GetBoneTransform(HumanBodyBones.LeftFoot).position +
+                animator.GetBoneTransform(HumanBodyBones.RightFoot).position) * .5f;
+            Vector3 way = feet - chest;
+            way.y = 0f;
+            float toFeet = way.magnitude;
+            if (toFeet < .1f) return;
+            way /= toFeet;
+            float start = pool != null ? GroundMarks.Reach(pool.GetComponent<MeshFilter>().sharedMesh.vertices, way) + .04f : toFeet;
+            float end = Mathf.Max(toFeet + .9f, start + 1.1f);
+            LayerMask mask = session.CameraRig.ObstacleMask;
+            Vector3 Ground(Vector3 point) => BloodPool.OnGround(point, height, mask);
+
+            GroundMarks marks = GroundMarks.Create("Arrasto até o corpo", 3, 12);
+            drag = marks.gameObject;
+            marks.Add(chest + way * ((start + end) * .5f), -way, new Vector2(.22f, (end - start) * .5f),
+                GroundMarks.Shape.Arrasto, GroundMarks.Dragged, Ground);
+            if (pool == null) return;
+            var side = new Vector3(way.z, 0f, -way.x);
+            marks.Add(chest + way * (start + .22f) + side * .05f, way, new Vector2(.15f, .19f),
+                GroundMarks.Shape.Mancha, GroundMarks.DriedBlood, Ground);
+            marks.Add(chest + way * Mathf.Lerp(start, end, .65f) - side * .1f, way, new Vector2(.08f, .1f),
+                GroundMarks.Shape.Mancha, GroundMarks.DriedBlood, Ground);
         }
 
         // Inclina o corpo conforme o chão sob cabeça, pés e mãos e o ergue se alguma ponta ainda afundar.
@@ -355,6 +384,8 @@ namespace Freyja.Prototype
             if (bodyGraph.IsValid()) bodyGraph.Destroy();
             BloodPool.Remove(pool);
             pool = null;
+            GroundMarks.Remove(drag);
+            drag = null;
             if (body != null) Destroy(body);
             body = null;
             foreach (Renderer character in absent)

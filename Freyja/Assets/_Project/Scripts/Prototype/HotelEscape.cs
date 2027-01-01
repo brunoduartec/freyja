@@ -175,7 +175,11 @@ namespace Freyja.Prototype
                     cabin.Condition(true);
                 }
                 if (Crossed(Shot)) Sound(gunshot);
-                if (Crossed(Hit)) Sound(impact);
+                if (Crossed(Hit))
+                {
+                    Sound(impact);
+                    HitStop.Hold(.08f);
+                }
                 Board(dt);
                 if (age > Hit + 1.36f) return true;
             }

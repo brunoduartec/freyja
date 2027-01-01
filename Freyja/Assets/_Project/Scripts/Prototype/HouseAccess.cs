@@ -26,6 +26,14 @@ namespace Freyja.Prototype
                 ["Casa dos Seixas"] = new[] { "Dalva Seixas", "Osvaldo Seixas" }
             };
 
+        /// <summary>A casa em que esta pessoa mora, ou nulo.</summary>
+        internal static string HomeOf(string person)
+        {
+            foreach (var (house, people) in Residents)
+                if (person != null && Array.IndexOf(people, person) >= 0) return house;
+            return null;
+        }
+
         internal static bool IsPrivate(string house) => house != null && Residents.ContainsKey(house);
 
         internal static bool SameHouse(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);

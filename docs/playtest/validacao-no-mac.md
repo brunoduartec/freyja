@@ -128,7 +128,31 @@ Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
 10. **Lembranças:** curar e conversar de novo; sem cura, perguntar do sono no dia seguinte.
 11. Rodar o roteiro automático com e sem cura, até a última página.
 
-## 14. Procurar, mexer e fazer, caderno novo e escolhas (spec 256, 01/01)
+## 14. Tarefas de Lara e Breno (01/01)
+
+Spec 257, tudo por código. Atalhos no F3: “257: propor agora” e “257: terminar a tarefa”. A proposta só sai depois da primeira chuva e, no Dia 1, depois de Luana.
+
+1. **Propor e responder:** um dos dois propõe na legenda e aponta. Conversar com quem propôs: a saudação repete a proposta, com mandar e “Agora não”. Conversar com o outro: “Vai você”.
+2. **Ir e trabalhar:** quem foi anda até o lugar, para ao lado da pessoa e olha para ela, sem entrar em móvel. Passar por perto: uma fala, uma vez. O outro continua com Nilo.
+3. **Voltar:** cerca de uma hora do jogo (90 s) depois, chega, conta e aponta. O caderno ganha o próximo passo. Nada entra nos registros antes de Nilo perguntar ou mexer.
+4. **Achados:** gorro e garrafa no cais, folha no salão, tábua na horta e régua no salão. Ver se aparecem no chão, à vista e ao alcance, e se o gorro parece um gorro.
+5. **Ouvido:** mandar Lara ouvir no largo. A frase aparece em Hipóteses, e não nos registros.
+6. **Confiança:** na ficha da pessoa, “Casa … : desconfia / conversa / confia”. Sobe com a ajuda e cai com a entrega errada.
+7. **Salvar com alguém fora** e continuar; deixar anoitecer com alguém fora; chuva, cena e polícia durante a tarefa. A pessoa sempre volta.
+8. **Dias 2 e 3:** ver se um discorda do outro e se os chamados rareiam depois de três ignorados.
+
+## 15. Cinco técnicas visuais (01/01)
+
+Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
+
+1. **Testes:** `GroundMarksTests`, `JumpGraceTests` e `LoosePartsTests` em EditMode. Console sem erro em `GroundMarks.shader` e `CaisVisualProof.shader` e sem aviso de `LooseParts`.
+2. **Marcas:** pegadas de Nilo, Lara e Breno na areia e na terra, na direção do passo, sumindo em até 45 s e ausentes em pedra e madeira. Patas da pista até o lagarto, sumindo quando ele é pego. Patas no barro da calha. Marca de arrasto junto ao corpo, só enquanto ele está lá.
+3. **Conversas:** os dois rostos nítidos e o fundo desfocado, de perto, com alguém sentado e na câmera elevada. Conferir o halo em volta das pessoas e a saída para uma cena. Ajuste no F4, `Desfoque nas conversas`; em 0, desliga.
+4. **Tranco:** na captura pela polícia (e Nilo reaparece longe), na batida do motor, na queda do marinheiro e no auge da cura. O tempo volta ao normal sempre, também pausando durante ele.
+5. **Pulo:** pular logo ao sair de um degrau e apertar pouco antes de pousar. Um aperto, um pulo; nenhum depois de fechar uma conversa.
+6. **Partes soltas:** Rosa, Dalva, Elisa e Joana andando (saia sem rasgar nem atravessar demais as pernas), cabelo de Lara e mochila de Nilo correndo. Contorno de interação e cenas sem mudança. Anotar o custo no Profiler com o largo cheio.
+
+## 16. Procurar, mexer e fazer, caderno novo e escolhas (spec 256, 01/01)
 
 Tudo por código e modelos novos em `Resources/Missions`. Nada disso rodou no Unity 6.
 
