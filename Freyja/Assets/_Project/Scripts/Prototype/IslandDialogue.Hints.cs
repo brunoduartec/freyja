@@ -41,6 +41,7 @@ namespace Freyja.Prototype
             Mission = MissionStep,
             Nuno = MissionStep == FirstMission.Step.Nuno ? NunoNow() : default,
             Hour = hour,
+            SeekingWedge = SeekingWedge,
             FirstDay = Today(1),
             PageDropped = cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada"),
             PageRead = HasEntry("E11"),

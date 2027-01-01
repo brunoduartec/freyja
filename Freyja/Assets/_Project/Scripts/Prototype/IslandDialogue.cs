@@ -146,6 +146,8 @@ namespace Freyja.Prototype
         private Vector2 inventoryScroll;
         private InventoryPickup nearbyPickup;
         private const float ExplorationNoticeDuration = 2.5f;
+        /// <summary>Tempo do aviso na tela, conforme o tamanho do texto.</summary>
+        internal static float NoticeSeconds(string message) => Mathf.Clamp(2.4f + (message?.Length ?? 0) * .06f, ExplorationNoticeDuration, 7f);
         private string explorationNotice;
         private float explorationNoticeUntil;
         private bool pendingNotebookNotice;
@@ -442,7 +444,7 @@ namespace Freyja.Prototype
         private void ShowExplorationNotice(string message)
         {
             explorationNotice = message;
-            explorationNoticeUntil = Time.unscaledTime + ExplorationNoticeDuration;
+            explorationNoticeUntil = Time.unscaledTime + NoticeSeconds(message);
         }
 
         private bool Flees(Resident resident) => cinematics != null && cinematics.Shelter != null &&

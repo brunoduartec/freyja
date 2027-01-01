@@ -39,7 +39,7 @@ namespace Freyja.Prototype.Tests
         [Test]
         public void TheOpeningQuestionHasNoDestinationMarker()
         {
-            Assert.That(FirstMission.Objective(Step.Notice), Is.EqualTo("Por que ele queria o Breno no barco?"));
+            Assert.That(FirstMission.Objective(Step.Notice), Does.StartWith("Por que ele queria o Breno no barco?").And.Contain("Galpão do cais"));
             Assert.That(FirstMission.Place(Step.Notice), Is.Null);
             for (Step step = Step.Nuno; step < Step.Done; step++)
             {
@@ -47,6 +47,24 @@ namespace Freyja.Prototype.Tests
                 Assert.That(FirstMission.Place(step), Is.Not.Empty, step.ToString());
             }
             Assert.That(FirstMission.Objective(Step.Done), Is.Null);
+        }
+
+        [TestCase(8f, false, "Rosa e Caio no cais")]
+        [TestCase(9f, false, "Caio no largo")]
+        [TestCase(12f, true, "Rosa no cais")]
+        public void TheChoiceSaysWhereCaioIs(float hour, bool pageDropped, string expected)
+        {
+            string objective = FirstMission.Objective(Step.Luana, hour, pageDropped);
+            Assert.That(objective, Does.Contain(expected).And.Contain("Luana no salão"));
+            Assert.That(objective.Contains("Caio"), Is.EqualTo(!pageDropped));
+        }
+
+        [Test]
+        public void LongerNoticesStayLonger()
+        {
+            Assert.That(IslandDialogue.NoticeSeconds(null), Is.EqualTo(2.5f));
+            Assert.That(IslandDialogue.NoticeSeconds("Pregadas por fora. Preciso de uma alavanca."), Is.GreaterThan(4.5f));
+            Assert.That(IslandDialogue.NoticeSeconds(new string('a', 300)), Is.EqualTo(7f));
         }
 
         [TestCase(false, "Aboard", "LandingRule", false)]

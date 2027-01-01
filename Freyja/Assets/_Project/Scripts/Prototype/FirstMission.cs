@@ -24,12 +24,18 @@ namespace Freyja.Prototype
             return tornPage ? Step.Done : Step.Harbour;
         }
 
-        public static string Objective(Step step) => step switch
+        /// <summary>Caio troca o cais pelo largo, como na agenda dele.</summary>
+        internal const float CaioLeavesAt = 9f;
+
+        /// <param name="pageDropped">Artur já expulsou Caio do cais. Quem diz aonde ele foi é Rosa.</param>
+        public static string Objective(Step step, float hour = 8f, bool pageDropped = false) => step switch
         {
-            Step.Notice => "Por que ele queria o Breno no barco?",
+            Step.Notice => "Por que ele queria o Breno no barco? Veja o aviso no Galpão do cais ou fale com Nuno.",
             Step.Nuno => "Pergunte a Nuno quando sai o próximo barco.",
             // Depois de Nuno, três conversas abertas, em qualquer ordem (spec 245). A volta segue por Luana.
-            Step.Luana => "Escolha por onde seguir: Luana no salão, ou Rosa e Caio no cais.",
+            Step.Luana => pageDropped ? "Escolha por onde seguir: Luana no salão ou Rosa no cais."
+                : hour < CaioLeavesAt ? "Escolha por onde seguir: Luana no salão, ou Rosa e Caio no cais."
+                : "Escolha por onde seguir: Luana no salão, Rosa no cais ou Caio no largo.",
             Step.Ivo => "Encontre Ivo na escadaria entre o largo e a igreja.",
             Step.Mauro => "Leve o recado de Ivo a Mauro, na horta.",
             Step.Harbour => "Volte ao cais e procure Artur.",

@@ -52,6 +52,8 @@ namespace Freyja.Prototype
             public Step Mission;
             public (string Place, string Task) Nuno;
             public float Hour;
+            /// <summary>Depois de Nuno, o jogador foi atrás da cunha de Ivo, que está com Mauro.</summary>
+            public bool SeekingWedge;
             public bool FirstDay;
             /// <summary>Artur já deixou cair a folha, vista ou não.</summary>
             public bool PageDropped;
@@ -90,6 +92,10 @@ namespace Freyja.Prototype
         internal static Hint For(in Known known)
         {
             if (known.PatrolNear) return Patrol;
+            if (known.Mission == Step.Luana && known.SeekingWedge)
+                return Make("cunha", Says(Breno, "A horta é lá em cima, do lado da casa dos Neves. Sobe."),
+                    Says(Lara, "A cunha do Ivo tá com o Mauro. Ele devolve. Com desculpas."),
+                    Says(Breno, "Ou deixa o degrau e vai na Luana, no salão. Subida também."));
             if (known.Mission != Step.Done) return OnMission(known.Mission, known.Hour, known.CarryingLunch, known.Nuno);
             if (known.Nearby != null) return known.Nearby;
             if (known.FirstDay && !known.Carrying && !known.Cured && !known.Escaped && known.Garden != null) return known.Garden;
@@ -141,7 +147,7 @@ namespace Freyja.Prototype
                 Says(Lara, "Aposto que o Artur anota até espirro naquele caderno."),
                 Says(Breno, "Quem mexe com a carga sabe do barco. E do lanche.")),
             Step.Luana => Make("luana", Says(Breno, "A Luana fica no salão, lá no largo. É subida, claro."),
-                Says(Lara, "Ou fica no cais: a Rosa e o Caio moram com o homem do caderno."),
+                Says(Lara, "Ou a Rosa, no cais. Ela mora com o homem do caderno."),
                 Says(Lara, "A filha dele deve ter uma versão. Essa eu quero ouvir.")),
             Step.Ivo => Make("ivo", Says(Breno, hour < IvoLeavesAt
                     ? "Ele tá na escadaria, entre o largo e a igreja. Mais escada!"

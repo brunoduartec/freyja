@@ -45,6 +45,7 @@ namespace Freyja.Prototype.Tests
             for (Step step = Step.Notice; step < Step.Done; step++)
                 foreach (float hour in new[] { 8f, 17.5f })
                     yield return new Known { Mission = step, Hour = hour, FirstDay = true };
+            yield return new Known { Mission = Step.Luana, Hour = 10f, FirstDay = true, SeekingWedge = true };
             yield return new Known { Mission = Step.Ivo, Hour = 10f, FirstDay = true, CarryingLunch = true };
             foreach (Known known in EverySearch()) yield return known;
             foreach (Known searching in EverySearch())
@@ -90,6 +91,15 @@ namespace Freyja.Prototype.Tests
             Assert.That(Direction(Step.Ivo, 17f), Does.Contain("em casa"));
             Assert.That(Direction(Step.Mauro), Does.Contain("horta"));
             Assert.That(Direction(Step.Harbour), Does.Contain("cais"));
+        }
+
+        [Test]
+        public void TheWedgeLeadsToTheGardenOnlyWhileTheChoiceIsOpen()
+        {
+            Hint Seeking(Step step) => CompanionHints.For(new Known { Mission = step, Hour = 10f, FirstDay = true, SeekingWedge = true });
+            Assert.That(Seeking(Step.Luana).Direction.Text, Does.Contain("horta"));
+            Assert.That(Lines(Seeking(Step.Luana)).Any(line => line.Text.Contains("Luana")), Is.True, "o outro caminho segue lembrado");
+            Assert.That(Seeking(Step.Ivo).Key, Is.EqualTo("ivo"));
         }
 
         [TestCase("Píer", "vida_carga", "píer")]
@@ -269,6 +279,8 @@ namespace Freyja.Prototype.Tests
         [TestCase("world_mauro_neves", 6, 18, "vida_horta", "vida_horta")]
         [TestCase("world_artur", 6, 18, "vida_registro", "vida_corda")]
         [TestCase("world_rosa_marcal", 6, 18, "vida_rede", "vida_triagem")]
+        [TestCase("world_caio_marcal", 6, (int)FirstMission.CaioLeavesAt, "vida_corda", "vida_corda")]
+        [TestCase("world_caio_marcal", (int)FirstMission.CaioLeavesAt, 18, "vida_recados", "vida_recados")]
         public void PeopleAreWhereTheHintsSay(string resident, int from, int to, string place, string otherPlace)
         {
             ScheduleTextDocument Read(string path) => new ScheduleTextDocument(path, File.ReadAllText(Data + path));
