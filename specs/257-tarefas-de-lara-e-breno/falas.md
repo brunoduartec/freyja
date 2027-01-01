@@ -201,6 +201,16 @@ Escutar · oferecida das 11h15 às 15h · dura 1h
 | Pergunta nova a Vítor | Nilo: “O senhor vai trancar a porta hoje?” |
 | Resposta | Vítor: “Não. Falei pro meu filho que o trinco emperrou. … Trinco tá bom, marinheiro. Na noite do grito, eu apaguei a luz. Passei a vida no mar. Sei o que é procurar uma luz e não ter.” |
 
+## Quando um discorda do outro (Dias 2 e 3)
+
+Lara: “Discordo. Tenho ideia melhor, gênio. Fala comigo antes.” · Breno: “Eu iria por outro lado, Nilão. Fala comigo antes.”
+
+## Se Rosa ou Nuno estiver possuído
+
+- Rosa: “Ouvi o grito. Passei o trinco, como todos. Ele bateu em alguma porta. Não sei se foi na minha. Não perguntei.”
+- Nuno: “Fui eu. Ele chegou e não embarcou, e a conta fechou mesmo assim. Eu não sabia onde pôr.”
+- Nesse caso, ninguém ouve a fala de quem passa.
+
 ## O que é invenção minha
 
 O GDD dá o marinheiro morto, as portas trancadas ao pôr do sol, as brigas entre famílias e a vila que não cresce. O resto desta lista é invenção, à espera do Bruno:

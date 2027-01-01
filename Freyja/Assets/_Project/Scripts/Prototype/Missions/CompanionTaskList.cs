@@ -25,6 +25,7 @@ namespace Freyja.Prototype.Missions
                 AskTo = "Rosa Marçal",
                 Question = "Você ouviu alguma coisa de noite?",
                 Answer = "Ouvi o grito, igual todo mundo. E fiz igual todo mundo: passei o trinco. Ele bateu em alguma porta, criatura. Não sei se foi na minha. Não perguntei.",
+                Plain = "Ouvi o grito. Passei o trinco, como todos. Ele bateu em alguma porta. Não sei se foi na minha. Não perguntei.",
                 AnswerRecord = "T257_Grito"
             },
             new CompanionTask
@@ -43,6 +44,7 @@ namespace Freyja.Prototype.Missions
                 AskTo = "Nuno Pires",
                 Question = "Quem guardou o gorro do marinheiro?",
                 Answer = "Fui eu, seu Nilo. Não tem linha pra isso na lista. Ele chegou, não embarcou, e a conta fechou mesmo assim. Tecnicamente, eu não sabia onde pôr.",
+                Plain = "Fui eu. Ele chegou e não embarcou, e a conta fechou mesmo assim. Eu não sabia onde pôr.",
                 AnswerRecord = "T257_Guardado",
                 Model = "gorro", FindAt = "vida_carga", FindLabel = "Examinar o gorro", FindRecord = "T257_Gorro", FindPlace = "Armazém do cais",
                 Found = "Um gorro de marinheiro, seco e dobrado atrás das caixas. Alguém guardou e não contou."

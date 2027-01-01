@@ -58,7 +58,7 @@ namespace Freyja.Prototype.Missions
                 Talk(one.Friend, "Agora não.", one.Stay, when: () => Picked(one) && Of(one).Offered, then: () => Refuse(one));
                 if (one.AskTo != null)
                     Talk(one.AskTo, one.Question, one.Answer, one.AnswerRecord, () => Of(one).Done && Today == one.Day && Ready(one),
-                        () => Dialogue.CloseLead(LeadOf(one)));
+                        () => Dialogue.CloseLead(LeadOf(one)), plain: one.Plain);
                 if (one.Model != null)
                     Spot(() => finds.TryGetValue(one, out GameObject thing) ? thing.transform.position : Vector3.down * 900f, 2.4f,
                         () => Showing(one) ? one.FindLabel : null, () => Read(one), reaching: true).Thing = () => finds[one].transform;
@@ -70,7 +70,7 @@ namespace Freyja.Prototype.Missions
             }
         }
 
-        private static string LeadOf(CompanionTask task) => "T257_" + task.Id;
+        private static string LeadOf(CompanionTask task) => CompanionTask.LeadPrefix + task.Id;
         private bool Showing(CompanionTask task) => finds.TryGetValue(task, out GameObject thing) && thing.activeSelf && !Dialogue.HasEntry(task.FindRecord);
         // Quem trouxe um achado precisa que Nilo o veja antes de perguntar por ele.
         private bool Ready(CompanionTask task) => task.FindRecord == null || Dialogue.HasEntry(task.FindRecord);
@@ -95,6 +95,13 @@ namespace Freyja.Prototype.Missions
             foreach (string friend in Friends)
             {
                 if (!Party.CanTalk(friend, Player.position, CompanionVoice.EarshotDistance)) continue;
+                // O que ele já propôs em voz alta vale até Nilo responder ou passar a hora.
+                CompanionTask said = Array.Find(CompanionTaskList.All, one => one.Friend == friend && Of(one).Offered && Open(one));
+                if (said != null)
+                {
+                    picks[friend] = (said, 0f);
+                    continue;
+                }
                 HashSet<string> seen = memory[friend];
                 int known = 0;
                 foreach (string id in Dialogue.RecordsOf(day)) if (seen.Contains(id)) known++;
@@ -131,6 +138,7 @@ namespace Freyja.Prototype.Missions
                 if (voice.Spoken != null) return;
                 objected = null;
                 if (!Picked(other)) return;
+                Of(other).Offered = true;
                 CompanionHints.Line line = CompanionMind.Objection(other.Friend);
                 voice.Say(line.Speaker, line.Text);
                 return;
@@ -212,7 +220,7 @@ namespace Freyja.Prototype.Missions
         // Quem passa por lá ouve um pedaço do trabalho, uma vez.
         private void Overhear(Vector3 place)
         {
-            if (Of(current).Passed || current.Passing == null || !Near(place, PassingDistance) || Scenes.Voice.Spoken != null || !Dialogue.ReadyForCinematic ||
+            if (Of(current).Passed || current.Passing == null || Dialogue.OutOfSorts(current.PassingBy) || !Near(place, PassingDistance) || Scenes.Voice.Spoken != null || !Dialogue.ReadyForCinematic ||
                 Scenes.LiveInEarshot || !(Dialogue.Whereabouts(current.PassingBy) is Vector3 speaker) || Flat(speaker, place) > PassingDistance) return;
             Of(current).Passed = true;
             Scenes.Voice.Say(current.PassingBy.Split(' ')[0], current.Passing);
@@ -315,7 +323,7 @@ namespace Freyja.Prototype.Missions
 
         // Confiança das casas
 
-        /// <summary>O que a casa pensa deles, pelo sobrenome da família.</summary>
+        /// <summary>O que a casa pensa deles, pelo nome dela em <see cref="HouseAccess"/>.</summary>
         internal HouseTrust TrustOf(string house)
         {
             if (string.IsNullOrEmpty(house)) return HouseTrust.Confia;
@@ -323,7 +331,7 @@ namespace Freyja.Prototype.Missions
             foreach (var (task, state) in progress)
                 if (state.Done && task.House == house) helped++;
             wronged.TryGetValue(house, out int times);
-            return HouseTrusts.Of(helped, times, Campaign.Grudge(house) != null);
+            return HouseTrusts.Of(helped, times, Campaign.Grudge(Prototype.Campaign.HouseOf(HouseAccess.Residents[house][0])) != null);
         }
 
         // O que Nilo fez por cada família com as próprias mãos.
@@ -332,20 +340,20 @@ namespace Freyja.Prototype.Missions
             int good = 0;
             switch (house)
             {
-                case "Batista":
+                case "Casa dos Batista":
                     if (Board.Get<StepMission>().Firm) good++;
                     if (Scenes.Lunch != null && Scenes.Lunch.Delivered) good++;
                     break;
-                case "Neves":
+                case "Casa dos Neves":
                     if (Board.Get<SluiceMission>().Watered) good++;
                     break;
-                case "Seixas":
+                case "Casa dos Seixas":
                     if (Dialogue.HasEntry(PumpMission.Canal)) good++;
                     break;
-                case "Faria":
+                case "Casa de Amélia Faria":
                     if (Board.Get<VoiceMission>().Solved) good++;
                     break;
-                case "Gomes":
+                case "Casa dos Gomes":
                     if (Board.Get<FishingMission>().Told) good++;
                     break;
             }
@@ -355,7 +363,8 @@ namespace Freyja.Prototype.Missions
         /// <summary>O lagarto foi parar na mão errada: a casa se ressente.</summary>
         internal void Wronged(string resident)
         {
-            string house = Prototype.Campaign.HouseOf(resident);
+            string house = HouseAccess.HomeOf(resident);
+            if (house == null) return;
             wronged.TryGetValue(house, out int times);
             wronged[house] = times + 1;
         }
@@ -393,7 +402,11 @@ namespace Freyja.Prototype.Missions
             bool first = day < 0;
             day = Today;
             if (first) return;
-            if (phase != Phase.Home) Finish();
+            if (phase != Phase.Home)
+            {
+                Party.ComeBack(goer);
+                Finish();
+            }
             pending = objected = unanswered = null;
             foreach (CompanionTask task in progress.Keys)
                 if (task.Day != Today)
@@ -443,11 +456,8 @@ namespace Freyja.Prototype.Missions
             ignored = page.Count("ignorados");
             missed = page.Count("deixados");
             wronged.Clear();
-            foreach (string[] people in HouseAccess.Residents.Values)
-            {
-                string house = Prototype.Campaign.HouseOf(people[0]);
+            foreach (string house in HouseAccess.Residents.Keys)
                 if (page.Count("erro " + house) is var times && times > 0) wronged[house] = times;
-            }
             foreach (string friend in Friends)
             {
                 memory[friend].Clear();

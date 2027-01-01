@@ -1,4 +1,5 @@
 using System.Linq;
+using Freyja.Prototype.Missions;
 using UnityEngine;
 
 namespace Freyja.Prototype
@@ -17,7 +18,7 @@ namespace Freyja.Prototype
         internal bool HouseClosed(string house) => !HouseAccess.IsOpen(house,
             name => faces.All.Any(face => face.Name == name), IsDeadResident) &&
             // Casa que confia abre a porta mesmo sem conversa antes.
-            !(HouseAccess.Residents.TryGetValue(house, out string[] people) && TrustIn(people[0]) == HouseTrust.Confia);
+            !(HouseAccess.IsPrivate(house) && Missions?.Get<CompanionTasks>()?.TrustOf(house) == HouseTrust.Confia);
 
         private bool IsDeadResident(string name) =>
             cinematics != null && cinematics.Campaign != null && cinematics.Campaign.IsDead(name);

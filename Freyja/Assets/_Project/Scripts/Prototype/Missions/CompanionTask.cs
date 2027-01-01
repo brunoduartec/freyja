@@ -8,6 +8,8 @@ namespace Freyja.Prototype.Missions
     /// </summary>
     internal sealed class CompanionTask
     {
+        internal const string LeadPrefix = "T257_";
+
         internal string Id;
         internal int Day;
         internal TaskKind Kind;
@@ -31,6 +33,8 @@ namespace Freyja.Prototype.Missions
 
         /// <summary>Pergunta que passa a existir, a quem, e a resposta. O registro só entra quando Nilo pergunta.</summary>
         internal string AskTo, Question, Answer, AnswerRecord;
+        /// <summary>A mesma resposta sem o jeito de sempre (spec 250), para quem pode estar possuído.</summary>
+        internal string Plain;
 
         /// <summary>Procurar: o modelo de Resources/Missions, o posto junto do qual ele fica, e o que Nilo lê ao mexer.</summary>
         internal string Model, FindAt, FindLabel, FindRecord, FindPlace, Found;
@@ -39,7 +43,7 @@ namespace Freyja.Prototype.Missions
         internal string Heard;
 
         internal string Other => Friend == CompanionHints.Lara ? CompanionHints.Breno : CompanionHints.Lara;
-        /// <summary>Família que passa a confiar mais, ou nulo.</summary>
-        internal string House => With != null && With.Contains(" ") ? With.Substring(With.LastIndexOf(' ') + 1) : null;
+        /// <summary>Casa que passa a confiar mais, ou nulo.</summary>
+        internal string House => HouseAccess.HomeOf(With);
     }
 }

@@ -187,7 +187,10 @@ namespace Freyja.Prototype
         }
 
         /// <summary>O que a casa desta pessoa pensa de Nilo; nulo, ela não tem casa na ilha.</summary>
-        private HouseTrust? TrustIn(string person) => person.Contains(" ") ? Missions?.Get<CompanionTasks>()?.TrustOf(Campaign.HouseOf(person)) : null;
+        private HouseTrust? TrustIn(string person) => HouseAccess.HomeOf(person) is { } home ? Missions?.Get<CompanionTasks>()?.TrustOf(home) : null;
+
+        /// <summary>Quem perdeu o jeito de sempre não é ouvido de passagem.</summary>
+        internal bool OutOfSorts(string person) => Subdued(person);
 
         /// <summary>O morador mais perto entre os que servem, ou nulo.</summary>
         internal Vector3? Nearest(System.Predicate<string> wanted)
@@ -278,9 +281,15 @@ namespace Freyja.Prototype
         {
             get
             {
+                (string, string) errand = default;
                 for (int i = leads.Count - 1; i >= 0; i--)
-                    if (System.Array.IndexOf(unshared, leads[i].Scene) < 0) return (leads[i].Scene, leads[i].Text);
-                return default;
+                {
+                    if (System.Array.IndexOf(unshared, leads[i].Scene) >= 0) continue;
+                    // O que um dos dois foi buscar não toma a vez da missão.
+                    if (!leads[i].Scene.StartsWith(CompanionTask.LeadPrefix, System.StringComparison.Ordinal)) return (leads[i].Scene, leads[i].Text);
+                    if (errand == default) errand = (leads[i].Scene, leads[i].Text);
+                }
+                return errand;
             }
         }
     }
