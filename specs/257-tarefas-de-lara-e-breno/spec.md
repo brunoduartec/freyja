@@ -1,6 +1,6 @@
 # 257 · Lara e Breno pensam e têm tarefas
 
-*01/01/2027 · Proposta, aguarda aprovação do Bruno. Pedido: “Eu quero que Lara e Breno sejam inteligentes. Podemos usar alguma técnica de IA? Faz sentido eles terem algumas missões? Tipo procurar alguma pista ou fazer alguma tarefa para ganhar confiança das pessoas?” Abre o que a [244](../244-companheiros-do-nilo/spec.md) deixou de fora: missões próprias dos dois.*
+*01/01/2027 · Aprovada pelo Bruno em 01/01. A etapa 1 só começa depois do teste do PR 30 no Unity 6. Pedido: “Eu quero que Lara e Breno sejam inteligentes. Podemos usar alguma técnica de IA? Faz sentido eles terem algumas missões? Tipo procurar alguma pista ou fazer alguma tarefa para ganhar confiança das pessoas?” Abre o que a [244](../244-companheiros-do-nilo/spec.md) deixou de fora: missões próprias dos dois.*
 
 Hoje os dois reagem a regras fixas. Com esta spec, cada um escolhe o que fazer, explica por quê e, com o aceite de Nilo, sai para fazer. O jogador passa a dividir o dia com dois amigos, e não só a ouvi-los.
 
