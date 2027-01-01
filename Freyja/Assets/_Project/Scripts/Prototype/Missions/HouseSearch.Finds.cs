@@ -116,12 +116,16 @@ namespace Freyja.Prototype.Missions
             },
             new Find
             {
-                Id = "LuanaQuadro", Label = "Olhar o quadro contra a luz", Place = new Vector3(416.5f, 8.35f, -1.85f), From = 2, To = 2, Owner = "Luana Batista",
+                Id = "LuanaQuadro", Label = "Olhar o quadro contra a luz", Place = new Vector3(416.5f, 8.35f, -1.85f), From = 2, To = 2, Indoors = true, Owner = "Luana Batista",
                 Source = "Quadro da sala", Where = "Sala de aula",
                 Clear = See("Uma conta com um erro no meio.", "De lado, a luz mostra o giz de baixo: a mesma conta, com o mesmo erro, escrita muitas vezes uma por cima da outra.",
                     "No quadro da sala, a conta que Luana errou foi escrita muitas vezes por cima dela mesma, sempre com o mesmo erro.")
             },
-            Aside("SalaGlobo", null, "Girar o globo com o dedo", 416.21f, 7.9f, -2.85f, "Alguém marcou a ilha com um ponto de tinta. É maior que a ilha.", 2, 2),
+            new Find
+            {
+                Id = "SalaGlobo", Label = "Olhar o globo", Place = new Vector3(416.21f, 7.9f, -2.85f), From = 2, To = 2, Indoors = true,
+                Clear = See("Alguém marcou a ilha com um ponto de tinta. O ponto é maior que a ilha.")
+            },
             new Find
             {
                 Id = "SaraGaveta", House = Faria, Model = "Gaveta_Papeis", Label = "Ler os papéis da gaveta", Place = new Vector3(420.46f, 11.38f, 6.82f), Turn = 15f,
@@ -207,16 +211,19 @@ namespace Freyja.Prototype.Missions
 
         internal readonly struct Showing
         {
-            internal readonly string Find, Who, Question, Answer, Plain, Record;
+            internal readonly string Find, Who, Question, Answer, Record;
+            /// <summary>Possuído; e, no Dia 1, quem foi possuído e voltou a si.</summary>
+            internal readonly string Plain, Back;
             internal readonly int From, To;
 
-            internal Showing(string find, string who, string question, string answer, string plain = null, string record = null, int from = 1, int to = 4)
+            internal Showing(string find, string who, string question, string answer, string plain = null, string record = null, int from = 1, int to = 4, string back = null)
             {
                 Find = find;
                 Who = who;
                 Question = question;
                 Answer = answer;
                 Plain = plain;
+                Back = back;
                 Record = record;
                 From = from;
                 To = to;
@@ -230,16 +237,20 @@ namespace Freyja.Prototype.Missions
         {
             new Showing("ArturTiras", Artur, "Juntei a folha que o senhor rasgou.",
                 "Ele pediu uma noite. Uma! E eu assinei, visitante. Eu assino tudo. Essa eu rasguei pra não ter que conferir de novo.",
-                "Está tudo conferido. Artur Marçal. Artur Marçal.", to: 1),
+                "Está tudo conferido. Artur Marçal. Artur Marçal.", to: 1,
+                back: "Meu nome, e só o meu nome. Eu não lembro de escrever isso, visitante. Lembro de não conseguir parar. Não anota."),
             new Showing("RosaFio", Rosa, "Puxei o fio daquela rede.",
                 "Puxou? Então você viu. Cortei no escuro e acabei a carreira assim mesmo. Não faz essa cara, criatura. Segura essa ponta.",
-                "Puxou? Não faz mal. Eu dou o nó de novo.", to: 1),
+                "Puxou? Não faz mal. Eu dou o nó de novo.", to: 1,
+                back: "O mesmo nó, é? Uma mão dava, a outra tirava. Amanhã eu acabo essa carreira, criatura. E você segura a ponta."),
             new Showing("NunoCartas", Nuno, "Achei umas folhas amassadas no chão.",
                 "Tecnicamente, é uma carta só. Com vários começos. Tem regra pra dar baixa em ferramenta, seu Nilo. Pra pedir desculpa eu não achei.",
-                "São folhas. Pode deixar onde estavam.", to: 1),
+                "São folhas. Pode deixar onde estavam.", to: 1,
+                back: "“A quem mora na L1.” Isso não é carta, seu Nilo. Tecnicamente, não é nada. Amanhã eu escrevo a que eu tô devendo."),
             new Showing("RitaCaderno", Rita, "Eu li o seu caderno.",
                 "Leu. Anotado. Então viu que eu também tô na lista, zero compras. Quem escreve não pode se deixar de fora.",
-                "Pode ler de novo, se quiser.", to: 1),
+                "Pode ler de novo, se quiser.", to: 1,
+                back: "“Trinta.” Isso eu não anotei. Quer dizer, a letra é minha, zero compras. Arranca a página. Eu pago o caderno."),
             new Showing("LuanaManha", "Luana Batista", "Vi o seu caderno desta manhã.",
                 "Eu escrevi isso? Tá. Não apaga. Quero ver onde a minha letra volta.", "Já vou.", from: 2),
             new Showing("SaraGaveta", "Sara Faria", "Li o que estava na gaveta.",

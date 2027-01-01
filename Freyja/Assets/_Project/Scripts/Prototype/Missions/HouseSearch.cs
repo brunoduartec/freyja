@@ -32,6 +32,8 @@ namespace Freyja.Prototype.Missions
             internal Look Clear, Guilty;
             /// <summary>Só aparece com este registro no caderno.</summary>
             internal string After;
+            /// <summary>Dentro de um prédio público: só se olha de dentro.</summary>
+            internal bool Indoors;
             /// <summary>Origem escrita no caderno; nula, o objeto não vira registro.</summary>
             internal string Source, Where;
             internal bool Recorded => Source != null;
@@ -94,7 +96,7 @@ namespace Freyja.Prototype.Missions
 
         // O que é da cena volta a ser cenário depois de visto.
         private bool Offers(Find find) => Here(find) && (find.Model != null || !seen.Contains(find.Id)) &&
-            Mathf.Abs(Player.position.y - find.Place.y) < 2f && (find.House == null || BuildingReveal.Shares(Player.position, find.Place));
+            Mathf.Abs(Player.position.y - find.Place.y) < 2f && (find.House == null && !find.Indoors || BuildingReveal.Shares(Player.position, find.Place));
 
         private void Open(Find find)
         {
@@ -142,7 +144,7 @@ namespace Freyja.Prototype.Missions
             if (owner == null || Campaign.IsDead(find.Owner) || !owner.gameObject.activeInHierarchy || !BuildingReveal.Shares(owner.transform.position, find.Place) ||
                 (owner.transform.position - Player.position).sqrMagnitude > CaughtReach * CaughtReach) return false;
             caught[find.Owner] = Day;
-            Clock.SetHour(Mathf.Min(Clock.Hour + CaughtHours, Environment.CoastalDayNight.DayEnd));
+            Clock.SetHour(Mathf.Max(Clock.Hour, Mathf.Min(Clock.Hour + CaughtHours, Environment.CoastalDayNight.DayEnd)));
             Dialogue.Tell(find.Owner.Split(' ')[0] + ": “" + scold.Now + "”");
             return true;
         }
@@ -151,6 +153,7 @@ namespace Freyja.Prototype.Missions
         {
             if (Time.unscaledTime < nextLook || Player == null) return;
             nextLook = Time.unscaledTime + .4f;
+            if (!Dialogue.ScreenOpen) open = null;
             foreach (var (find, thing) in made)
                 if (thing.activeSelf != Here(find) && open != find) thing.SetActive(Here(find));
             if (Board.Paused || Scenes.Staged) return;
@@ -218,7 +221,15 @@ namespace Freyja.Prototype.Missions
         private void PrepareTalk()
         {
             foreach (var talk in Talks)
-                Talk(talk.Who, talk.Question, talk.Answer, talk.Record, () => Dialogue.HasEntry(talk.Find) && Day >= talk.From && Day <= talk.To, plain: talk.Plain);
+            {
+                bool Open() => Dialogue.HasEntry(talk.Find) && Day >= talk.From && Day <= talk.To;
+                // A resposta acompanha o que o objeto mostrou: possuído, de volta a si ou inocente.
+                bool Gone() => talk.Plain != null && Prototype.Campaign.Possessed(Day) == talk.Who && !Campaign.CuredToday;
+                bool Back() => talk.Back != null && Prototype.Campaign.Possessed(1) == talk.Who && !Gone();
+                Talk(talk.Who, talk.Question, talk.Answer, talk.Record, () => Open() && !Gone() && !Back());
+                if (talk.Plain != null) Talk(talk.Who, talk.Question, talk.Plain, talk.Record, () => Open() && Gone(), plain: talk.Plain);
+                if (talk.Back != null) Talk(talk.Who, talk.Question, talk.Back, talk.Record, () => Open() && Back());
+            }
             foreach (var (who, scold) in Scolds)
                 Dialogue.AddMood(who, () => caught.TryGetValue(who, out int day) && Day <= day + 1 ? scold.Later : null);
         }
@@ -260,7 +271,8 @@ namespace Freyja.Prototype.Missions
             caught.Clear();
             open = null;
             inside = null;
-            lead = null;
+            // O caderno pode ter voltado com um passo já cumprido: o próximo acerto sempre reescreve.
+            lead = string.Empty;
             foreach (Find find in All)
             {
                 if (page.Is("visto_" + find.Id)) seen.Add(find.Id);
