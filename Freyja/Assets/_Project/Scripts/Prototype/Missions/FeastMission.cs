@@ -271,7 +271,9 @@ namespace Freyja.Prototype.Missions
 
         // As casas
 
-        private bool Willing(House house) => house.Name switch
+        private bool Willing(House house) => Campaign.Grudge(house.Name) == null && Ready(house);
+
+        private bool Ready(House house) => house.Name switch
         {
             "Marçal" => tape, "Faria" => room, "Seixas" => water, "Batista" => listed, _ => true
         };
@@ -286,16 +288,41 @@ namespace Freyja.Prototype.Missions
                 string invitation = house.People.Length == (reply.Loss == null ? 1 : 2) ? "Vai ter mesa no largo hoje. Você vem?" : Invitation;
                 Talk(reply.Person, invitation, reply.Answer, null, () => Asks() && Willing(house), () => Accept(house));
                 if (reply.Refusal != null)
-                    Talk(reply.Person, invitation, reply.Refusal, null, () => Asks() && !Willing(house), () =>
+                    Talk(reply.Person, invitation, reply.Refusal, null, () => Asks() && Campaign.Grudge(house.Name) == null && !Ready(house), () =>
                     {
                         house.Asked = true;
                         Follow();
                     });
             }
+            PrepareGrudges(isDead);
             Talk("Joaquim Neves", "Você também vem?", "Levo as mudas de tempero, doutor. Faz tantas colheitas que nem lembro de que lado eu sentava. Vou sentar nos dois. O nosso assunto fica aqui.",
                 null, () => Inviting && !isDead("Mauro Neves"));
             Talk("Joaquim Neves", "Você também vem?", "Vou me sentar com a Elisa. Levo as mudas de tempero que o meu filho plantou. Fundo demais. Vingaram todas.",
                 null, () => Inviting && isDead("Mauro Neves"));
+        }
+
+        // O preço do chute (spec 254): a casa de quem voltou a si sem explicação não se senta à mesa até ouvir a verdade.
+        private void PrepareGrudges(Func<string, bool> isDead)
+        {
+            foreach (House house in houses)
+            foreach (string person in house.People)
+            foreach (string cured in Grudges.Healed)
+            {
+                if (Grudges.Refusal(person, cured) is not { } refusal) continue;
+                Talk(person, Invitation, refusal, null, () => Inviting && !house.Coming && !isDead(person) &&
+                    (Campaign.Owes(person) ? cured == person : Campaign.Grudge(house.Name) == cured), () =>
+                    {
+                        house.Asked = true;
+                        Follow();
+                    });
+            }
+            foreach (string cured in Grudges.Healed)
+                Talk(cured, Grudges.Confession, Grudges.Forgiveness(cured), null,
+                    () => Campaign.Day <= Prototype.Campaign.LastDay && Campaign.Owes(cured), () =>
+                    {
+                        Campaign.Admit(cured);
+                        Follow();
+                    });
         }
 
         private void Accept(House house)
@@ -468,6 +495,14 @@ namespace Freyja.Prototype.Missions
                     if (dark) Show(lamp);
                     else if (lamp.Own != null) Force(lamp, null);
             }
+            // Quem já tinha aceitado volta atrás quando alguém da casa é curado no chute.
+            foreach (House house in houses)
+                if (house.Coming && Campaign.Grudge(house.Name) is { } hurt)
+                {
+                    house.Coming = false;
+                    house.Asked = true;
+                    Dialogue.Tell($"A casa {house.Name} voltou atrás. {hurt.Split(' ')[0]} quer saber como eu sabia.");
+                }
             Follow();
         }
 
@@ -486,6 +521,7 @@ namespace Freyja.Prototype.Missions
                     : Dialogue.Has(CisternKey) && !Campaign.IsDead("Osvaldo Seixas") ? "Levar a chave da cisterna a Osvaldo, na borda dela."
                     : Dialogue.Has(Tape) ? "Devolver a gravação a Rosa, no cais."
                     : !Inviting ? Everything ? "No terceiro dia, chamar cada casa para a mesa do largo." : "Antes da mesa, devolver o que não é seu: a chave da escola, a da cisterna, a gravação de Rosa. E ler a lista no largo."
+                    : stuck != null && Campaign.Grudge(stuck.Name) is { } hurt ? $"Contar a {hurt.Split(' ')[0]} que foi palpite. Sem isso, a casa {stuck.Name} não vem."
                     : stuck != null ? stuck.Name switch
                     {
                         "Marçal" => "Pedir a Lara a gravação de Rosa.", "Faria" => "Procurar a chave da sala, num prego da parede da escola.",

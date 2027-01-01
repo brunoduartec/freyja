@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
 namespace Freyja.Prototype
 {
@@ -18,6 +19,61 @@ namespace Freyja.Prototype
             /// <summary>O lagarto fugiu da mão dessa pessoa: a acusação caiu e fica riscada.</summary>
             public bool Fallen;
         }
+
+        /// <summary>O que os amigos veem de errado nas peças. Nunca olha quem está possuído.</summary>
+        internal enum Flaw { None, TooFew, SameMouth, OwnWords, OffTopic }
+
+        internal readonly struct Piece
+        {
+            public readonly string Id, Source, Content;
+            public readonly bool Spoken;
+
+            public Piece(string id, string source, string content, bool spoken)
+            {
+                Id = id;
+                Source = source;
+                Content = content;
+                Spoken = spoken;
+            }
+        }
+
+        /// <summary>Confere só autoria, assunto e origem. Basta um par sem defeito; sem nenhum, vale o defeito do primeiro.</summary>
+        internal static Flaw Check(string resident, IReadOnlyList<Piece> pieces)
+        {
+            if (pieces == null || pieces.Count < Pieces) return Flaw.TooFew;
+            Flaw first = Flaw.None;
+            for (int i = 0; i < pieces.Count; i++)
+                for (int j = i + 1; j < pieces.Count; j++)
+                {
+                    Flaw flaw = Check(resident, pieces[i], pieces[j]);
+                    if (flaw == Flaw.None) return Flaw.None;
+                    if (first == Flaw.None) first = flaw;
+                }
+            return first;
+        }
+
+        private static Flaw Check(string resident, Piece a, Piece b)
+        {
+            string from = Campaign.OriginOf(a.Id, a.Source), other = Campaign.OriginOf(b.Id, b.Source);
+            if (a.Spoken && from == resident || b.Spoken && other == resident) return Flaw.OwnWords;
+            if (!Concerns(resident, a) || !Concerns(resident, b)) return Flaw.OffTopic;
+            return from == other ? Flaw.SameMouth : Flaw.None;
+        }
+
+        private static bool Concerns(string resident, Piece piece) => Campaign.Signals(piece.Id, resident) ||
+            !piece.Spoken && piece.Source == resident ||
+            piece.Content != null && Regex.IsMatch(piece.Content, @"\b" + Regex.Escape(FirstName(resident)) + @"\b");
+
+        internal static CompanionHints.Line Comment(Flaw flaw) => flaw switch
+        {
+            Flaw.SameMouth => CompanionHints.Says(CompanionHints.Lara, "É a mesma boca duas vezes, gênio. Isso é um eco, não são duas pistas."),
+            Flaw.OwnWords => CompanionHints.Says(CompanionHints.Lara, "Essa quem contou foi a própria pessoa. Ninguém se entrega assim de graça."),
+            Flaw.OffTopic => CompanionHints.Says(CompanionHints.Breno, "Essa aí não fala da pessoa, Nilão. Eu li duas vezes. Com fome, mas li."),
+            _ => CompanionHints.Says(CompanionHints.Lara, "Dá pra defender. Não quer dizer que é verdade, gênio. Quer dizer que dá.")
+        };
+
+        /// <summary>Na tela de entrega, quando as peças não passam pelos amigos.</summary>
+        internal const string Doubt = "Lara: “Vão perguntar como você sabia, gênio. Tem resposta?”";
 
         private readonly List<Accusation> all = new();
 

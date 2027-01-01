@@ -393,5 +393,18 @@ namespace Freyja.Prototype.Tests
                 Assert.That(CompanionHints.Passed(clue), Is.Not.Null, clue);
             Assert.That(CompanionHints.Passed("E99"), Is.Null);
         }
+
+        [TestCase(true, false, 20f, 5f, false, 0f, "Go")]
+        [TestCase(true, false, 20f, 8f, false, 0f, "Wait")]
+        [TestCase(true, false, 20f, 6f, true, 3f, "Wait")]
+        [TestCase(true, false, 20f, 4f, true, 3f, "Go")]
+        [TestCase(true, false, 20f, 8f, true, 15f, "Quit")]
+        [TestCase(true, false, 20f, 19f, false, 0f, "Quit")]
+        [TestCase(false, false, 9f, 12f, false, 0f, "Go")]
+        [TestCase(false, false, .2f, 12f, false, 0f, "There")]
+        [TestCase(false, true, 2f, 12f, false, 21f, "Quit")]
+        public void WhoeverLeadsWaitsForNiloAndGivesUpWhenHeLeaves(bool guiding, bool arrived, float left, float gap, bool waiting,
+            float stood, string expected) =>
+            Assert.That(CompanionErrand.Decide(guiding, arrived, left, .5f, gap, waiting, stood).ToString(), Is.EqualTo(expected));
     }
 }

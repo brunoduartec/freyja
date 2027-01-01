@@ -84,6 +84,8 @@ namespace Freyja.Prototype
             thoughtAt = now;
             nextThought = Time.unscaledTime + ThinkSeconds;
             FreshLink = null;
+            suggested = default;
+            witnessed = null;
             ideas = System.Array.Empty<CompanionHints.Line>();
             // Na isca, diante da mina e perto da dupla do continente, só interessa o que está acontecendo ali.
             if (StoryDay > Campaign.LastDay || Cured(StoryDay) || Missions?.Get<LureMission>()?.GardenHint != null ||
@@ -97,16 +99,53 @@ namespace Freyja.Prototype
                 var links = CompanionIdeas.Links(notebook.ConvertAll(entry => entry.Id), from, compared);
                 if (links.Count > 0)
                 {
+                    suggested = links[0];
                     thoughts.Add(CompanionIdeas.Compare(TitleOf(links[0].Old), TitleOf(links[0].New)));
                     if (links[0].New == notebook[notebook.Count - 1].Id) FreshLink = thoughts[0];
                 }
             }
             if (NearestWitness() is { } witness)
+            {
+                witnessed = witness;
                 thoughts.Add(CompanionIdeas.Unheard(witness.Name,
                     BuildingReveal.At(witness.Anchor.position)?.DisplayName ?? FindNearestLandmark(witness.Anchor.position).Name));
+            }
             if ((thoughts.Count > 0 || LatestSharedLead.Text != null) && CompanionIdeas.Sun(hour) is { } sun) thoughts.Add(sun);
             return ideas = thoughts.ToArray();
         }
+
+        // O par que Lara marcou: o caderno abre nele uma vez.
+        private (string Old, string New) marked, suggested;
+        private Resident witnessed;
+
+        /// <summary>Lara marca no caderno os dois registros de que acabou de falar.</summary>
+        internal void Mark(CompanionHints.Line idea)
+        {
+            if (suggested.Old != null && idea.Text == CompanionIdeas.Compare(TitleOf(suggested.Old), TitleOf(suggested.New)).Text) marked = suggested;
+        }
+
+        private void OpenMarked()
+        {
+            (string old, string late) = marked;
+            marked = default;
+            if (old == null || compared.Contains(CompanionIdeas.PairKey(old, late))) return;
+            NotebookEntry first = notebook.Find(entry => entry.Id == old), second = notebook.Find(entry => entry.Id == late);
+            if (first == null || second == null) return;
+            pinnedEntry = first;
+            SelectEntry(second);
+        }
+
+        /// <summary>A pessoa de quem a ideia fala e como achá-la enquanto ainda tem o que contar; nulo, a ideia não é sobre ninguém.</summary>
+        internal (string Name, System.Func<Vector3?> Where)? Witness(CompanionHints.Line idea)
+        {
+            if (witnessed == null || witnessed.Anchor == null || !idea.Text.StartsWith($"Falta ouvir {witnessed.Name.Split(' ')[0]},", System.StringComparison.Ordinal)) return null;
+            Resident who = witnessed;
+            return (who.Name, () => who.Anchor != null && who.Anchor.gameObject.activeInHierarchy && !IsDeadResident(who.Name) &&
+                System.Array.Exists(who.Topics, HasNews) ? who.Anchor.position : (Vector3?)null);
+        }
+
+        /// <summary>A pista pode ser mostrada por Lara ou Breno.</summary>
+        internal bool Shareable(string id) => System.Array.IndexOf(unshared, id) < 0;
 
         private string TitleOf(string id) => notebook.Find(entry => entry.Id == id).Title;
 

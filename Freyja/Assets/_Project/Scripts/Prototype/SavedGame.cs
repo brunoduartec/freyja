@@ -102,6 +102,8 @@ namespace Freyja.Prototype
         // Quem já se apresentou, o que cada um já disse e a resposta que ficou no meio hoje.
         public List<string> Known = new(), Wondered = new();
         public List<Said> Heard = new(), Unfinished = new();
+        // O que sustentou a cura provada de cada dia; Who é o dia.
+        public List<Said> Reasons = new();
 
         public List<Item> Items = new();
         public List<string> Collected = new();

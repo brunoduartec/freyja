@@ -20,7 +20,9 @@ namespace Freyja.Prototype
         internal const float SpacingSeconds = 60f;
         /// <summary>Depois de uma conversa, o tempo de Lara ligar o que acabou de ouvir.</summary>
         private const float LinkSeconds = 8f;
-        private const float FirstSeconds = 40f, DirectionSeconds = 120f;
+        private const float FirstSeconds = 40f, DirectionSeconds = 120f, IdeaSeconds = 45f;
+        // Chamar para ver uma pista: o tempo que Nilo tem para reparar sozinho, e o descanso depois de outra fala.
+        private const float NoticeSeconds = 6f, FetchRest = 20f, FetchDistance = 14f;
         // Uma pista passa a contar de perto e fica para trás quando Nilo se afasta.
         private const float PassingDistance = 4f, LeavingDistance = 7f, SameFloor = 2.5f;
         // Duas linhas na legenda maior ainda cabem acima do aviso do caderno e da ação do E.
@@ -40,6 +42,7 @@ namespace Freyja.Prototype
         private readonly HashSet<(string Step, string Text)> volunteered = new();
         // Ligações que Lara já comentou sem ninguém pedir.
         private readonly HashSet<string> linked = new();
+        private readonly Dictionary<string, float> unnoticed = new();
         private bool heard, directed;
         private float idle, lastUnasked = float.NegativeInfinity, nextCheck, lastCheck;
         private string lastText, lastKey;
@@ -101,7 +104,7 @@ namespace Freyja.Prototype
             WatchClues();
             if (!panels.Dialogue.ReadyForCinematic) return;
             idle += elapsed;
-            Volunteer();
+            if (!FetchClue(elapsed)) Volunteer();
         }
 
         private void Refresh()
@@ -177,6 +180,49 @@ namespace Freyja.Prototype
             volunteered.Add((hint.Key, idea.Text));
             panels.Dialogue.NameCited(idea.Text);
             Show(idea.Speaker, idea.Text);
+            panels.Dialogue.Mark(idea);
+            // Breno não só diz quem falta ouvir: vai na frente até a pessoa.
+            if (panels.Dialogue.Witness(idea) is { } witness)
+                scenes.Party.Guide(idea.Speaker, witness.Where, () =>
+                {
+                    CompanionHints.Line led = CompanionIdeas.Led(witness.Name);
+                    Say(led.Speaker, led.Text);
+                });
+        }
+
+        // Nilo está perto de uma pista e não repara nela: um dos dois vai até lá e chama. Uma vez por pista.
+        private bool FetchClue(float elapsed)
+        {
+            if (hint.Quiet || scenes.Party == null || scenes.Party.OnErrand || Time.unscaledTime - lastUnasked < FetchRest || Spoken != null ||
+                scenes.PatrolWithin(panels.Player.position, 24f)) return false;
+            if (!panels.Dialogue.NoticeRead && panels.NoticeAnchor is { } notice && notice != null &&
+                Fetch(CompanionHints.Notice, notice, () => !panels.Dialogue.NoticeRead, elapsed)) return true;
+            foreach (ReadableClue clue in ReadableClue.Active)
+                if (panels.Dialogue.Shareable(clue.Id) && !panels.Dialogue.HasEntry(clue.Id) &&
+                    Fetch(clue.Id, clue.transform, () => clue != null && clue.isActiveAndEnabled && !panels.Dialogue.HasEntry(clue.Id), elapsed)) return true;
+            return false;
+        }
+
+        private bool Fetch(string clue, Transform place, System.Func<bool> unread, float elapsed)
+        {
+            if (commented.Contains(clue)) return false;
+            Vector3 offset = panels.Player.position - place.position;
+            // Atrás de uma parede, nem eles teriam visto.
+            if (CompanionTrail.Flat(offset).magnitude > FetchDistance || Mathf.Abs(offset.y) > SameFloor ||
+                BuildingReveal.At(place.position) != BuildingReveal.At(panels.Player.position)) return false;
+            unnoticed.TryGetValue(clue, out float seen);
+            unnoticed[clue] = seen += elapsed;
+            if (seen < NoticeSeconds) return false;
+            CompanionHints.Line line = CompanionHints.Fetched(clue);
+            if (Near(line.Speaker) == null || !scenes.Party.Fetch(line.Speaker, () => place != null && unread() ? place.position : (Vector3?)null))
+            {
+                // Sem caminho agora: tenta de novo daqui a pouco, e não a cada checagem.
+                unnoticed[clue] = 0f;
+                return false;
+            }
+            commented.Add(clue);
+            Say(line.Speaker, line.Text);
+            return true;
         }
 
         // Longe dos dois, Nilo só tem o que já ouviu.
@@ -201,7 +247,7 @@ namespace Freyja.Prototype
             }
             if (turn > remarks)
             {
-                if (idle < DirectionSeconds) return;
+                if (idle < IdeaSeconds || scenes.Party.OnErrand) return;
                 foreach (CompanionHints.Line idea in panels.Dialogue.Ideas(clock.Hour))
                 {
                     if (volunteered.Contains((hint.Key, idea.Text)) || Near(idea.Speaker) == null) continue;

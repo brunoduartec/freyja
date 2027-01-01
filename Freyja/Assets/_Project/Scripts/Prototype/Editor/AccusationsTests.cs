@@ -105,5 +105,30 @@ namespace Freyja.Prototype.Tests
             back.Restore(new SavedGame());
             Assert.That(back.All, Is.Empty);
         }
+
+        [TestCase("dalva caio", "None")]
+        [TestCase("dalva dalva2", "SameMouth")]
+        [TestCase("dalva rosa", "OwnWords")]
+        [TestCase("dalva mar", "OffTopic")]
+        [TestCase("dalva", "TooFew")]
+        [TestCase("mar dalva caio", "None")]
+        public void FriendsFindTheSameFlawWhoeverIsPossessed(string names, string expected)
+        {
+            var all = new Dictionary<string, Accusations.Piece>
+            {
+                ["dalva"] = new("DalvaOnRosa", Dalva, "Passou e não deu bom-dia.", true),
+                ["caio"] = new("CaioOnRosa", Caio, "A mãe não dormiu.", true),
+                ["dalva2"] = new("x", Dalva, "Rosa de novo.", true),
+                ["rosa"] = new("x", Rosa, "Rosa diz que está bem.", true),
+                ["mar"] = new("x", Caio, "O mar está rosado.", true),
+            };
+            var pieces = new List<Accusations.Piece>();
+            foreach (string name in names.Split(' ')) pieces.Add(all[name]);
+            foreach (string cast in new[] { Artur, Rosa })
+            {
+                Campaign.Cast(cast);
+                Assert.That(Accusations.Check(Rosa, pieces).ToString(), Is.EqualTo(expected), cast);
+            }
+        }
     }
 }

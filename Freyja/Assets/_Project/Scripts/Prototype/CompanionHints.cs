@@ -238,6 +238,16 @@ namespace Freyja.Prototype
             _ => null
         };
 
+        /// <summary>Dito por quem sai do lado de Nilo e vai até a pista que ele ainda não viu.</summary>
+        internal static Line Fetched(string clue) => clue switch
+        {
+            Notice => Says(Lara, "Ô, gênio. Tem um aviso aqui. Vem ler."),
+            "E11" => Says(Lara, "Gênio, tem uma folha no chão aqui. Vem antes que ela voe."),
+            "E15" => Says(Breno, "Nilão, vem ver isto. Ficou um rastro no canteiro."),
+            "E01b" => Says(Breno, "Nilão, chega aqui. Largaram uma marmita nas pedras."),
+            _ => Says(Breno, "Nilão, vem cá. Isto aqui você ainda não olhou.")
+        };
+
         /// <summary>O aviso de embarque, que não é um <see cref="ReadableClue"/>.</summary>
         internal const string Notice = "aviso";
 

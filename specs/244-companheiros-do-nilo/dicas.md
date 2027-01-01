@@ -52,11 +52,17 @@ Terceiro toque em `H` em diante, e sozinhos quando as dicas do passo acabam. Val
 
 | Situação | Fala |
 | --- | --- |
-| Dois registros que vale comparar, ainda não postos lado a lado | L “Compara “Rosa calada demais” com “O que Caio viu na mãe”, gênio.” Se o último veio da conversa que acabou, ela fala sozinha 8 s depois. |
+| Dois registros que vale comparar, ainda não postos lado a lado | L “Marquei “Rosa calada demais” e “O que Caio viu na mãe” pra você, gênio.” Na próxima vez que o caderno abrir, os dois já estão lado a lado. Se o último veio da conversa que acabou, ela fala sozinha 8 s depois. |
 | Alguém já teria o que contar, e Nilo não perguntou (o mais perto) | B “Falta ouvir Dalva, Nilão. Deve estar no largo.” O lugar é o de agora. |
 | Das 15h em diante | B “Menos de duas horas de sol. O que não der hoje, não dá mais.” |
 
 Nos dias 2 e 3, essas falas vêm antes da leitura do caderno. Calam-se na isca, diante da mina, perto dos policiais e depois da cura do dia.
+
+## Agir (01/01/2027, pedido do Bruno: “proativos também, não só falar”)
+
+- **Mostrar uma pista.** Nilo fica 6 s a menos de 14 m de uma pista que não leu, no mesmo ambiente: um dos dois vai até ela, chama e espera ao lado, olhando para ela. Uma vez por pista. L “Ô, gênio. Tem um aviso aqui. Vem ler.” · L “Gênio, tem uma folha no chão aqui. Vem antes que ela voe.” · B “Nilão, vem ver isto. Ficou um rastro no canteiro.” · B “Nilão, chega aqui. Largaram uma marmita nas pedras.” · Outras: B “Nilão, vem cá. Isto aqui você ainda não olhou.”
+- **Levar até alguém.** Depois de “Falta ouvir…”, Breno anda na frente, espera quando Nilo fica 7 m para trás e desiste se ele for para outro lado. Ao chegar: B “Pronto, Nilão. Dalva é contigo. Eu fico quietinho.”
+- Um sai de cada vez. A saída acaba com conversa, cena, chuva, fuga da polícia ou casa apertada. Não há gesto de apontar: quem acha se vira para a pista.
 
 ## Sem dica escrita
 

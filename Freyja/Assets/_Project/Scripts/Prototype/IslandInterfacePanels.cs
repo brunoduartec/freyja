@@ -59,6 +59,9 @@ namespace Freyja.Prototype
         private string recipient;
         private string[] evidence;
         private bool[] included;
+        // Diz se as peças marcadas não convencem os amigos (spec 254).
+        private Func<IReadOnlyList<int>, bool> doubts;
+        private bool doubtful;
         private bool evidenceDecided;
         private Vector2 evidenceScroll;
         private Action<IReadOnlyList<int>> confirmDelivery;
@@ -247,7 +250,8 @@ namespace Freyja.Prototype
         // O fluxo de campanha fornece o destinatário e recebe os índices das peças selecionadas.
         // Decididas no caderno (spec 254), as peças chegam escolhidas e a tela só pede a confirmação.
         public bool RequestDelivery(string recipientName, IReadOnlyList<string> pieces,
-            Action<IReadOnlyList<int>> confirm, Transform recipientAnchor = null, bool decided = false)
+            Action<IReadOnlyList<int>> confirm, Transform recipientAnchor = null, bool decided = false,
+            Func<IReadOnlyList<int>, bool> unconvincing = null)
         {
             if (string.IsNullOrWhiteSpace(recipientName) || confirm == null || !Open(Panel.Delivery))
                 return false;
@@ -261,6 +265,8 @@ namespace Freyja.Prototype
                 included[i] = decided;
             }
             evidenceDecided = decided;
+            doubts = unconvincing;
+            Reconsider();
             evidenceScroll = Vector2.zero;
             confirmDelivery = confirm;
             if (player != null && recipientAnchor != null)
@@ -350,6 +356,8 @@ namespace Freyja.Prototype
             continueDay = null;
             evidence = null;
             included = null;
+            doubts = null;
+            doubtful = false;
             if (discussNotice && DiscussNotice(recapture)) return;
             session.SetModalOpen(false, takeControl || recapture);
         }
@@ -495,6 +503,8 @@ namespace Freyja.Prototype
                 foreach (string piece in evidence) text += decidedLine.CalcHeight(new GUIContent(piece), 480);
                 tall = Mathf.Clamp(190 + text, 240, height - 64);
             }
+            // O lugar do aviso fica reservado: a tela não pula quando ele aparece.
+            if (doubts != null) tall = Mathf.Min(tall + 34f, height - 64);
             var bounds = new Rect((width - 540) * .5f, height - 32 - tall, 540, tall);
             IslandUiArt.Fill(bounds, IslandUiArt.Blue);
             bounds = new Rect(bounds.x+1, bounds.y+1, bounds.width-2, bounds.height-2);
@@ -508,6 +518,7 @@ namespace Freyja.Prototype
                 GUILayout.EndScrollView();
             }
             else GUILayout.FlexibleSpace(); // com pistas, a sobra é da lista
+            if (doubts != null) GUILayout.Label(doubtful ? Accusations.Doubt : " ", decidedLine);
             GUILayout.Space(8);
             GUILayout.BeginHorizontal();
             DrawButton("Entregar", ConfirmDelivery, false);
@@ -526,7 +537,7 @@ namespace Freyja.Prototype
                 return;
             }
             Rect row = GUILayoutUtility.GetRect(content, evidenceLine, GUILayout.ExpandWidth(true));
-            if (focus.Add(row, () => included[piece] = !included[piece])) IslandUiArt.Fill(row, Focus);
+            if (focus.Add(row, () => { included[piece] = !included[piece]; Reconsider(); })) IslandUiArt.Fill(row, Focus);
             GUI.Label(row, content, evidenceLine);
             var box = new Rect(row.x + 6, row.y + 7, 16, 16);
             IslandUiArt.Fill(box, Ivory);
@@ -549,11 +560,19 @@ namespace Freyja.Prototype
             GUI.Label(row, label, onPaper && !focused ? paperButtonLabel : buttonLabel);
         }
 
-        internal void ConfirmDelivery()
+        private List<int> Chosen()
         {
             var chosen = new List<int>();
             for (int i = 0; i < included.Length; i++)
                 if (included[i]) chosen.Add(i);
+            return chosen;
+        }
+
+        private void Reconsider() => doubtful = doubts != null && doubts(Chosen());
+
+        internal void ConfirmDelivery()
+        {
+            List<int> chosen = Chosen();
             var confirm = confirmDelivery;
             Close();
             confirm(chosen);

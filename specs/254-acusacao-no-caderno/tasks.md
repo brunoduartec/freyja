@@ -13,7 +13,11 @@
 
 ## Etapa 2 · Discutir, preço do chute e última página
 
-- [ ] T009 De quem cada registro fala, também para os inocentes.
-- [ ] T010 Bruno lê as [falas](falas.md): Lara e Breno, recusa e reparo.
-- [ ] T011 Conferência, aviso na entrega e motivo na última página.
-- [ ] T012 Casa que se fecha, reparo e gravação.
+- [x] T009 De quem cada registro fala, também para os inocentes.
+- [x] T010 Bruno lê as [falas](falas.md): Lara e Breno, recusa e reparo. Aprovadas em 01/01/2027.
+- [x] T011 Conferência, aviso na entrega e motivo na última página.
+- [x] T012 Casa que se fecha, reparo e gravação.
+- [x] T013 Checagem na nuvem: só os 2 erros conhecidos do stub, testes sem motor com 0 falhas.
+- [ ] T014 Unity 6 e Play Mode: o aviso na entrega em 1280×720, um chute no Dia 1 com a conversa de reparo, a casa que recusa no Dia 3, salvar e continuar entre as duas.
+
+Decisão na implementação: a casa só se fecha quando a tela de entrega mostrou o aviso de Lara. Um par defensável que ainda não provava nada continua “Foi palpite.”, sem preço.

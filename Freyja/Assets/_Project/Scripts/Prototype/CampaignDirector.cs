@@ -92,6 +92,9 @@ namespace Freyja.Prototype
             {
                 page.Write("cura" + day, true);
                 page.Write("prova" + day, proved);
+                page.Write("chute" + day, guessed.Contains(day));
+                page.Write("admitiu" + day, admitted.Contains(day));
+                if (reasons.TryGetValue(day, out string why)) game.Reasons.Add(new SavedGame.Said { Who = day.ToString(), Text = why });
             }
         }
 
@@ -107,7 +110,15 @@ namespace Freyja.Prototype
             Police.Restore(new SavedPage(game, "polícia"));
             var page = new SavedPage(game, "campanha");
             for (int day = 1; day <= Campaign.LastDay; day++)
+            {
                 if (page.Is("cura" + day)) proofs[day] = page.Is("prova" + day);
+                if (page.Is("chute" + day)) guessed.Add(day);
+                if (page.Is("admitiu" + day)) admitted.Add(day);
+            }
+            // Partida antiga não guarda os motivos.
+            if (game.Reasons != null)
+                foreach (SavedGame.Said reason in game.Reasons)
+                    if (int.TryParse(reason.Who, out int day)) reasons[day] = reason.Text;
             foreach (string resident in game.Dead)
             {
                 if (dead.Add(resident)) lostNames.Add(resident);
@@ -133,10 +144,42 @@ namespace Freyja.Prototype
             if (accused != null)
             {
                 panels.RequestDelivery(resident, new[] { pieces[accused[0]], pieces[accused[1]] },
-                    _ => Deliver(resident, Pointed(sources, accused)), model.transform, decided: true);
+                    _ => Deliver(resident, Pointed(sources, accused)), model.transform, decided: true,
+                    unconvincing: _ => Unconvincing(resident, Pointed(sources, accused)));
                 return;
             }
-            panels.RequestDelivery(resident, pieces, marked => Deliver(resident, Pointed(sources, marked)), model.transform);
+            panels.RequestDelivery(resident, pieces, marked => Deliver(resident, Pointed(sources, marked)), model.transform,
+                unconvincing: marked => Unconvincing(resident, Pointed(sources, marked)));
+        }
+
+        private bool Unconvincing(string resident, List<(string Source, string Id)> pointed) =>
+            panels.Dialogue.FlawOf(resident, pointed.ConvertAll(piece => piece.Id)) != Accusations.Flaw.None;
+
+        // O preço do chute (spec 254): dias em que ninguém entendeu como Nilo sabia, e dias em que ele contou a verdade.
+        private readonly HashSet<int> guessed = new(), admitted = new();
+        private readonly Dictionary<int, string> reasons = new();
+        private const string GuessLead = "palpite_";
+
+        /// <summary>Esta pessoa voltou a si num chute e ainda não ouviu a verdade.</summary>
+        internal bool Owes(string resident) => Owing(name => name == resident) != null;
+
+        /// <summary>Quem a casa quer que Nilo procure antes de se sentar à mesa; nulo, ninguém.</summary>
+        internal string Grudge(string house) => Owing(name => Campaign.HouseOf(name) == house);
+
+        private string Owing(Predicate<string> match)
+        {
+            foreach (int day in guessed)
+                if (!admitted.Contains(day) && match(Campaign.Possessed(day))) return Campaign.Possessed(day);
+            return null;
+        }
+
+        /// <summary>Nilo conta que foi palpite e escuta o resto. Custa o mesmo que errar.</summary>
+        internal void Admit(string resident)
+        {
+            foreach (int day in guessed)
+                if (Campaign.Possessed(day) == resident && admitted.Add(day)) panels.Dialogue.CloseLead(GuessLead + day);
+            clock.SetHour(Campaign.AfterWrongDelivery(clock.Hour, CoastalDayNight.DayEnd));
+            panels.Dialogue.Tell($"Ouvi {resident.Split(' ')[0]} por mais de uma hora. A casa {Campaign.HouseOf(resident)} volta a falar comigo.");
         }
 
         /// <summary>Artur se cura no cais, com Caio (spec 230). Os outros, onde estiverem.</summary>
@@ -164,7 +207,7 @@ namespace Freyja.Prototype
         private readonly Dictionary<int, bool> proofs = new();
         // Na ordem das mortes, para a última página.
         private readonly List<string> lostNames = new();
-        private string Reckoning => Campaign.Reckoning(proofs, lostNames);
+        private string Reckoning => Campaign.Reckoning(proofs, lostNames, reasons, admitted);
 
         internal bool Deliver(string resident, IEnumerable<(string Source, string Id)> pointed = null)
         {
@@ -172,15 +215,21 @@ namespace Freyja.Prototype
             if (Campaign.Cures(Day, resident, CuredToday))
             {
                 int day = Day;
-                bool proved = Campaign.Sustained(resident, pointed);
+                var shown = pointed != null ? new List<(string Source, string Id)>(pointed) : new List<(string Source, string Id)>();
+                bool proved = Campaign.Sustained(resident, shown), baseless = !proved && Unconvincing(resident, shown);
                 string scene = CureOf(day);
                 void Settle()
                 {
                     proofs[day] = proved;
+                    if (proved) reasons[day] = Campaign.Reason(resident, shown);
                     panels.Dialogue.RegisterDelivery(day, resident, true, proved);
                     scenes.MarkPlayed(Campaign.Cure(day));
                     scenes.Lizard.Spend();
                     panels.Dialogue.CloseCampaignLeads();
+                    if (!baseless) return;
+                    guessed.Add(day);
+                    panels.Dialogue.AddLead(GuessLead + day,
+                        $"Contar a {resident.Split(' ')[0]} que foi palpite. A casa {Campaign.HouseOf(resident)} quer saber como eu sabia.");
                 }
                 if (day > 1 || scene == "M02_Cura") return scenes.Perform(scene, Settle);
                 SceneStage spot = SceneStage.Find(scene, Place(resident), resident);
@@ -333,7 +382,11 @@ namespace Freyja.Prototype
                 }
                 panels.Dialogue.OpenCampaignLead(Leads[Day - 1]);
             }
-            else panels.Dialogue.CloseCampaignLeads();
+            else
+            {
+                panels.Dialogue.CloseCampaignLeads();
+                foreach (int day in guessed) panels.Dialogue.CloseLead(GuessLead + day);
+            }
             string morning = Mornings[Day];
             Action after = Day switch
             {

@@ -16,10 +16,13 @@ namespace Freyja.Prototype
         private const float Sunset = 18f;
 
         internal static Line Compare(string first, string second) =>
-            CompanionHints.Says(CompanionHints.Lara, $"Compara “{first}” com “{second}”, gênio.");
+            CompanionHints.Says(CompanionHints.Lara, $"Marquei “{first}” e “{second}” pra você, gênio.");
 
         internal static Line Unheard(string name, string place) =>
             CompanionHints.Says(CompanionHints.Breno, $"Falta ouvir {name.Split(' ')[0]}, Nilão. Deve estar {Where(place)}.");
+
+        /// <summary>Breno levou Nilo até a pessoa.</summary>
+        internal static Line Led(string name) => CompanionHints.Says(CompanionHints.Breno, $"Pronto, Nilão. {name.Split(' ')[0]} é contigo. Eu fico quietinho.");
 
         internal static Line? Sun(float hour)
         {
