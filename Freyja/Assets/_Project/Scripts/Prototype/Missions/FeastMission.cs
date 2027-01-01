@@ -361,7 +361,7 @@ namespace Freyja.Prototype.Missions
                     Follow();
                 });
             Talk("Inês Costa", "Você sabe onde a Marina guardava o acendedor?",
-                "Na bancada do galpão do cais. Quando o vento assobiava, ela parava. Eu achava que era pra me esperar. Ela dizia que era pra proteger a chama. Nem piscava.", null,
+                "Na bancada do Armazém do cais. Quando o vento assobiava, ela parava. Eu achava que era pra me esperar. Ela dizia que era pra proteger a chama. Nem piscava.", null,
                 () => Inviting && !Dialogue.Has(Lighter) && Campaign.IsDead("Marina Costa"));
 
             torch = Put(Lighter, Vector3.zero).transform;
@@ -480,30 +480,36 @@ namespace Freyja.Prototype.Missions
                 next = Scenes.HasPlayed("M04_Joaquim") ? "Voltar à ilhota. Joaquim sabe por que trinta não fecha a conta." : null;
             else if (Knows)
             {
-                House stuck = houses.FirstOrDefault(house => house.Asked && !house.Coming && !Willing(house));
+                House stuck = Stuck;
                 string[] left = houses.Where(house => !house.Coming).Select(house => house.Name).ToArray();
-                next = Dialogue.Has(RoomKey) ? "Devolver a chave da sala a Amélia."
-                    : Dialogue.Has(CisternKey) && !Campaign.IsDead("Osvaldo Seixas") ? "Levar a chave da cisterna a Osvaldo."
-                    : Dialogue.Has(Tape) ? "Devolver a gravação a Rosa."
+                next = Dialogue.Has(RoomKey) ? "Devolver a chave da sala a Amélia, no salão."
+                    : Dialogue.Has(CisternKey) && !Campaign.IsDead("Osvaldo Seixas") ? "Levar a chave da cisterna a Osvaldo, na borda dela."
+                    : Dialogue.Has(Tape) ? "Devolver a gravação a Rosa, no cais."
                     : !Inviting ? Everything ? "No terceiro dia, chamar cada casa para a mesa do largo." : "Antes da mesa, devolver o que não é seu: a chave da escola, a da cisterna, a gravação de Rosa. E ler a lista no largo."
                     : stuck != null ? stuck.Name switch
                     {
                         "Marçal" => "Pedir a Lara a gravação de Rosa.", "Faria" => "Procurar a chave da sala, num prego da parede da escola.",
-                        "Seixas" => "Buscar a chave da cisterna com Cecília, ou na mesa da casa dela.", _ => "Ler a lista da mesa, no largo, e conferir os nomes riscados."
+                        "Seixas" => "Buscar a chave da cisterna com Cecília, no salão até as 11h e depois no largo, ou na mesa da casa dela.", _ => "Ler a lista da mesa, no largo, e conferir os nomes riscados."
                     }
                     : left.Length > 0 ? "Chamar as casas para a mesa do largo: " + string.Join(", ", left.Take(3)) + (left.Length > 3 ? $" e mais {left.Length - 3}." : ".")
                     : Lit < lamps.Count ? Dialogue.Has(Lighter) ? "Acender os dez lampiões, do cais ao largo, antes de escurecer."
-                        : Campaign.IsDead("Marina Costa") ? "Buscar o acendedor na bancada do galpão do cais." : "Pedir a Marina o acendedor para iluminar o caminho."
+                        : Campaign.IsDead("Marina Costa") ? "Buscar o acendedor na bancada do Armazém do cais." : "Pedir o acendedor a Marina, perto da casa dela, acima da casa dos Batista."
                     : "A mesa está posta. Esperar o pôr do sol no largo.";
             }
             Dialogue.SetLead(Lead, next);
         }
 
+        /// <summary>A casa que já foi chamada e espera alguma coisa de Nilo.</summary>
+        private House Stuck => houses.FirstOrDefault(house => house.Asked && !house.Coming && !Willing(house));
+
+        /// <summary>Falta entregar ou buscar algo certo, e o caderno já diz o quê.</summary>
+        private bool OnErrand => Dialogue.Has(RoomKey) || Dialogue.Has(CisternKey) && !Campaign.IsDead("Osvaldo Seixas") || Dialogue.Has(Tape) || Stuck != null;
+
         private bool Everything => room && water && tape && listed;
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
             : !Knows ? CompanionHints.Make("M08-joaquim", CompanionHints.Says("Lara", "Ficou pergunta pro Joaquim? Ainda dá tempo de voltar à ilhota."))
-            : !Inviting ? null
+            : !Inviting || OnErrand ? null
             : houses.All(house => house.Coming) ? Lit == lamps.Count || !Dialogue.Has(Lighter) ? null
                 : CompanionHints.Make("M08-luz", CompanionHints.Says("Breno", "Vento assobiou? Para e protege a chama. Se apagar, volta a um lampião aceso."))
             : CompanionHints.Make("M08-casas", CompanionHints.Says("Lara", "Chama uma pessoa de cada casa. Se hesitar, escuta o motivo. De boca fechada."),

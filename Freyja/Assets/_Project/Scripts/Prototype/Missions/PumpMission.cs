@@ -393,7 +393,7 @@ namespace Freyja.Prototype.Missions
                 "Shh. … Essa é a nova. A antiga eu ouço, correndo por baixo do chão. Tem uma segunda boca no ramal da bomba, no fundo da mina. Eu falo isso há anos. Riem.",
                 SecondMouth, () => later() && !Dialogue.HasEntry(SecondMouth), Follow);
             Talk("Nina Marçal", "Existe outra saída para a água?",
-                "A segunda boca! O Osvaldo jura que existe, no ramal da bomba, lá no fundo da mina. Tá alagado. Os registros pedem manivela, e tem uma na bancada do galpão do cais. Vai lá e me conta tudo. Tudo!",
+                "A segunda boca! O Osvaldo jura que existe, no ramal da bomba, lá no fundo da mina. Tá alagado. Os registros pedem manivela, e tem uma na bancada do Armazém do cais. Vai lá e me conta tudo. Tudo!",
                 SecondMouth, () => later() && !Dialogue.HasEntry(SecondMouth), Follow);
             Talk("Joaquim Neves", "Quem sabia onde Maura guardava os papéis?",
                 "Hein? Não ouvi. … Ouvi, sim. Eu. Mostrei ao meu pai onde ela deixava a lista da água. Achei que ajudava. No dia seguinte a casa dela tava vazia. Já plantei muita coisa pra não pensar nisso. Você é o primeiro a quem eu conto.",
@@ -452,27 +452,31 @@ namespace Freyja.Prototype.Missions
         {
             if (Campaign.Day < 2) return;
             bool order = Dialogue.Has(Order), receipt = Dialogue.Has(PhotoMission.Receipt);
-            string next = Dialogue.HasEntry(Canal) ? !Dialogue.HasEntry(Joaquim) ? "Contar a Joaquim do canal antigo."
+            string next = Dialogue.HasEntry(Canal) ? !Dialogue.HasEntry(Joaquim) ? "Contar a Joaquim, na ilhota, do canal antigo."
                     : Blamed ? "No largo, corrigir com Rita o que foi dito dos Seixas."
-                    : receipt && !Dialogue.HasEntry(Dalva) ? "Falar com Dalva ou Osvaldo sobre o recibo."
-                    : !Dialogue.HasEntry(Ivo) && Campaign.Day == 2 ? "Perguntar a Ivo se ele quer pedir para ficar." : null
+                    : receipt && !Dialogue.HasEntry(Dalva) ? "Falar do recibo com Osvaldo, na cisterna, ou com Dalva."
+                    : !Dialogue.HasEntry(Ivo) && Campaign.Day == 2 ? "Perguntar a Ivo se ele quer pedir para ficar. Ele trabalha na escadaria até as 17h." : null
                 : order && receipt && !Dialogue.HasEntry(Matched) ? "Na bolsa, pôr o recibo sobre a ordem."
                 : Dialogue.HasEntry(SecondMouth) || told ? cleared && Dry(level) ? "Seguir o ramal seco até o canal antigo."
                     : Dry(level) ? "Derrubar a barreira e entrar no ramal seco."
                     : !MineOpen ? "A segunda boca fica no fundo da mina. Soltar as tábuas da entrada com uma alavanca."
                     : !Board.Get<MineMission>().Lit ? "O fundo da mina está às escuras. Primeiro, achar onde se acende a luz."
-                    : !Dialogue.Has(SluiceMission.Crank) ? "Os registros da bomba pedem manivela. Procurar na bancada do galpão do cais."
+                    : !Dialogue.Has(SluiceMission.Crank) ? "Os registros da bomba pedem manivela. Procurar na bancada do Armazém do cais."
                     : "No fundo da mina, levar a água da entrada até o fundo do ramal, com os registros e a bomba."
-                : order ? "Perguntar a Osvaldo ou a Nina por onde a água passava antes."
+                : order ? "Perguntar a Osvaldo, na cisterna, ou a Nina, na oficina perto da escadaria, por onde a água passava antes."
                 : receipt ? "Rosa guarda no cesto da corda, em casa, um papel que Caio achou." : null;
             Dialogue.SetLead(Lead, next);
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
-            : Dialogue.HasEntry(Canal) ? CompanionHints.Make("M06-canal", CompanionHints.Says("Lara", "O Joaquim conheceu a Maura. Conta você, Nilo. E sem gracinha."))
-            : Dialogue.Has(SluiceMission.Crank) && MineOpen && Board.Get<MineMission>().Lit ? CompanionHints.Make("M06-bomba", CompanionHints.Says("Breno", "A bomba tira de um trecho e joga no seguinte. Começa pela entrada. Eu torço no seco."),
+            : Dialogue.HasEntry(Canal) ? Dialogue.HasEntry(Joaquim) ? null
+                : CompanionHints.Make("M06-canal", CompanionHints.Says("Lara", "O Joaquim conheceu a Maura. Conta você, Nilo. E sem gracinha."))
+            : Dialogue.Has(Order) && Dialogue.Has(PhotoMission.Receipt) && !Dialogue.HasEntry(Matched)
+                ? CompanionHints.Make("M06-papel", CompanionHints.Says("Lara", "Dois furos, papel de maço. Bota um em cima do outro. Se bater, era o mesmo."))
+            : (Dialogue.HasEntry(SecondMouth) || told) && !Dry(level) && Dialogue.Has(SluiceMission.Crank) && MineOpen && Board.Get<MineMission>().Lit ? CompanionHints.Make("M06-bomba", CompanionHints.Says("Breno", "A bomba tira de um trecho e joga no seguinte. Começa pela entrada. Eu torço no seco."),
                 CompanionHints.Says("Lara", "Tá vendo o risco dourado na régua? É ali que a água tem que parar. Ali, gênio."))
-            : CompanionHints.Make("M06-papel", CompanionHints.Says("Lara", "Dois furos, papel de maço. Bota um em cima do outro. Se bater, era o mesmo."));
+            // Nos outros passos, Lara lê o do caderno, que já diz o que falta e onde.
+            : null;
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals
         {

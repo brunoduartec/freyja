@@ -110,6 +110,7 @@ namespace Freyja.Prototype
         {
             if (string.IsNullOrWhiteSpace(text) || leads.Exists(lead => lead.Scene == scene)) return;
             leads.Add((scene, text));
+            NameCited(text);
             pendingNotebookNotice = true;
         }
 
@@ -188,15 +189,19 @@ namespace Freyja.Prototype
                 AddLead(note.Id, note.Lead);
         }
 
+        /// <summary>Onde o lagarto amanhece a partir do segundo dia, como em <see cref="CampaignDirector"/>.</summary>
+        internal static string LizardHaunt(int day) => day == 2 ? "perto da cisterna" : "a horta das casas altas, a leste do salão";
+
         /// <param name="elsewhere">Depois do primeiro dia ele não volta à horta de Mauro.</param>
         internal void LoseLizard(bool elsewhere = false)
         {
             CloseLead(LizardLead);
-            AddLead(GardenLead, elsewhere ? "O lagarto fugiu para onde estava. Busque-o durante o dia."
+            string refuge = elsewhere ? LizardHaunt(StoryDay) : null;
+            AddLead(GardenLead, elsewhere ? $"O lagarto fugiu para {refuge}. Busque-o durante o dia."
                 : "O lagarto voltou à horta de Mauro. Busque-o durante o dia.");
             // Este aviso diz mais do que o do caderno.
             pendingNotebookNotice = false;
-            Announce(elsewhere ? "O lagarto fugiu para onde estava." : "O lagarto fugiu de volta à horta.");
+            Announce(elsewhere ? $"O lagarto fugiu para {refuge}." : "O lagarto fugiu de volta à horta.");
         }
 
         internal void CloseLead(string scene) => leads.RemoveAll(lead => lead.Scene == scene);
@@ -409,7 +414,9 @@ namespace Freyja.Prototype
         /// <summary>Objetivo passageiro, à frente do da etapa (chuva do começo, spec 245).</summary>
         internal string Errand { get; set; }
         internal string PierObjective => Errand ?? (FirstMissionStarted ? FirstMission.Objective(MissionStep,
-            clock != null ? clock.Hour : CoastalDayNight.DayStart, cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada")) : null);
+            MissionHour, cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada")) : null);
+
+        private float MissionHour => clock != null ? clock.Hour : CoastalDayNight.DayStart;
 
         internal const string CelinaQuestion = "O que mudou na conta no dia em que Celina se foi?";
 

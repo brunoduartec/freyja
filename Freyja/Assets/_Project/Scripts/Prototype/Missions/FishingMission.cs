@@ -94,7 +94,7 @@ namespace Freyja.Prototype.Missions
         private void Follow() => Dialogue.SetLead(Lead, caught
             ? Dialogue.Has(Bottle) && !Shown ? "Mostrar o bilhete da garrafa a quem vive do mar." : null
             : Dialogue.Has(Rod) ? "Pescar na ponta do píer com a vara emprestada."
-            : missing ? "Pedir uma vara a Vítor ou André, ou buscar na casa dos Gomes." : null);
+            : missing ? "Pedir uma vara a Vítor ou André, no cais, ou buscar na casa dos Gomes." : null);
 
         private bool Shown => Dialogue.HasEntry(ItemReactions.RecordOf(Bottle, Father)) || Dialogue.HasEntry(ItemReactions.RecordOf(Bottle, Son));
 

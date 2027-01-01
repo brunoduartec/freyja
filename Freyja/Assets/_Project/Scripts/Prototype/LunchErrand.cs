@@ -55,7 +55,7 @@ namespace Freyja.Prototype
         {
             if (state != State.Waiting || !panels.Dialogue.Inventory.Give(Item, "Marmita", "Luana Batista · " + place)) return null;
             state = State.Carrying;
-            panels.Dialogue.AddLead(Lead, "Leve o almoço a Ivo, na escadaria.");
+            panels.Dialogue.AddLead(Lead, "Leve o almoço a Ivo. Ele fica na escadaria até as 17h.");
             return "Guardado: Marmita";
         }
 
@@ -106,7 +106,7 @@ namespace Freyja.Prototype
         {
             if (!Delivered) return;
             if (onStones != null) Destroy(onStones.gameObject);
-            cold.NextStep = "Ivo não tocou no almoço que você levou. Pergunte a Luana.";
+            cold.NextStep = "Ivo não tocou no almoço que você levou. Pergunte a Luana, no salão.";
         }
 
         private void Update()

@@ -97,7 +97,7 @@ namespace Freyja.Prototype
             if (current != step)
             {
                 step = current;
-                dialogue.NamePlace(FirstMission.Place(step));
+                dialogue.NamePlace(FirstMission.Place(step, clock.Hour));
                 panels.RemindObjective();
             }
 

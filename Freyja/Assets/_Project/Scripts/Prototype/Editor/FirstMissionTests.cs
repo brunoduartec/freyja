@@ -60,6 +60,32 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void TheObjectiveAndTheMapFollowIvoHome()
+        {
+            Assert.That(FirstMission.Objective(Step.Ivo, 16.9f), Does.Contain("escadaria"));
+            Assert.That(FirstMission.Place(Step.Ivo, 16.9f), Is.EqualTo("Degraus"));
+            Assert.That(FirstMission.Objective(Step.Ivo, 17f), Does.Contain("casa dos Batista"));
+            Assert.That(FirstMission.Place(Step.Ivo, 17f), Is.EqualTo("Casa dos Batista"));
+        }
+
+        [TestCase("Leve o recado a Mauro, na horta.", "Horta")]
+        [TestCase("A horta das casas altas, a leste do salão, secou.", "Salão comunitário")]
+        [TestCase("Fale com Osvaldo, na cisterna, ou com Bento, na venda.", "Venda|Cisterna")]
+        [TestCase("O caminho até a ilhota é pela mina.", "Entrada da mina|Ilhota")]
+        [TestCase("O Joaquim da ilhota entende de bicho.", "")]
+        [TestCase("Um caminho largo. Venda isso logo.", "")]
+        [TestCase(null, "")]
+        public void CitedPlacesGetANameOnTheMap(string text, string expected) =>
+            Assert.That(string.Join("|", SpokenPlaces.Cited(text)), Is.EqualTo(expected));
+
+        [Test]
+        public void ARunawayLizardSaysWhereItWent()
+        {
+            Assert.That(IslandDialogue.LizardHaunt(2), Does.Contain("cisterna"));
+            Assert.That(IslandDialogue.LizardHaunt(3), Does.Contain("horta das casas altas"));
+        }
+
+        [Test]
         public void LongerNoticesStayLonger()
         {
             Assert.That(IslandDialogue.NoticeSeconds(null), Is.EqualTo(2.5f));

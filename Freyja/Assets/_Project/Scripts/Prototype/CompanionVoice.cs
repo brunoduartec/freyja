@@ -215,6 +215,7 @@ namespace Freyja.Prototype
             volunteered.Add((hint.Key, line.Text));
             lastText = line.Text;
             lastKey = hint.Key;
+            panels.Dialogue.NameCited(line.Text);
             Show(Near(line.Speaker), line.Text, hint);
         }
 

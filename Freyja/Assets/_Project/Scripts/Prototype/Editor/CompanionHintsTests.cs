@@ -90,7 +90,8 @@ namespace Freyja.Prototype.Tests
             Assert.That(Direction(Step.Ivo), Does.Contain("escadaria"));
             Assert.That(Direction(Step.Ivo, 17f), Does.Contain("em casa"));
             Assert.That(Direction(Step.Mauro), Does.Contain("horta"));
-            Assert.That(Direction(Step.Harbour), Does.Contain("cais"));
+            Assert.That(Direction(Step.Harbour), Does.Contain("Armazém do cais"));
+            Assert.That(Direction(Step.Harbour, CompanionHints.ArturMovesAt), Does.Contain("cordas"));
         }
 
         [Test]
@@ -278,6 +279,20 @@ namespace Freyja.Prototype.Tests
         [TestCase("world_ivo", (int)CompanionHints.IvoLeavesAt, 18, "vida_familia", "vida_familia")]
         [TestCase("world_mauro_neves", 6, 18, "vida_horta", "vida_horta")]
         [TestCase("world_artur", 6, 18, "vida_registro", "vida_corda")]
+        [TestCase("world_artur", 6, (int)CompanionHints.ArturMovesAt, "vida_registro", "vida_registro")]
+        [TestCase("world_artur", (int)CompanionHints.ArturMovesAt, 18, "vida_corda", "vida_corda")]
+        [TestCase("world_osvaldo_seixas", 6, 18, "vida_cisterna", "vida_cisterna")]
+        [TestCase("world_nina_marcal", 6, 18, "vida_reparo", "vida_reparo")]
+        [TestCase("world_elisa_neves", 6, 18, "vida_conservas", "vida_caixas")]
+        [TestCase("world_marina_costa", 6, 18, "vida_luz", "vida_poste")]
+        [TestCase("world_amelia_faria", 6, 18, "vida_arquivo", "vida_livros")]
+        [TestCase("world_teresa", 6, 18, "vida_livros", "vida_estante")]
+        [TestCase("world_sara_faria", 6, 18, "vida_quadro", "vida_preparo_aula")]
+        [TestCase("world_cecilia_moura", 6, 11, "vida_mural", "vida_mural")]
+        [TestCase("world_cecilia_moura", 11, 18, "vida_vizinha", "vida_vizinha")]
+        [TestCase("world_clara_faria", 11, 18, "vida_recados", "vida_recados")]
+        [TestCase("world_tomas_faria", 6, 11, "vida_aluno", "vida_aluno")]
+        [TestCase("world_tomas_faria", 11, 18, "vida_bola", "vida_bola")]
         [TestCase("world_rosa_marcal", 6, 18, "vida_rede", "vida_triagem")]
         [TestCase("world_caio_marcal", 6, (int)FirstMission.CaioLeavesAt, "vida_corda", "vida_corda")]
         [TestCase("world_caio_marcal", (int)FirstMission.CaioLeavesAt, 18, "vida_recados", "vida_recados")]

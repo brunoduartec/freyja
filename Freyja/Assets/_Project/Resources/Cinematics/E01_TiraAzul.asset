@@ -273,6 +273,6 @@ MonoBehaviour:
     Text: "Ivo parou a obra, ajeitou a tira azul do bra\xE7o e ficou olhando o mar.
       Luana chamou para almo\xE7ar. Ele n\xE3o foi."
     Testimony: 0
-    Lead: Pergunte a Ivo ou a Luana sobre a tira azul.
+    Lead: "Pergunte sobre a tira azul a Ivo, na escadaria, ou a Luana, no sal\xE3o."
   live: 1
   showHour: -1
