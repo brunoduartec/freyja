@@ -1,4 +1,4 @@
-"""Cruz da torre, cruz do altar e vitrais da igreja, sem abrir o Unity.
+"""Cruz da torre, altar e vitrais da igreja, sem abrir o Unity.
 
 Uso, na raiz:  python3 Tools/Igreja180/vitrais.py     (precisa de Pillow)
 
@@ -376,6 +376,53 @@ def build_cross(name, foot, height, span, thick, arm, plinth):
     return mesh
 
 
+def build_altar():
+    """Altar de pedra de 2,0 x 0,9 m no lugar do antigo, de frente para os bancos (z menor)."""
+    stone, cloth, gold, wood = (Mesh(n) for n in ("altar_pedra", "altar_pano", "altar_ouro", "altar_livro"))
+    x, y, z = 3.6, .15, 11.25
+    stone.box((x, y + .05, z), (2.0, .10, .90))
+    stone.box((x, y + .47, z), (1.56, .74, .58))
+    for side in (-1, 1):
+        for depth in (-1, 1):
+            stone.box((x + side * .76, y + .47, z + depth * .27), (.20, .74, .20))
+    stone.box((x, y + .89, z), (2.0, .10, .90))
+    top = y + .94
+    # Toalha: cobre o tampo e cai em pontas na frente e dos lados, com barra dourada.
+    cloth.box((x, top + .01, z), (2.04, .02, .80))
+
+    def drape(a, b, drop, tip, count, out):
+        """Pano pendurado entre a e b, com count pontas; out é para onde ele olha."""
+        at = lambda t, h, o: (a[0] + (b[0] - a[0]) * t + out[0] * o, top + .02 - h, a[1] + (b[1] - a[1]) * t + out[1] * o)
+        for sign in (1, -1):
+            face = (out[0] * sign, 0, out[1] * sign)
+            cloth.face([at(0, 0, 0), at(1, 0, 0), at(1, drop, 0), at(0, drop, 0)], face)
+            for i in range(count):
+                t, u = i / count, (i + 1) / count
+                cloth.face([at(t, drop, 0), at(u, drop, 0), at((t + u) / 2, drop + tip, 0)], face)
+        gold.face([at(0, drop - .05, .006), at(1, drop - .05, .006), at(1, drop, .006), at(0, drop, .006)], (out[0], 0, out[1]))
+
+    front, half = z - .47, 1.03
+    cloth.face([(x - half, top + .02, z - .4), (x + half, top + .02, z - .4), (x + half, top + .02, front), (x - half, top + .02, front)], (0, 1, 0))
+    drape((x - half, front), (x + half, front), .22, .10, 9, (0, -1))
+    for side in (-1, 1):
+        drape((x + side * half, front), (x + side * half, z + .4), .34, .10, 4, (side, 0))
+    # Cruz dourada na frente da pedra, abaixo da toalha.
+    gold.box((x, y + .34, z - .305), (.07, .42, .035))
+    gold.box((x, y + .41, z - .305), (.28, .07, .035))
+    # Duas velas e o livro aberto na estante.
+    for side in (-1, 1):
+        cx = x + side * .74
+        gold.box((cx, top + .035, z + .12), (.17, .03, .17))
+        gold.box((cx, top + .12, z + .12), (.05, .16, .05))
+        gold.box((cx, top + .21, z + .12), (.13, .025, .13))
+        cloth.box((cx, top + .34, z + .12), (.07, .24, .07))
+    wood.box((x, top + .045, z - .05), (.52, .05, .36))
+    for side in (-1, 1):
+        cloth.box((x + side * .12, top + .085, z - .05), (.225, .035, .31))
+    gold.box((x + .03, top + .106, z - .12), (.025, .008, .30))
+    return {"Altar_Pedra": stone, "Altar_Pano": cloth, "Altar_Ouro": gold, "Altar_Livro": wood}
+
+
 def build_volume():
     mesh = Mesh("volume")
     mesh.box((3.6, 1.8, 6.3), (6.8, 4.0, 12.2))
@@ -449,13 +496,16 @@ def write_art():
     material("Vidro_Vitral", STANDARD, {"_EmissionMap": sheet, "_MainTex": sheet}, MATTE,
              {"_Color": (.8, .8, .8, 1), "_EmissionColor": (.3, .3, .3, 1)}, ("_EMISSION",) + quiet)
     material("Cruz_Madeira", STANDARD, {}, MATTE, {"_Color": (.44, .26, .14, 1), "_EmissionColor": (0, 0, 0, 1)}, quiet)
+    material("Altar_Pano", STANDARD, {}, MATTE, {"_Color": (.93, .90, .82, 1), "_EmissionColor": (0, 0, 0, 1)}, quiet)
+    material("Altar_Ouro", STANDARD, {}, MATTE, {"_Color": (.86, .64, .24, 1), "_EmissionColor": (0, 0, 0, 1)}, quiet)
+    material("Altar_Livro", STANDARD, {}, MATTE, {"_Color": (.48, .13, .12, 1), "_EmissionColor": (0, 0, 0, 1)}, quiet)
     material("Luz_Vitral", f"{{fileID: 4800000, guid: {guid('Vitrais.shader')}, type: 3}}", {"_MainTex": sheet},
              {"_SunStrength": SUN, "_SkyStrength": SKY},
              {"_Low": (.2, -.2, .2, 0), "_High": (7, 3.8, 12.4, 0)})
     glass, frame = build_windows()
     meshes = {"Vitrais_Vidro": glass, "Vitrais_Moldura": frame, "Vitrais_Volume": build_volume(),
               "Cruz_Torre": build_cross("torre", (3.6, 10.4 + 1.93, -1.8), 1.55, .98, .16, .68, ((.40, .55), (.28, .28))),
-              "Cruz_Altar": build_cross("altar", (3.6, .15, 12.08), 2.35, 1.15, .13, .72, ((.44, .12),))}
+              "Cruz_Altar": build_cross("altar", (3.6, .15, 12.08), 2.35, 1.15, .13, .72, ((.44, .12),)), **build_altar()}
     for name, mesh in meshes.items():
         mesh.write(ART / f"{name}.asset", name)
     return meshes
@@ -473,11 +523,12 @@ def write_prefab():
     docs = [d for d in docs if key(d) not in mine]
     by = {key(d): i for i, d in enumerate(docs)}
 
-    # Saem as janelas de casa da nave. O caixilho só perde o desenho: a caixa de colisão dele fecha o vão.
-    for serial in range(1, 6):
-        for piece in ("caixilho", "peitoril", "veneziana_azul_e", "veneziana_azul_d"):
+    # Saem as janelas de casa da nave e o altar antigo. Caixilho e altar só perdem o desenho (e o que a cena pôs
+    # dentro dele): a caixa de colisão fica.
+    for serial, pieces in [(i, ("caixilho", "peitoril", "veneziana_azul_e", "veneziana_azul_d")) for i in range(1, 6)] + [(1, ("altar_200",))]:
+        for piece in pieces:
             i = next(k for k, d in enumerate(docs) if d.startswith("--- !u!1 ") and f"m_Name: {piece}_{serial:02}\n" in d)
-            if piece != "caixilho":
+            if piece not in ("caixilho", "altar_200"):
                 docs[i] = docs[i].replace("m_IsActive: 1", "m_IsActive: 0")
                 continue
             transform = docs[by[re.search(r"component: \{fileID: (-?\d+)", docs[i])[1]]]
@@ -595,7 +646,7 @@ BoxCollider:
   m_Center: {{x: {cx}, y: {cy}, z: {cz}}}
 """)
 
-    parts = ("vidro", "moldura", "sombra", "luz", "cruz_torre", "cruz_altar")
+    parts = ("vidro", "moldura", "sombra", "luz", "cruz_torre", "cruz_altar", *ALTAR)
     entity("grupo", GROUP, key(root), parts, (file_id("grupo/m"),))
     drawn("vidro", "Vidros", "Vitrais_Vidro", guid("Vidro_Vitral.mat"), 0)
     drawn("moldura", "Molduras", "Vitrais_Moldura", STONE, 0)
@@ -604,6 +655,9 @@ BoxCollider:
     drawn("luz", "Luz dos vitrais", "Vitrais_Volume", guid("Luz_Vitral.mat"), 0, 0)
     drawn("cruz_torre", "Cruz da torre", "Cruz_Torre", STONE, 1)
     drawn("cruz_altar", "Cruz do altar", "Cruz_Altar", guid("Cruz_Madeira.mat"), 1, collider=((3.6, 1.2, 12.08), (.44, 2.1, .44)))
+
+    for name, (label, mesh, skin) in ALTAR.items():
+        drawn(name, label, mesh, skin, 1)
 
     panes = ""
     for _, (x, z), foot, (rx, rz), depth, design in WINDOWS:
@@ -638,7 +692,11 @@ MonoBehaviour:
     PREFAB.write_text(head + "".join(docs).rstrip("\n") + "\n" + "".join(added), encoding="utf-8")
 
 
-NAMES = [f"{n}/{k}" for n in ("grupo", "vidro", "moldura", "sombra", "luz", "cruz_torre", "cruz_altar") for k in "gtfrcm"]
+ALTAR = {"altar_pedra": ("Altar de pedra", "Altar_Pedra", STONE),
+         "altar_pano": ("Toalha e velas do altar", "Altar_Pano", guid("Altar_Pano.mat")),
+         "altar_ouro": ("Dourados do altar", "Altar_Ouro", guid("Altar_Ouro.mat")),
+         "altar_livro": ("Livro do altar", "Altar_Livro", guid("Altar_Livro.mat"))}
+NAMES = [f"{n}/{k}" for n in ("grupo", "vidro", "moldura", "sombra", "luz", "cruz_torre", "cruz_altar", *ALTAR) for k in "gtfrcm"]
 
 if __name__ == "__main__":
     script_meta = PROJECT / "Scripts/Prototype/StainedGlass.cs.meta"

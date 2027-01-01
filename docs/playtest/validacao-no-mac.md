@@ -99,6 +99,6 @@ Falas novas das specs 252 e 253 e de `PoliceVoices.cs`. Marcar as que não soam 
 2. De fora, às 11h e às 21h: cruz inteira no alto da torre, rosácea sobre a porta, dois vitrais ao lado do banco, acesos à noite. Conferir se as flores não atravessam o vidro.
 3. Dentro, às 9h, 12h e 15h30: as cores caem no piso, nos bancos e em Nilo e andam com o sol. Cruz da torre, molduras e vidros somem com as paredes e voltam ao sair.
 4. Entrar e sair três vezes, e passar da igreja para uma casa vizinha: nada fica aceso nem invisível.
-5. Atrás do altar, a cruz não prende Nilo. Se a luz ficar forte ou fraca, mudar `_SunStrength` e `_SkyStrength` em `Luz_Vitral.mat` e as constantes `SUN, SKY` de `vitrais.py`.
+5. O altar com telhadinho não aparece, só o de pedra com toalha. Atrás do altar, a cruz não prende Nilo. Se a luz ficar forte ou fraca, mudar `_SunStrength` e `_SkyStrength` em `Luz_Vitral.mat` e as constantes `SUN, SKY` de `vitrais.py`.
 
 *Depois do passo 7, atualizar `tasks.md` da 245, da 252 e da 253 e `NOTES.md`.*
