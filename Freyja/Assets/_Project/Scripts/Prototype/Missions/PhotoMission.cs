@@ -126,10 +126,10 @@ namespace Freyja.Prototype.Missions
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
             : !Dialogue.Has(Photos) ? CompanionHints.Make("M03-amelia", CompanionHints.Says("Lara", "A Amélia fica no salão, no largo. Se não estiver, olha a mesa dela. Mão limpa."))
-            : !matched[1] ? CompanionHints.Make("M03-fila", CompanionHints.Says("Lara", "Ninguém faz fila de balde por esporte. Onde tem água no meio da vila?"))
-            : !matched[2] ? CompanionHints.Make("M03-borda", CompanionHints.Says("Breno", "Borda redonda de pedra… é poço. Ou bolo. Tem um lá em cima, passando a oficina."))
+            : !matched[1] ? CompanionHints.Make("M03-fila", CompanionHints.Says("Lara", "Ninguém faz fila de balde por esporte. Onde tem água no meio da vila?")).Toward(Views[1] + Vector3.up)
+            : !matched[2] ? CompanionHints.Make("M03-borda", CompanionHints.Says("Breno", "Borda redonda de pedra… é poço. Ou bolo. Tem um lá em cima, passando a oficina.")).Toward(Well)
             : !matched[0] ? CompanionHints.Make("M03-escada", CompanionHints.Says("Lara", "Aquela ponta é a torre da igreja. A escada fica atrás dela, junto da horta."))
-            : CompanionHints.Make("M03-pedra", CompanionHints.Says("Breno", "Uma pedra mais clara que as outras. Puxa. Não, você puxa. Eu olho."));
+            : CompanionHints.Make("M03-pedra", CompanionHints.Says("Breno", "Uma pedra mais clara que as outras. Puxa. Não, você puxa. Eu olho.")).Toward(Well);
 
         // As fotos
 

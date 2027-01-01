@@ -331,8 +331,54 @@ namespace Freyja.Prototype
             speech = text;
             saidAt = Time.unscaledTime;
             seconds = Mathf.Clamp(1.6f + text.Length * .055f, 3f, 6f);
-            spot ??= panels.Dialogue.Spot(text, panels.NoticeAnchor);
-            if (spot != null && scenes.Party != null) scenes.Party.PointOut(name, spot, Mathf.Min(seconds, 4f));
+            if (scenes.Party == null) return;
+            // O comentário da dica nem sempre cita um lugar: o braço já mostra o rumo que a direção vai dizer.
+            spot ??= source != null ? panels.Dialogue.Aim(source, text, panels.NoticeAnchor) : panels.Dialogue.Spot(text, panels.NoticeAnchor);
+            // “Próximo passo” e “Nilo lembra” não são de ninguém: aponta quem estiver por perto. Fala de outra pessoa, como Vítor no barco, não move os dois.
+            string friend = name is CompanionHints.Lara or CompanionHints.Breno ? name : source != null ? Near(CompanionHints.Breno) ?? Near(CompanionHints.Lara) : null;
+            if (spot != null && friend != null) scenes.Party.PointOut(friend, spot, Mathf.Min(seconds, 4f));
+        }
+
+        /// <summary>Atalhos do F3 para ver os gestos sem esperar a hora certa. Não mexem no caderno nem contam como dica.</summary>
+        internal IEnumerable<(string Name, System.Action Go)> Rehearsals
+        {
+            get
+            {
+                yield return ("Apontar para o largo", () =>
+                {
+                    Say(CompanionHints.Lara, "O largo é pra lá, gênio.");
+                    scenes.Party.PointOut(CompanionHints.Breno, panels.Dialogue.Spot("O largo é pra lá.", null) ?? (() => null), 4f);
+                });
+                yield return ("Ir até a pista mais perto", () =>
+                {
+                    ReadableClue nearest = null;
+                    foreach (ReadableClue clue in ReadableClue.Active)
+                        if (!panels.Dialogue.HasEntry(clue.Id) && (nearest == null || Away(clue) < Away(nearest))) nearest = clue;
+                    if (nearest == null) { panels.Dialogue.Announce("Nenhuma pista por ler agora."); return; }
+                    CompanionHints.Line line = CompanionHints.Fetched(nearest.Id);
+                    Try(line, scenes.Party.Fetch(line.Speaker, () => nearest != null && !panels.Dialogue.HasEntry(nearest.Id) ? nearest.transform.position : (Vector3?)null),
+                        "a pista está longe ou sem caminho");
+                });
+                yield return ("Breno guia até alguém", () =>
+                {
+                    foreach (var (name, where) in panels.Dialogue.Neighbours())
+                    {
+                        CompanionHints.Line led = CompanionIdeas.Led(name);
+                        if (!scenes.Party.Guide(CompanionHints.Breno, where, () => Say(led.Speaker, led.Text))) continue;
+                        Show(CompanionHints.Breno, $"Vem, Nilão. {name.Split(' ')[0]} tá pra cá.", null, where);
+                        return;
+                    }
+                    panels.Dialogue.Announce("Breno não pode guiar agora.");
+                });
+            }
+        }
+
+        private float Away(ReadableClue clue) => (clue.transform.position - panels.Player.position).sqrMagnitude;
+
+        private void Try(CompanionHints.Line line, bool started, string why)
+        {
+            if (started) Say(line.Speaker, line.Text);
+            else panels.Dialogue.Announce("Não deu: " + why + ".");
         }
 
         // O lagarto pode erguer a cabeça antes do fim de “vai por trás”.

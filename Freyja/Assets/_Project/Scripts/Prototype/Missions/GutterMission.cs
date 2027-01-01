@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Freyja.Environment;
 using UnityEngine;
 
@@ -72,10 +73,12 @@ namespace Freyja.Prototype.Missions
                 });
         }
 
+        private int NextLid => Enumerable.Range(0, Cells).OrderBy(i => shut[i]).ThenBy(i => (seats[i] - Player.position).sqrMagnitude).First();
+
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null : CompanionHints.Make("M05-calha",
             CompanionHints.Says("Breno", "Vai por baixo e fecha as tampas atrás dele. Senão ele sai pela boca. Eu sairia."),
             CompanionHints.Says("Lara", "A Nina conhece essa calha e segura a boca de baixo. Vai te dar ordem. Aceita."),
-            CompanionHints.Says("Breno", "Os dois param no poço para perguntar. Espera eles descerem."));
+            CompanionHints.Says("Breno", "Os dois param no poço para perguntar. Espera eles descerem.")).Toward(() => seats[NextLid] + Vector3.up * .3f);
 
         // As tampas
 

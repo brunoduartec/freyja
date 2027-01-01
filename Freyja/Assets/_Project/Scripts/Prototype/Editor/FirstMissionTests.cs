@@ -84,6 +84,7 @@ namespace Freyja.Prototype.Tests
         [TestCase("O Joaquim da ilhota entende de bicho. A Elisa sabe o caminho.", "Ilhota")]
         [TestCase("Marquei “A mala no cais” e “O que Caio viu na mãe” pra você, gênio.", null)]
         [TestCase("Quem anda diferente por aqui? Tirando o Breno.", null)]
+        [TestCase("Espera virarem as costas. Depois, pelos fundos até a escola.", "Salão comunitário")]
         public void FriendsPointAtTheFirstPlaceTheyName(string text, string expected) =>
             Assert.That(SpokenPlaces.First(text), Is.EqualTo(expected));
 
@@ -93,6 +94,7 @@ namespace Freyja.Prototype.Tests
             var people = new[] { "Caio Marçal", "Rosa Marçal" };
             Assert.That(SpokenPlaces.FirstPerson("A Rosa sabe do Caio.", people), Is.EqualTo(1));
             Assert.That(SpokenPlaces.FirstPerson("Marquei “A mãe de Caio” pra você.", people), Is.EqualTo(-1));
+            Assert.That(SpokenPlaces.FirstPerson("Pegada rosa, Nilão. Rosa! Essa eu nunca vi.", people), Is.EqualTo(-1), "a cor, e não a moradora");
         }
 
         [Test]

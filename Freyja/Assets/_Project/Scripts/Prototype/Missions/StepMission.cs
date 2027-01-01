@@ -251,7 +251,7 @@ namespace Freyja.Prototype.Missions
                 : CompanionHints.Make("M05-cais", CompanionHints.Says("Lara", "Espera virarem as costas. Depois, pelos fundos até a escola."),
                     CompanionHints.Says("Breno", "Andam sempre juntos. Onde um para, o outro para."))
             : lead != Lead || firm ? null
-            : Dialogue.Has(Wedge) || Placed > 0 ? CompanionHints.Make("M01-pedras", CompanionHints.Says("Breno", "Pedra redonda em buraco de três pontas não vai. Eu testei com o pé. Perdi."))
+            : Dialogue.Has(Wedge) || Placed > 0 ? CompanionHints.Make("M01-pedras", CompanionHints.Says("Breno", "Pedra redonda em buraco de três pontas não vai. Eu testei com o pé. Perdi.")).Toward(Step)
             : CompanionHints.Make("M01-cunha", CompanionHints.Says("Lara", "A cunha tá com o Mauro, na horta, lá em cima. Ele devolve. Com três desculpas."));
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals

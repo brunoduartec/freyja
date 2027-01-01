@@ -337,7 +337,8 @@ namespace Freyja.Prototype
         // Para apontar, valem também os que já nascem com nome no mapa e as duas construções do cais.
         private static readonly (string Place, Regex Name)[] Shown = System.Array.ConvertAll(new[]
         {
-            ("Cais", "cais"), ("Píer", "píer"), ("Galpão", "galpão"), ("Armazém", "armazém"), ("Ilhota", "ilhota")
+            ("Cais", "cais"), ("Píer", "píer"), ("Galpão", "galpão"), ("Armazém", "armazém"), ("Ilhota", "ilhota"),
+            ("Salão comunitário", "(a|na|da|à) escola")
         }, name => (name.Item1, new Regex(@"\b" + name.Item2 + @"\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)));
         private static readonly Regex Quoted = new("“[^”]*”");
 
@@ -360,7 +361,7 @@ namespace Freyja.Prototype
             return first;
         }
 
-        /// <summary>A primeira pessoa que a fala cita pelo primeiro nome, ou -1.</summary>
+        /// <summary>A primeira pessoa que a fala cita pelo primeiro nome, ou -1. “Rosa!”, a cor do lagarto, não é ninguém.</summary>
         internal static int FirstPerson(string text, IReadOnlyList<string> people)
         {
             if (string.IsNullOrEmpty(text)) return -1;
@@ -368,7 +369,7 @@ namespace Freyja.Prototype
             int found = -1, start = int.MaxValue;
             for (int i = 0; i < people.Count; i++)
             {
-                Match match = Regex.Match(text, @"\b" + Regex.Escape(people[i].Split(' ')[0]) + @"\b");
+                Match match = Regex.Match(text, @"\b" + Regex.Escape(people[i].Split(' ')[0]) + @"\b(?!!)");
                 if (!match.Success || match.Index >= start) continue;
                 found = i;
                 start = match.Index;

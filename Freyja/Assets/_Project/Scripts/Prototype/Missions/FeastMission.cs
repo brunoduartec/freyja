@@ -543,13 +543,16 @@ namespace Freyja.Prototype.Missions
 
         private bool Everything => room && water && tape && listed;
 
+        private Vector3? NextLamp => lamps.Where(lamp => !lamp.Lit).OrderBy(lamp => (lamp.Place - Player.position).sqrMagnitude)
+            .Select(lamp => (Vector3?)(lamp.Place + Vector3.up)).FirstOrDefault();
+
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
             : !Knows ? CompanionHints.Make("M08-joaquim", CompanionHints.Says("Lara", "Ficou pergunta pro Joaquim? Ainda dá tempo de voltar à ilhota."))
             : !Inviting || OnErrand ? null
             : houses.All(house => house.Coming) ? Lit == lamps.Count || !Dialogue.Has(Lighter) ? null
-                : CompanionHints.Make("M08-luz", CompanionHints.Says("Breno", "Vento assobiou? Para e protege a chama. Se apagar, volta a um lampião aceso."))
+                : CompanionHints.Make("M08-luz", CompanionHints.Says("Breno", "Vento assobiou? Para e protege a chama. Se apagar, volta a um lampião aceso.")).Toward(() => NextLamp)
             : CompanionHints.Make("M08-casas", CompanionHints.Says("Lara", "Chama uma pessoa de cada casa. Se hesitar, escuta o motivo. De boca fechada."),
-                CompanionHints.Says("Breno", "Eu carrego os bancos e provo a comida. Você só chama o pessoal. Moleza."));
+                CompanionHints.Says("Breno", "Eu carrego os bancos e provo a comida. Você só chama o pessoal. Moleza.")).Toward(() => Dialogue.Nearest(name => houses.Any(house => !house.Coming && house.People.Contains(name))));
 
         internal override void Capture(SavedPage page)
         {

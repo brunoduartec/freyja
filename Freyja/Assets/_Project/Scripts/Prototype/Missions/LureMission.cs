@@ -134,9 +134,14 @@ namespace Freyja.Prototype.Missions
                 if (!leading || !Wanted) return null;
                 bool carrying = Dialogue.Has(Fruit);
                 if (!carrying && fruit == null && !told && !Near(Middle, 12f)) return null;
-                return HuntHint(mood, carrying, fruit != null, fruit != null && Near(fruit.transform.position, Distance));
+                Hint hint = HuntHint(mood, carrying, fruit != null, fruit != null && Near(fruit.transform.position, Distance));
+                // Sem fruta na mão nem no chão, a própria fala manda à venda.
+                return hint == FindFruit ? hint : hint.Toward(HuntSpot);
             }
         }
+
+        private Vector3? HuntSpot() => fruit == null ? Middle
+            : mood is Mood.Coming or Mood.Eating or Mood.Watching && Animal != null ? Animal.transform.position + Vector3.up * .2f : fruit.transform.position;
 
         internal static Hint HuntHint(Mood state, bool carrying, bool placed, bool close)
         {

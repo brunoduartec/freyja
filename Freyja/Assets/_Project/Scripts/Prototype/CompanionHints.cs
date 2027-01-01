@@ -35,6 +35,8 @@ namespace Freyja.Prototype
             public readonly Line Direction;
             /// <summary>Só responde ao botão.</summary>
             public readonly bool Quiet;
+            /// <summary>O alvo do passo quando nenhuma frase diz onde fica: o poço, o degrau, a tampa.</summary>
+            public System.Func<UnityEngine.Vector3?> At { get; private set; }
             /// <summary>Ao procurar Nuno, o comentário sobre Artur fica para uma pausa.</summary>
             public bool DirectionFirst => Key == "nuno";
 
@@ -44,6 +46,14 @@ namespace Freyja.Prototype
                 Direction = direction;
                 Quiet = quiet;
                 Remarks = remarks;
+            }
+
+            public Hint Toward(UnityEngine.Vector3 place) => Toward(() => place);
+
+            public Hint Toward(System.Func<UnityEngine.Vector3?> at)
+            {
+                At = at;
+                return this;
             }
         }
 
