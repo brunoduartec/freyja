@@ -33,7 +33,8 @@ namespace Freyja.Prototype.Cinematics
         private int nextBeat, nextSound, shot = -1;
 
         public CinematicTake(CinematicScript script, Vector3 anchor, IReadOnlyDictionary<string, Animator> cast,
-            IEnumerable<Transform> alsoHide = null, float yaw = 0f, string target = null, string ashore = null, string missing = null)
+            IEnumerable<Transform> alsoHide = null, float yaw = 0f, string target = null, string ashore = null, string missing = null,
+            string possessed = null)
         {
             turn = Quaternion.Euler(0f, yaw, 0f);
             this.script = script ? script : throw new ArgumentNullException(nameof(script));
@@ -79,7 +80,7 @@ namespace Freyja.Prototype.Cinematics
             if (!string.IsNullOrEmpty(target))
                 Lines = Array.ConvertAll(Lines, line =>
                 {
-                    line.Text = line.Text.Replace("{alvo}", target);
+                    line.Text = line.Text.Replace("{alvo}", target).Replace("{possuido}", possessed?.Split(' ')[0]);
                     line.Speaker = line.Speaker == "Alvo" ? target.Split(' ')[0] : line.Speaker;
                     return line;
                 });
@@ -134,11 +135,28 @@ namespace Freyja.Prototype.Cinematics
             script.Frame(Elapsed, out Vector3 eye, out Vector3 focus, out float fov);
             Vector3 look = turn * (focus - eye);
             if (look.sqrMagnitude < 1e-4f) look = Vector3.forward;
-            rig.ShowConversation(At(eye), Quaternion.LookRotation(look), fov);
+            float quake = Quake;
+            Quaternion aim = Quaternion.LookRotation(look);
+            if (quake > 0f)
+            {
+                float beat = Elapsed * 11f;
+                aim *= Quaternion.Euler((Mathf.PerlinNoise(beat, 0f) - .5f) * 5f * quake, (Mathf.PerlinNoise(0f, beat) - .5f) * 5f * quake,
+                    (Mathf.PerlinNoise(beat, 7f) - .5f) * 6f * quake);
+            }
+            rig.ShowConversation(At(eye), aim, fov);
             int current = script.ShotAt(Elapsed);
-            if (current != shot) rig.Tick(1f);
+            // A câmera suaviza o movimento e engoliria o tranco do grito.
+            if (current != shot || quake > 0f) rig.Tick(1f);
             shot = current;
         }
+
+        private float screamAt = -1f, screamSeconds;
+
+        // Forte no começo do grito, some com ele.
+        private float Quake => screamAt < 0f ? 0f : Mathf.Pow(Mathf.Clamp01(1f - (Elapsed - screamAt) / screamSeconds), 1.5f);
+
+        /// <summary>Quanto a tela avermelha: sobe no grito e fica até o fim da cena.</summary>
+        internal float Dread => screamAt < 0f ? 0f : Mathf.Clamp01((Elapsed - screamAt) / .25f);
 
         /// <summary>Cena pulada: cada ator já está onde terminaria, e não no meio do caminho.</summary>
         internal void Finish()
@@ -269,6 +287,20 @@ namespace Freyja.Prototype.Cinematics
                     break;
                 case CinematicScript.Move.Put:
                     actor.Put(At(beat.Target), turn * Quaternion.Euler(0f, beat.Yaw, 0f), beat.Seconds);
+                    break;
+                case CinematicScript.Move.Tremble:
+                    actor.Tremble(beat.Seconds);
+                    break;
+                case CinematicScript.Move.Scream:
+                    actor.Scream(beat.Seconds);
+                    screamAt = beat.Start;
+                    screamSeconds = Mathf.Max(beat.Seconds, .01f);
+                    break;
+                case CinematicScript.Move.Shroud:
+                    actor.Shroud();
+                    break;
+                case CinematicScript.Move.Stab:
+                    actor.Stab(beat.Seconds);
                     break;
                 case CinematicScript.Move.Sleeve:
                     actor.Sleeve(beat.Seconds);

@@ -38,6 +38,18 @@ namespace Freyja.Prototype
         /// <summary>Cinematic que deixou a pista; ler encerra o próximo passo dela.</summary>
         public string Scene { get; set; }
 
+        /// <summary>Pista que nasce durante o jogo, sem prefab.</summary>
+        internal static ReadableClue Leave(GameObject thing, string record, string title, string[] written, string place, string found)
+        {
+            var clue = thing.AddComponent<ReadableClue>();
+            clue.id = record;
+            clue.heading = clue.source = title;
+            clue.lines = written;
+            clue.location = place;
+            clue.fact = found;
+            return clue;
+        }
+
         /// <summary>A pista mais próxima ao alcance de <paramref name="player"/>, ou nulo.</summary>
         public static ReadableClue Nearest(Vector3 player)
         {
