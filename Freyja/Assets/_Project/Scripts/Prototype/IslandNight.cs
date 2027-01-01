@@ -197,8 +197,9 @@ namespace Freyja.Prototype.Missions
                 Animator model = Dialogue.ResidentModel(Joaquim);
                 host = model != null ? model.GetComponentInParent<NpcActivityController>() : null;
                 if (host == null) return;
-                host.Suspend("noite");
             }
+            // A chuva pode ter soltado a rotina dele no meio da noite.
+            if (!host.Suspended) host.Suspend("noite");
             if (Scenes.Staged || Dialogue.Partner == host.transform || Flat(host.transform.position, Garden) < 2f) return;
             if (!host.TryGetComponent(out IslandWaypointWalker walker)) return;
             walker.BeginFollowing(50);

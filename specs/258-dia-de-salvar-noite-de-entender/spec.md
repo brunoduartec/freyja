@@ -44,3 +44,5 @@ Quem foi possuído guarda um pedaço da memória de Maura: Dia 1, a chegada dela
 - A noite pode ser pulada deitando logo, e uma partida guardada volta na mesma noite.
 
 **Muda no GDD se aprovada:** a morte deixa de ser fora de cena, a noite passa a ser jogável e os possuídos guardam lembranças de Maura. **Fora:** perigo à noite, sangue no golpe, sorteio nos Dias 2 e 3. **Limite:** na nuvem só dá para compilar e testar as regras. Ver no jogo depende do Unity 6.
+
+**Entrega (01/01):** as três etapas em código, 321 testes de regras na nuvem. Sem Unity 6 nem Play Mode. Diferenças e escolhas a confirmar em `docs/canon/decisoes-v0.7.8.md`; roteiro no passo 13 de `docs/playtest/validacao-no-mac.md`.

@@ -95,7 +95,7 @@ namespace Freyja.Prototype
             game.Remark = remark ?? string.Empty;
             Police.Capture(new SavedPage(game, "polícia"));
             var page = new SavedPage(game, "campanha");
-            meeting.Capture(page);
+            meeting.Capture(game, page);
             foreach (var (day, proved) in proofs)
             {
                 page.Write("cura" + day, true);
@@ -117,7 +117,7 @@ namespace Freyja.Prototype
             if (Array.IndexOf(Campaign.Suspects, game.Suspect) >= 0) Campaign.Cast(game.Suspect);
             Police.Restore(new SavedPage(game, "polícia"));
             var page = new SavedPage(game, "campanha");
-            meeting.Restore(page);
+            meeting.Restore(game, page);
             for (int day = 1; day <= Campaign.LastDay; day++)
             {
                 if (page.Is("cura" + day)) proofs[day] = page.Is("prova" + day);
@@ -314,6 +314,7 @@ namespace Freyja.Prototype
             victim = CuredToday ? null : Hunted;
             // Ainda com sunSeen ligado: quem continuar daqui volta a este pôr do sol.
             scenes.FinishLive();
+            meeting.Testify();
             scenes.Saves.Save();
             sunSeen = false;
             if (victim != null)

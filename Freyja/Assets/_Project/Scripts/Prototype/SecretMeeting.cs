@@ -19,7 +19,7 @@ namespace Freyja.Prototype
         internal const float CallHour = 16.5f, VictimHour = 16.8f, LateHour = 17.4f;
         internal const float SightDistance = 16f;
         private const string HiddenScene = "M02_Faca", SeenScene = "M02_FacaVista", KnifeTitle = "Faca de cozinha";
-        private const float CheckSeconds = .2f, KillerSpeed = 1.7f, VictimSpeed = 1.5f, Arrival = .5f, StuckSeconds = 4f;
+        private const float CheckSeconds = .2f, KillerSpeed = 1.7f, VictimSpeed = 1.5f, Arrival = .5f, StuckSeconds = 4f, SearchSeconds = 8f;
         private const float Earshot = 6f, NoticeDistance = 20f;
 
         private sealed class Walker
@@ -38,8 +38,8 @@ namespace Freyja.Prototype
         private Walker killer, prey;
         private string preyName;
         private (Vector3 Spot, string House)? corner;
-        private int day, searched, witnessed;
-        private float nextCheck;
+        private int day, witnessed;
+        private float nextCheck, searchAt;
         private bool open, told, pointed;
         // Onde cada faca ficou, para a partida retomada.
         private readonly Dictionary<int, Vector3> knives = new();
@@ -75,7 +75,7 @@ namespace Freyja.Prototype
             if (campaign.Day > Campaign.LastDay || scenes.AtNight || !Calls(clock.Hour, campaign.CuredToday))
             {
                 // O sol acabou de se pôr: o que Nilo vê agora vale para a cena, que ainda pode esperar a vez.
-                if (open && Watching) witnessed = day;
+                Testify();
                 if (open) Close();
                 return;
             }
@@ -88,13 +88,14 @@ namespace Freyja.Prototype
 
         private bool Open()
         {
-            // Procurar um canto é caro: uma vez por dia basta.
-            if (searched == campaign.Day) return false;
+            // Procurar um canto é caro: sem achar, tenta de novo de onde os dois estiverem daqui a pouco.
+            if (Time.unscaledTime < searchAt) return false;
+            searchAt = Time.unscaledTime + SearchSeconds;
             string hunted = campaign.Hunted;
             killer = Find(Campaign.Possessed(campaign.Day));
             prey = Find(hunted);
             if (killer == null || prey == null) return false;
-            searched = day = campaign.Day;
+            day = campaign.Day;
             preyName = hunted;
             Choose();
             told = pointed = false;
@@ -105,7 +106,7 @@ namespace Freyja.Prototype
         {
             corner = null;
             if (killer != null && prey != null)
-                corner = SceneStage.Behind(HiddenScene, prey.Routine.transform.position, killer.Routine.transform.position);
+                corner = SceneStage.Behind(HiddenScene, SeenScene, prey.Routine.transform.position, killer.Routine.transform.position);
         }
 
         private Walker Find(string resident)
@@ -207,6 +208,12 @@ namespace Freyja.Prototype
             }
         }
 
+        /// <summary>Fixa se Nilo viu, antes de a partida ser gravada no pôr do sol: continuar dali mantém o que ele viu.</summary>
+        internal void Testify()
+        {
+            if (clock.Hour >= CoastalDayNight.DayEnd && !campaign.CuredToday && Watching) witnessed = day;
+        }
+
         private bool Near(Walker who) => (who.Routine.transform.position - corner.Value.Spot).sqrMagnitude < 9f;
 
         /// <summary>O ponto sem volta. A vila ouve um grito que ninguém reconhece; só Nilo pode saber de quem foi.</summary>
@@ -215,7 +222,7 @@ namespace Freyja.Prototype
         internal void End(string fallen, Action next, Action<Func<bool>> queue)
         {
             int today = campaign.Day;
-            bool seen = witnessed == today || Watching;
+            bool seen = witnessed == today;
             if (open) Close();
             // Hora adiantada ou partida retomada: o canto ainda não foi escolhido.
             if (corner == null || day != today || preyName != fallen)
@@ -231,6 +238,8 @@ namespace Freyja.Prototype
             corner = null;
             string script = seen ? SeenScene : HiddenScene;
             SceneStage stage = house == null ? null : SceneStage.Find(script, place, fallen);
+            // O plano de longe pede mais espaço: sem ele, vale o de perto, e o caderno diz quem era.
+            if (stage == null && seen && house != null) stage = SceneStage.Find(script = HiddenScene, place, fallen);
             void Heard() => Write(today, fallen, seen, place, house);
             if (stage != null && panels.Dialogue.PossessedModel != null)
             {
@@ -281,25 +290,29 @@ namespace Freyja.Prototype
 
         // Guardar
 
-        internal void Capture(SavedPage page)
+        internal void Capture(SavedGame game, SavedPage page)
         {
+            page.Write("viu", witnessed);
             foreach (var (of, place) in knives)
             {
                 page.Write("faca" + of, true);
                 page.Write("faca" + of + "x", place.x);
                 page.Write("faca" + of + "y", place.y);
                 page.Write("faca" + of + "z", place.z);
+                game.Reasons.Add(new SavedGame.Said { Who = "faca" + of, Text = houses[of] });
             }
         }
 
         /// <summary>Chamar depois de o possuído do primeiro dia voltar a ser o da partida guardada.</summary>
-        internal void Restore(SavedPage page)
+        internal void Restore(SavedGame game, SavedPage page)
         {
+            witnessed = page.Count("viu");
             for (int of = 1; of < Campaign.LastDay; of++)
             {
                 if (!page.Is("faca" + of)) continue;
                 knives[of] = new Vector3(page.Number("faca" + of + "x"), page.Number("faca" + of + "y"), page.Number("faca" + of + "z"));
-                houses[of] = IslandDialogue.PlaceNear(knives[of]);
+                string key = "faca" + of;
+                houses[of] = game.Reasons?.Find(said => said.Who == key).Text ?? IslandDialogue.PlaceNear(knives[of]);
                 Drop(of);
             }
         }

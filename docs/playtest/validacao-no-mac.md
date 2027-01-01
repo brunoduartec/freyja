@@ -114,13 +114,18 @@ Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
 7. **Prioridade do botão:** ao lado de um morador, de uma pista e de um item, a placa deve oferecer essas ações, e não o objeto. Conversar com Lara e Breno perto de móveis continua possível.
 8. **Desempenho e ruído:** andar pelas casas e ver se a placa troca de texto demais. Peça comum perde para as outras em `Weight`; para tirar uma, apagar a linha em `IslandTouches.Rules.cs`.
 
-## 13. Tremor e grito (01/01)
+## 13. Morte às escondidas, noites e lembranças (spec 258, 01/01)
 
-1. Importar e conferir o Console: `Grito.wav` mudou para `Audio/Eventos`, e a abertura usa a mesma gravação pela biblioteca. Rodar `CampaignTests`.
-2. **Pôr do sol sem cura**, no Dia 1 com os quatro suspeitos (F3) e nos Dias 2 e 3: a pessoa para no largo, treme por dois segundos e grita, com a cabeça para trás, os braços abertos, a tela vermelha e a câmera sacudida. Depois vem a porta com "morreu". Ver se o rosto fica no quadro, se os braços não atravessam o corpo e se o som não estoura.
-3. Pular a cena: a morte acontece do mesmo jeito, e o caderno guarda "O grito de ...".
-4. **Dia com cura:** nenhum grito, nenhum tranco.
-5. **Durante o dia:** depois das 12h, longe da pessoa, um grito ao longe e o aviso com o lugar. Perto dela, trancos de um terço de segundo; depois das 15h, mais longos e frequentes. Ver sentada, andando e em conversa, e se a pose volta ao normal depois de cada tranco.
-6. **Equilíbrio:** decidir se os trancos denunciam cedo demais. Ajuste em `PossessionSigns`.
+1. Importar, conferir o Console (`M02_Faca`, `M02_FacaVista`, `Faca_Cozinha.prefab`) e rodar o EditMode.
+2. **Isca:** no Dia 1 sem cura, às 16h30, seguir a vítima. Ela avisa "Me chamaram ali atrás", anda até os fundos de uma casa e o possuído já espera. Entregar o lagarto às 17h30 cura, e os dois voltam à rotina.
+3. **Facada sem ver:** longe dos dois às 18h. Sombra preta, mão tremendo com a faca para baixo, grito, braço no alto e corte para o preto antes do golpe. Repetir com os quatro suspeitos e nos Dias 2 e 3. Ver se a câmera não entra na parede e se a faca fica na mão.
+4. **Facada vista:** a menos de 16 m, com vista livre. Aparece o rosto, e o caderno diz quem foi.
+5. **Trancos:** só sem morador por perto, nunca com a casa cheia.
+6. **Noite 1:** Nilo no cais às 20h, lanterna, relógio parado, vila vazia, portas trancadas com vozes. Achar a faca, ler o registro no Armazém, pegar o chapéu na praia, seguir a luz até a mina e falar com Joaquim.
+7. Guardar no meio da noite, fechar e continuar: mesma noite, mesma faca. Deitar: galo, desembarque e moradores andando.
+8. **Noite 2:** bater na casa dos Marçal, manivela, cisterna, recibo, bombas e Joaquim. Deitar também no casebre.
+9. **Manhã seguinte:** quem matou não lembra, Vítor culpa outra pessoa e Cecília não acredita. Sem saber quem foi, nenhuma pergunta entrega o nome.
+10. **Lembranças:** curar e conversar de novo; sem cura, perguntar do sono no dia seguinte.
+11. Rodar o roteiro automático com e sem cura, até a última página.
 
 *Depois do passo 7, atualizar `tasks.md` da 245, da 252 e da 253 e `NOTES.md`.*

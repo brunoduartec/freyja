@@ -2,7 +2,7 @@
 
 *Versão 0.7.8 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
 
-**Changelog v0.7.8 (2027-01-01; `docs/canon/decisoes-v0.7.8.md`).** Quem está possuído treme e grita. Um grito ao longe ao meio-dia, trancos à tarde e, sem cura, o grito sem volta ao pôr do sol, antes da morte fora de cena.
+**Changelog v0.7.8 (2027-01-01; `docs/canon/decisoes-v0.7.8.md`).** Morte às escondidas: sem cura, o possuído atrai a vítima para trás de uma casa, grita e a apunhala. Só Nilo fica sabendo quem foi. Duas noites jogáveis, depois dos Dias 1 e 2. Quem foi possuído guarda lembranças de Maura.
 
 **Changelog v0.7.7 (2026-12-29, spec 253; `docs/canon/decisoes-v0.7.7.md`).** A vila aponta o casebre de Joaquim. A mina abre só com o pé de cabra e está às escuras. O mapa no chapéu de Tomás mostra onde se acende a luz.
 
@@ -60,10 +60,10 @@ A ilha começa com 30 moradores. A chegada dos três visitantes eleva o total em
 | --- | --- |
 | Amanhecer com mais de 30 pessoas em terra | *(Regra do modo sistêmico; na campanha escrita a possessão segue o roteiro, ver v0.7.1.)* Um morador elegível é sorteado e possuído, excluindo o idoso. Os visitantes não entram nesse sorteio. O jogador tem até o pôr do sol para curar o possuído e impedir a morte do dia. |
 | Amanhecer com 30 pessoas ou menos | Não há nova possessão no modo sistêmico. Na campanha escrita, o sorteado do dia 1, Luana e Ivo continuam sendo possuídos nos dias 1, 2 e 3. |
-| Durante o dia | Ao meio-dia ouve-se um grito ao longe, e à tarde o possuído tem trancos curtos, que não valem como prova (v0.7.8). O jogador observa mudanças de comportamento, cruza pistas e depoimentos e procura um lagarto rosa, em qualquer ordem. |
+| Durante o dia | À tarde o possuído tem trancos curtos quando nenhum morador está por perto, que não valem como prova. Às 16h30 ele chama a vítima para trás de uma casa, e ainda dá para segui-los e curar (v0.7.8). O jogador observa mudanças de comportamento, cruza pistas e depoimentos e procura um lagarto rosa, em qualquer ordem. |
 | Entrega correta antes do pôr do sol | A possessão desaparece e a pessoa sobrevive. Isso não resolve automaticamente a maldição nem concede dias extras. |
 | Entrega à pessoa errada | O lagarto escapa e o relógio adianta 1h15, sem passar do pôr do sol (spec 245). O inocente sobrevive e o possuído continua ameaçado. É possível reencontrar o lagarto e tentar novamente antes do pôr do sol, sem ganhar tempo extra. |
-| Pôr do sol sem cura correta | O possuído treme e grita com duas vozes, à vista de Nilo, e já não há cura (v0.7.8). Ele mata uma pessoa sorteada entre três vítimas possíveis definidas para ele, de preferência alguém com quem Nilo já conversou (v0.7.5). A morte ocorre fora de cena e a mensagem informa quem morreu. |
+| Pôr do sol sem cura correta | O possuído grita com uma voz que ninguém reconhece e ergue a faca atrás de uma casa, e a tela corta antes do golpe. Quem seguiu os dois vê o rosto; quem não seguiu acha a faca. A vila culpa a pessoa errada (v0.7.8). Ele mata uma pessoa sorteada entre três vítimas possíveis definidas para ele, de preferência alguém com quem Nilo já conversou (v0.7.5). A mensagem informa quem morreu. |
 | Fim do terceiro dia sem resolver a maldição | GAME OVER e reinício da partida. Na campanha escrita, a festa do dia 3 pode se estender além do pôr do sol (ver `docs/design/biblia-mecanicas.md`). |
 
 O sorteio do amanhecer escolhe um morador vivo presente na ilha, excluindo o idoso. Os três visitantes contam na população, mas nunca são possuídos. Eles também não podem ser mortos por um possuído e ficam fora de todas as listas de vítimas. Para cada possuído comum, a autoria define três outras pessoas como vítimas possíveis, excluindo o idoso e os três visitantes; uma é sorteada se não houver cura, primeiro entre as que Nilo já conhece (v0.7.5). Não existe personagem que tire a própria vida: essa exceção foi removida do jogo na v0.7. O usuário delegou a escolha dos três alvos de cada pessoa à autoria do dossiê. Não há morte inevitável se o possuído for curado a tempo. As personalidades e rotinas habituais permitem reconhecer mudanças de fala e atitude. Depois de uma cura, a próxima pessoa possuída deve ser outra. As mortes alteram conversas e relações na vila.

@@ -63,9 +63,9 @@ namespace Freyja.Prototype.Cinematics
 
         /// <summary>
         /// Um canto atrás de uma casa, longe da porta, aonde os dois chegam a pé e onde a cena cabe (spec 258).
-        /// Nulo se nenhum servir.
+        /// Nulo se nenhum servir. Prefere um que também tenha vista para <paramref name="better"/>.
         /// </summary>
-        internal static (Vector3 Spot, string House)? Behind(string scene, Vector3 from, Vector3 also)
+        internal static (Vector3 Spot, string House)? Behind(string scene, string better, Vector3 from, Vector3 also)
         {
             var homes = new System.Collections.Generic.List<BuildingReveal>();
             foreach (BuildingReveal house in Object.FindObjectsByType<BuildingReveal>(FindObjectsSortMode.None))
@@ -73,6 +73,7 @@ namespace Freyja.Prototype.Cinematics
             Vector3 middle = (from + also) * .5f;
             homes.Sort((a, b) => (a.transform.position - middle).sqrMagnitude.CompareTo((b.transform.position - middle).sqrMagnitude));
             var path = new NavMeshPath();
+            (Vector3, string)? fallback = null;
             foreach (BuildingReveal house in homes)
             {
                 if (!Front(house, out _, out Vector3 step, out Vector3 inward, out Bounds walls)) continue;
@@ -84,10 +85,12 @@ namespace Freyja.Prototype.Cinematics
                     Vector3 place = new Vector3(walls.center.x, step.y, walls.center.z) + way * reach;
                     if (!NavMesh.SamplePosition(place, out NavMeshHit ground, 1.5f, Walkable) || BuildingReveal.At(ground.position) != null) continue;
                     if (!Reaches(from, ground.position, path) || !Reaches(also, ground.position, path)) continue;
-                    if (Find(scene, ground.position, null) != null) return (ground.position, house.DisplayName);
+                    if (Find(scene, ground.position, null) == null) continue;
+                    if (Find(better, ground.position, null) != null) return (ground.position, house.DisplayName);
+                    fallback ??= (ground.position, house.DisplayName);
                 }
             }
-            return null;
+            return fallback;
         }
 
         private static bool Reaches(Vector3 from, Vector3 to, NavMeshPath path) =>
