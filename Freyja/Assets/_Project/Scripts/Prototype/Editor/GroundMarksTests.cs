@@ -25,6 +25,25 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void OMarApagaAPegadaDaBeira()
+        {
+            Assert.AreEqual(GroundMarks.WashedLife, GroundMarks.SandLifeAt(0f), .001f);
+            Assert.AreEqual(GroundMarks.SandLife, GroundMarks.SandLifeAt(1f), .001f);
+            Assert.That(GroundMarks.SandLifeAt(.35f), Is.InRange(40f, 120f));
+        }
+
+        [Test]
+        public void APegadaNaAreiaGuardaFunduraRumoELado()
+        {
+            Color walk = GroundMarks.Sunk(new Vector3(0f, 3f, -2f), GroundMarks.WalkDepth, true);
+            Assert.AreEqual(GroundMarks.WalkDepth, walk.r, .001f);
+            Assert.AreEqual(.5f, walk.g, .001f);
+            Assert.AreEqual(0f, walk.b, .001f);
+            Assert.AreEqual(0f, walk.a);
+            Assert.AreEqual(1f, GroundMarks.Sunk(Vector3.right, 1f, false).a);
+        }
+
+        [Test]
         public void OsPesSeAlternamNoRumoDoPasso()
         {
             var gait = new GroundMarks.Gait();

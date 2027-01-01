@@ -146,7 +146,7 @@ Spec 257, tudo por código. Atalhos no F3: “257: propor agora” e “257: ter
 Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
 
 1. **Testes:** `GroundMarksTests`, `JumpGraceTests` e `LoosePartsTests` em EditMode. Console sem erro em `GroundMarks.shader` e `CaisVisualProof.shader` e sem aviso de `LooseParts`.
-2. **Marcas:** pegadas de Nilo, Lara e Breno na areia e na terra, na direção do passo, sumindo em até 45 s e ausentes em pedra e madeira. Patas da pista até o lagarto, sumindo quando ele é pego. Patas no barro da calha. Marca de arrasto junto ao corpo, só enquanto ele está lá.
+2. **Marcas:** pegadas de Nilo, Lara e Breno na areia e na terra, na direção do passo, sumindo em até 45 s na terra (na areia, ver o passo 18) e ausentes em pedra e madeira. Patas da pista até o lagarto, sumindo quando ele é pego. Patas no barro da calha. Marca de arrasto junto ao corpo, só enquanto ele está lá.
 3. **Conversas:** os dois rostos nítidos e o fundo desfocado, de perto, com alguém sentado e na câmera elevada. Conferir o halo em volta das pessoas e a saída para uma cena. Ajuste no F4, `Desfoque nas conversas`; em 0, desliga.
 4. **Tranco:** na captura pela polícia (e Nilo reaparece longe), na batida do motor, na queda do marinheiro e no auge da cura. O tempo volta ao normal sempre, também pausando durante ele.
 5. **Pulo:** pular logo ao sair de um degrau e apertar pouco antes de pousar. Um aperto, um pulo; nenhum depois de fechar uma conversa.
@@ -181,3 +181,13 @@ Feito na nuvem, sem Unity 6. A conta do shader foi desenhada num navegador com o
 5. **Câmeras:** exploração, isométrica, conversa e cena. A mancha não desliza nem treme quando a câmera anda. Às 22h a poça fica escura.
 6. **Nível do mar:** chuva e pegadas usavam 1,2 m, e o mar está em 0. Conferir respingos na esplanada e pegadas na praia baixa, sem nada sobre a água.
 7. Anotar o custo no Profiler com o largo cheio, seco e molhado. Seco, o efeito não desenha nada.
+
+## 18. Pegadas que afundam na areia (01/01)
+
+Feito na nuvem, sem Unity 6. O shader foi desenhado num navegador com a areia e o relevo da praia.
+
+1. Importar, conferir o Console (`GroundMarks.shader`) e rodar `GroundMarksTests`.
+2. **Relevo:** andar na praia às 8h, 12h e 17h. A marca parece funda, e não um calombo: a parede do lado do sol fica escura e a do lado oposto, clara. À noite sobra uma marca fraca.
+3. **Fundura:** correr e cair de um pulo marcam mais que andar. Lara e Breno também deixam pegadas.
+4. **Tempo:** longe da água a pegada dura 2 min e meio. Na beira, some em uns 9 s. Com chuva, some cinco vezes mais depressa.
+5. Na terra, a pegada lisa de antes continua igual. Patas, arrasto e mancha também.

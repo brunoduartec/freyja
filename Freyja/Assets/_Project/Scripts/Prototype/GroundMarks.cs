@@ -6,17 +6,22 @@ using UnityEngine;
 namespace Freyja.Prototype
 {
     /// <summary>
-    /// Marcas no chão para a investigação: pegadas que somem, rastro de patas, arrasto e mancha seca. Cada conjunto é
+    /// Marcas no chão para a investigação: pegadas que somem, e na areia afundam, rastro de patas, arrasto e mancha seca. Cada conjunto é
     /// uma malha só, rente ao relevo, desenhada por <c>Resources/GroundMarks.shader</c>.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class GroundMarks : MonoBehaviour
     {
-        internal enum Shape { Sola, Pata, Arrasto, Mancha }
+        internal enum Shape { Sola, Pata, Arrasto, Mancha, Afundada }
 
         /// <summary>Pegadas guardadas de uma vez; a mais velha dá lugar à nova.</summary>
-        internal const int Capacity = 96;
+        internal const int Capacity = 360;
         internal const float Life = 45f;
+        /// <summary>Na areia a pegada dura mais, menos na beira, onde o mar a desfaz.</summary>
+        internal const float SandLife = 150f, WashedLife = 9f;
+        private const float WashedHeight = .15f, SafeHeight = .55f; // metros acima do mar
+        private const float RainHaste = 5f;
+        internal const float WalkDepth = .7f, RunDepth = 1f;
         private const float Lift = .015f;
         private const float Stride = .62f, Leap = 1.2f, FootApart = .09f;
 
@@ -40,6 +45,7 @@ namespace Freyja.Prototype
         private Terrain soil;
         private Func<Vector3, Vector3> onSoil;
         private float sea;
+        private float clock; // corre mais depressa na chuva, que desmancha as pegadas
 
         /// <summary>Passada de quem não tem o próprio pé observado.</summary>
         internal struct Gait
@@ -78,6 +84,21 @@ namespace Freyja.Prototype
         {
             float t = Mathf.Clamp01((age - life * .6f) / (life * .4f));
             return 1f - t * t * (3f - 2f * t);
+        }
+
+        /// <summary>Quanto dura uma pegada na areia a tantos metros do mar.</summary>
+        internal static float SandLifeAt(float aboveSea)
+        {
+            float t = Mathf.Clamp01((aboveSea - WashedHeight) / (SafeHeight - WashedHeight));
+            return WashedLife + (SandLife - WashedLife) * (t * t * (3f - 2f * t));
+        }
+
+        /// <summary>O que o shader precisa para dar relevo: fundura, rumo do passo e lado do pé.</summary>
+        internal static Color Sunk(Vector3 heading, float depth, bool left)
+        {
+            heading.y = 0f;
+            heading.Normalize();
+            return new Color(depth, heading.x * .5f + .5f, heading.z * .5f + .5f, left ? 0f : 1f);
         }
 
         /// <summary>A vaga da próxima marca num buffer circular.</summary>
@@ -135,15 +156,18 @@ namespace Freyja.Prototype
             Footprint(walker.position + side, heading, left);
         }
 
-        /// <summary>Deixa a sola em areia ou terra, ao ar livre e fora da água. No resto, nada.</summary>
-        internal static void Footprint(Vector3 foot, Vector3 heading, bool left)
+        /// <summary>Deixa a sola em areia ou terra, ao ar livre e fora da água. Na areia ela afunda até <paramref name="depth"/>, de 0 a 1.</summary>
+        internal static void Footprint(Vector3 foot, Vector3 heading, bool left, float depth = WalkDepth)
         {
-            if (!Soil(foot, out Terrain terrain) || BuildingReveal.At(foot) != null) return;
+            if (!Soil(foot, out Terrain terrain, out bool sand) || BuildingReveal.At(foot) != null) return;
             if (prints == null) prints = Pegadas();
             if (foot.y < prints.sea) return;
             prints.soil = terrain;
-            prints.Stamp(Take(ref prints.next, Capacity), foot, heading, new Vector2(.085f, .165f), Shape.Sola,
-                Print, Time.time, prints.onSoil, left);
+            int slot = Take(ref prints.next, Capacity);
+            // Na areia o quadro é maior que a sola: sobra lugar para a borda empurrada.
+            if (sand) prints.Stamp(slot, foot, heading, new Vector2(.15f, .23f), Shape.Afundada, Sunk(heading, depth, left),
+                prints.clock, prints.onSoil, left);
+            else prints.Stamp(slot, foot, heading, new Vector2(.085f, .165f), Shape.Sola, Half(Print), prints.clock, prints.onSoil, left);
         }
 
         private static GroundMarks Pegadas()
@@ -151,6 +175,8 @@ namespace Freyja.Prototype
             GroundMarks made = Create("Pegadas", Capacity);
             made.fading = true;
             made.sea = IslandWeather.FindSeaLevel();
+            made.ink.SetFloat("_SandLife", SandLife);
+            made.ink.SetVector("_Wash", new Vector4(made.sea + WashedHeight, made.sea + SafeHeight, WashedLife, 0f));
             made.onSoil = point =>
             {
                 point.y = made.soil.transform.position.y + made.soil.SampleHeight(point);
@@ -160,9 +186,10 @@ namespace Freyja.Prototype
         }
 
         // O que está logo abaixo é terreno de areia ou de terra? Gente não conta.
-        private static bool Soil(Vector3 foot, out Terrain terrain)
+        private static bool Soil(Vector3 foot, out Terrain terrain, out bool sand)
         {
             terrain = null;
+            sand = false;
             int count = Physics.RaycastNonAlloc(foot + Vector3.up * .5f, Vector3.down, hits, 1.2f,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
             int nearest = -1;
@@ -175,7 +202,8 @@ namespace Freyja.Prototype
             if (nearest < 0 || !(hits[nearest].collider is TerrainCollider) ||
                 !hits[nearest].collider.TryGetComponent(out terrain)) return false;
             PlayerFootsteps.Ground ground = PlayerFootsteps.FindGround(terrain, hits[nearest].point);
-            return ground == PlayerFootsteps.Ground.Areia || ground == PlayerFootsteps.Ground.Terra;
+            sand = ground == PlayerFootsteps.Ground.Areia;
+            return sand || ground == PlayerFootsteps.Ground.Terra;
         }
 
         // Marcas que ficam
@@ -200,7 +228,10 @@ namespace Freyja.Prototype
         /// <summary>Uma marca permanente. <paramref name="half"/> é metade da largura e do comprimento.</summary>
         internal void Add(Vector3 center, Vector3 heading, Vector2 half, Shape shape, Color tint, Func<Vector3, Vector3> ground, bool mirror = false) =>
             // Nascida no futuro: nunca envelhece.
-            Stamp(Take(ref next, vertices.Length / perMark), center, heading, half, shape, tint, 1e9f, ground, mirror);
+            Stamp(Take(ref next, vertices.Length / perMark), center, heading, half, shape, Half(tint), 1e9f, ground, mirror);
+
+        // O shader multiplica por duas vezes a cor do vértice.
+        private static Color Half(Color tint) => new Color(tint.r * .5f, tint.g * .5f, tint.b * .5f, 1f);
 
         internal static void Remove(GameObject marks)
         {
@@ -238,14 +269,13 @@ namespace Freyja.Prototype
         }
 
         // Escreve uma marca na sua vaga: uma grade de três colunas, cada vértice no chão.
-        private void Stamp(int slot, Vector3 center, Vector3 heading, Vector2 half, Shape shape, Color tint, float born,
+        private void Stamp(int slot, Vector3 center, Vector3 heading, Vector2 half, Shape shape, Color32 color, float born,
             Func<Vector3, Vector3> ground, bool mirror)
         {
             heading.y = 0f;
             heading.Normalize();
             var right = new Vector3(heading.z, 0f, -heading.x);
             float form = (int)shape + UnityEngine.Random.Range(0f, .9f);
-            Color32 color = new Color(tint.r * .5f, tint.g * .5f, tint.b * .5f, 1f);
             for (int row = 0; row < rows; row++)
                 for (int column = 0; column < 3; column++)
                 {
@@ -263,7 +293,16 @@ namespace Freyja.Prototype
 
         private void Update()
         {
-            if (fading) ink.SetFloat("_Now", Time.time);
+            if (!fading) return;
+            clock += Time.deltaTime * (IslandWeather.Raining ? RainHaste : 1f);
+            ink.SetFloat("_Now", clock);
+            Light sun = RenderSettings.sun;
+            if (sun == null) return;
+            // Com o sol embaixo da ilha sobra um relevo fraco, de luz espalhada.
+            Vector3 light = -sun.transform.forward;
+            bool day = light.y > .08f && sun.isActiveAndEnabled;
+            if (!day) light = new Vector3(.5f, .8f, -.3f);
+            ink.SetVector("_Light", new Vector4(light.x, Mathf.Max(light.y, .4f), light.z, day ? Mathf.Clamp(sun.intensity, .35f, .85f) : .3f));
         }
 
         private void OnDestroy()
