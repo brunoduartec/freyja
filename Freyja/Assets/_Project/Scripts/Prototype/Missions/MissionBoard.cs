@@ -60,6 +60,7 @@ namespace Freyja.Prototype.Missions
             Open<Lighthouse>();
             Open<ChurchBell>();
             Open<IslandTouches>();
+            Open<IslandNight>();
         }
 
         // A cena tem milhares de objetos: os nomes são lidos uma vez só, na primeira busca.

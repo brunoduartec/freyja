@@ -39,6 +39,15 @@ namespace Freyja.Prototype
         public float Reach => reach;
         public float LastHour => lastHour;
 
+        /// <summary>O mesmo chapéu, largado no chão, para quem chega à noite sem ele (spec 258).</summary>
+        internal GameObject DropHat(Vector3 place)
+        {
+            if (hat == null) return null;
+            GameObject lost = Instantiate(hat, place, Quaternion.Euler(0f, 35f, 0f) * hat.transform.rotation);
+            lost.name = "Chapéu de palha";
+            return lost;
+        }
+
         internal GameObject PutHatOn(Transform head)
         {
             if (hat == null || head == null) return null;

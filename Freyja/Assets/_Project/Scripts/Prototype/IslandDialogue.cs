@@ -103,6 +103,7 @@ namespace Freyja.Prototype
             Resident resident = System.Array.Find(residents, r => r.Name == name || r.Portrait == name);
             return resident != null && resident.Anchor != null ? resident.Anchor.GetComponentInChildren<Animator>() : null;
         }
+        internal Animator PossessedModel => Campaign.Possessed(StoryDay) is { } name ? ResidentModel(name) : null;
         // O figurino usa uma cópia do rig de Raul, mesmo quando o morador já morreu.
         internal Animator OfficerTemplate => System.Array.Find(residents, r => r.Portrait == "RetratoRaul")
             ?.Anchor?.GetComponentInChildren<Animator>(true);
@@ -298,7 +299,7 @@ namespace Freyja.Prototype
             };
             var everyone = new List<Resident>(residents);
             everyone.AddRange(AmbientCast());
-            residents = everyone.ConvertAll(person => WithDelivery(WithPolice(person))).ToArray();
+            residents = everyone.ConvertAll(person => WithDelivery(WithMemories(WithPolice(person)))).ToArray();
         }
 
         private void Update()

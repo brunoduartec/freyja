@@ -53,6 +53,10 @@ namespace Freyja.Prototype.Cinematics
         internal CrabHunt Crabs { get; private set; }
         /// <summary>As outras missões da campanha (spec 243).</summary>
         internal MissionBoard Missions { get; private set; }
+        /// <summary>As duas noites para jogar (spec 258), ou nulo.</summary>
+        internal IslandNight Nights => nights != null ? nights : nights = Missions != null ? Missions.Get<IslandNight>() : null;
+        private IslandNight nights;
+        internal bool AtNight => Nights != null && Nights.Active;
         /// <summary>Lara e Breno andam com Nilo (spec 244).</summary>
         internal CompanionParty Party { get; private set; }
         /// <summary>Moradores fogem da chuva (spec 245).</summary>
@@ -295,7 +299,8 @@ namespace Freyja.Prototype.Cinematics
             if (script.Id == "M02_PorDoSolMorte" && stage?.BehindChair != null) absent.Add(stage.BehindChair);
             absent.AddRange(Party.Bodies());
             absent.AddRange(PatrolBodies());
-            take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore, Campaign.Missing);
+            take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore, Campaign.Missing,
+                Prototype.Campaign.Possessed(Campaign.Day));
             if (PoliceLanding.Directs(script.Id)) dock = PoliceLanding.Begin(take, panels, opening, Campaign);
             take.PrepareDialogue(panels.Dialogue.Memory);
             if (script.ShowHour >= 0f) clock.PreviewHour = script.ShowHour;
@@ -423,6 +428,8 @@ namespace Freyja.Prototype.Cinematics
                     "Lagarto" => Object.FindFirstObjectByType<LizardPatrol>() is { } lizard ? lizard.Model : null,
                     "Nilo" => panels.Player != null ? panels.Player.GetComponentInChildren<Animator>() : null,
                     "Alvo" => dialogue != null && target != null ? dialogue.ResidentModel(target) : null,
+                    // Quem não está em si hoje; a cena decide se dá para ver o rosto.
+                    "Possuído" => dialogue != null ? dialogue.PossessedModel : null,
                     _ => dialogue != null ? dialogue.ResidentModel(actor.Role) : null
                 };
                 // Quem morreu fica inativo e não volta nas cenas.
@@ -452,6 +459,8 @@ namespace Freyja.Prototype.Cinematics
                 CinematicSubtitles.Draw(live.Lines, live.Elapsed, .1f);
             if (!IsPlaying && shade <= 0f) return;
             GUI.depth = -110;
+            if (IsPlaying && take.Dread > 0f)
+                IslandUiArt.Fill(new Rect(0f, 0f, Screen.width, Screen.height), new Color(.42f, .02f, .03f, .2f * take.Dread));
             if (shade > 0f)
                 IslandUiArt.Fill(new Rect(0f, 0f, Screen.width, Screen.height),
                     new Color(Night.r, Night.g, Night.b, Mathf.Clamp01(shade)));

@@ -100,11 +100,13 @@ namespace Freyja.Prototype
             Announce("Pegou todos! Volte a Tomás.");
         }
 
-        internal void ReceiveHat()
+        /// <param name="found">Achado na praia, sem conversa.</param>
+        internal void ReceiveHat(bool found = false)
         {
             if (inventory != null) inventory.Give(CrabHunt.HatId, CrabHunt.HatName, ItemOrigin);
             LeadToCrabs("Examine o chapéu de palha no inventário.");
-            noticeAfterTalk = "Recebido: " + CrabHunt.HatName;
+            if (found) Tell("Guardado: " + CrabHunt.HatName + ". Tem um papel dobrado na fita.");
+            else noticeAfterTalk = "Recebido: " + CrabHunt.HatName;
         }
 
         internal void CloseMineLead() => CloseLead(MineLead);

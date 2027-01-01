@@ -108,6 +108,9 @@ namespace Freyja.Prototype
 
         private static Landmark FindNearestLandmark(Vector3 origin) => Landmarks[NearestLandmark(origin)];
 
+        /// <summary>O lugar conhecido mais perto de um ponto, como a vila o chama.</summary>
+        internal static string PlaceNear(Vector3 origin) => FindNearestLandmark(origin).Name;
+
         private static int NearestLandmark(Vector3 origin)
         {
             int closest = 0;

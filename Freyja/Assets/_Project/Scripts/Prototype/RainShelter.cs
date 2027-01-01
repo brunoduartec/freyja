@@ -138,7 +138,7 @@ namespace Freyja.Prototype
         {
             NpcActivityController routine = resident.Routine;
             bool ours = routine.isActiveAndEnabled && routine.IsReady && routine.HasWorldSnapshot && routine.CurrentIntent != null &&
-                (scenes.Party == null || !scenes.Party.Escorts(routine));
+                (scenes.Party == null || !scenes.Party.Escorts(routine)) && !scenes.AtNight;
             if (!ours)
             {
                 Release(resident);
