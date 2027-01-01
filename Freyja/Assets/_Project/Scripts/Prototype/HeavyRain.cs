@@ -17,8 +17,6 @@ namespace Freyja.Prototype
     [DisallowMultipleComponent]
     public sealed class HeavyRain : MonoBehaviour
     {
-        private const string SeaName = "Mar";
-        private const float DefaultSeaLevel = 1.2f;
         private const int MaxDrops = 18000, MaxVertices = 160000;
         private const float DropsPerSquareMeter = 16f;
         private const float FallSpeed = 15f, FallHeight = 10f, RoofSearch = 20f, GroundSearch = 12f;
@@ -83,9 +81,10 @@ namespace Freyja.Prototype
         private OpeningSequence opening;
         private GrutaDaMina cave;
         private CinematicDirector scenes;
-        private float seaLevel = DefaultSeaLevel;
+        private float seaLevel;
         private float weight, daylight = 1f;
         private bool firstShower;
+        private WetGround ground;
 
         internal void BeginShower(bool fromPier)
         {
@@ -139,11 +138,11 @@ namespace Freyja.Prototype
 
             rig = FindFirstObjectByType<CaisCameraRig>();
             clock = FindFirstObjectByType<CoastalDayNight>();
+            ground = WetGround.Shared();
             opening = FindFirstObjectByType<OpeningSequence>();
             cave = FindFirstObjectByType<GrutaDaMina>();
             scenes = FindFirstObjectByType<CinematicDirector>();
-            GameObject sea = GameObject.Find(SeaName);
-            if (sea != null && sea.TryGetComponent(out Renderer surface)) seaLevel = surface.bounds.max.y;
+            seaLevel = IslandWeather.FindSeaLevel();
         }
 
         /// <summary>A chuva da cena, criada no primeiro uso.</summary>
@@ -175,6 +174,8 @@ namespace Freyja.Prototype
             weight = Mathf.MoveTowards(weight, Raining ? 1f : 0f, Time.deltaTime / fade);
             if (weight <= 0f) firstShower = false;
             BlowWind(Raining && !Suspended);
+            // Parada numa cena, a chuva não pinga, mas o chão continua molhado.
+            if (Raining && ground != null) ground.Pour(Suspended ? 0f : weight);
             if (weight <= 0f || Suspended) return;
             bool indoors = rig != null && rig.OccupiedBuilding != null;
             FreyjaAudio.SetBed("Tempestade", weight * (indoors ? 0.4f : 0.8f), 1f);

@@ -169,3 +169,15 @@ Tudo por código e modelos novos em `Resources/Missions`. Nada disso rodou no Un
 11. Guardar e continuar com objetos vistos, escolhas feitas e perguntas preenchidas. Rodar o roteiro automático nas quatro partidas com cura.
 
 *Depois do passo 7, atualizar `tasks.md` da 245, da 252 e da 253 e `NOTES.md`.*
+
+## 17. Chão molhado (01/01)
+
+Feito na nuvem, sem Unity 6. A conta do shader foi desenhada num navegador com o terreno e as texturas do jogo, sem luz, grama nem modelos da cena.
+
+1. Importar, conferir o Console (`WetGround.shader`) e rodar `WetGroundTests`.
+2. **Chegada:** ao ganhar o controle no cais, esplanada, tábuas e chão já estão molhados, com pingos nas poças. Ver se as tábuas não brilham demais (`SlabGloss` em `WetGround.cs`).
+3. **Chover e secar:** F6, `Chuva forte`, no largo. O chão escurece em uns 10 s e as poças crescem em 40 s. Ao parar, somem pelas bordas em até 5 min. `Encharcar` e `Secar o chão` pulam a espera.
+4. **Onde não molha:** dentro das casas, sob o beiral e em gente e móveis. Entrar na Venda e na casa de Artur com o chão encharcado, porque o piso delas fica a 2 cm do terreno.
+5. **Câmeras:** exploração, isométrica, conversa e cena. A mancha não desliza nem treme quando a câmera anda. Às 22h a poça fica escura.
+6. **Nível do mar:** chuva e pegadas usavam 1,2 m, e o mar está em 0. Conferir respingos na esplanada e pegadas na praia baixa, sem nada sobre a água.
+7. Anotar o custo no Profiler com o largo cheio, seco e molhado. Seco, o efeito não desenha nada.

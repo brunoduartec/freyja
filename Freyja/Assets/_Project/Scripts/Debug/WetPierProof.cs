@@ -266,6 +266,10 @@ namespace Freyja.Debugging
             rain.Opacity = Slider("Traço", rain.Opacity, 0.1f, 1f);
             rain.Wind = Slider("Vento", rain.Wind, 0f, 8f);
             rain.StrikesPerMinute = Slider("Raios/min", rain.StrikesPerMinute, 0f, 10f);
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Encharcar o chão")) WetGround.Shared().Settle(true);
+            if (GUILayout.Button("Secar o chão")) WetGround.Shared().Settle(false);
+            GUILayout.EndHorizontal();
             if (GUILayout.Button("Raio agora") && rain.Raining) rain.Strike();
             rain.Overcast = Slider("Céu fechado", rain.Overcast, 0f, 1f);
 
@@ -302,7 +306,7 @@ namespace Freyja.Debugging
             return value;
         }
 
-        // O piso acompanha a chuva; depois dá para mudar só um dos dois.
+        // Chão, escadas e tábuas acompanham a chuva (WetGround). O piso brilhante do teste liga junto e pode sair sozinho.
         private void SetRain(bool on)
         {
             rain.Raining = on;
@@ -339,6 +343,7 @@ namespace Freyja.Debugging
                 foreach (bool on in new[] { false, true })
                 {
                     SetRain(on);
+                    WetGround.Shared().Settle(on);
                     yield return new WaitForSeconds(SettleSeconds * 2f);
                     ScreenCapture.CaptureScreenshot(moment + (on ? "-Chuva.png" : "-Seco.png"));
                     yield return null;

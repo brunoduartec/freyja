@@ -267,6 +267,29 @@ namespace Freyja.Prototype
             return false;
         }
 
+        /// <summary>Caixa de mundo que cobre a planta de todos os pisos.</summary>
+        internal Bounds Footprint(float margin)
+        {
+            var plan = new Bounds(transform.TransformPoint(HasFloors ? Vector3.zero : Interior.center), Vector3.zero);
+            if (!HasFloors) Cover(ref plan, Interior, margin);
+            else
+                foreach (Floor floor in Floors)
+                {
+                    if (floor == null) continue;
+                    Cover(ref plan, floor.Interior, margin);
+                    foreach (Bounds area in floor.Areas) Cover(ref plan, area, margin);
+                }
+            return plan;
+        }
+
+        private void Cover(ref Bounds plan, Bounds area, float margin)
+        {
+            area.Expand(margin * 2f);
+            for (int corner = 0; corner < 8; corner++)
+                plan.Encapsulate(transform.TransformPoint(area.center + Vector3.Scale(area.extents,
+                    new Vector3((corner & 1) == 0 ? -1f : 1f, (corner & 2) == 0 ? -1f : 1f, (corner & 4) == 0 ? -1f : 1f))));
+        }
+
         private bool UpdateReveal(Transform target, bool elevated, float dt, bool immediate)
         {
             bool hasTarget = target != null;

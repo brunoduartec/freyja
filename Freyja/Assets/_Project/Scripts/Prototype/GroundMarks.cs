@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Freyja.Environment;
 using UnityEngine;
 
 namespace Freyja.Prototype
@@ -18,7 +19,6 @@ namespace Freyja.Prototype
         internal const float Life = 45f;
         private const float Lift = .015f;
         private const float Stride = .62f, Leap = 1.2f, FootApart = .09f;
-        private const string SeaName = "Mar";
 
         // Tons que multiplicam o chão: abaixo de 1 escurece, acima clareia.
         private static readonly Color Print = new Color(.5f, .45f, .4f);
@@ -150,10 +150,7 @@ namespace Freyja.Prototype
         {
             GroundMarks made = Create("Pegadas", Capacity);
             made.fading = true;
-            // HeavyRain usa o mesmo mar; sem ele, vale o nível de sempre.
-            made.sea = 1.2f;
-            GameObject water = GameObject.Find(SeaName);
-            if (water != null && water.TryGetComponent(out Renderer surface)) made.sea = surface.bounds.max.y;
+            made.sea = IslandWeather.FindSeaLevel();
             made.onSoil = point =>
             {
                 point.y = made.soil.transform.position.y + made.soil.SampleHeight(point);
