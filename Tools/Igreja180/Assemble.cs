@@ -12,6 +12,7 @@ using UnityEngine.SceneManagement;
 
 const string environment = "Assets/_Project/Art/Environment/";
 const string prefabPath = "Assets/_Project/Prefabs/Igreja_180.prefab";
+// Depois de remontar, rodar Tools/Igreja180/vitrais.py, que devolve a cruz e os vitrais.
 // Spec 180: só monta o prefab; a igreja entra na ilha v3 pelo gerador (lote da Igreja).
 if (Application.isPlaying)
     throw new InvalidOperationException("Saia do Play Mode.");
