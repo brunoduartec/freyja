@@ -109,6 +109,7 @@ namespace Freyja.Prototype.Cinematics
             Party.Init(this, panels, clock, session);
             Shelter = gameObject.AddComponent<RainShelter>();
             Shelter.Init(this, panels, session);
+            gameObject.AddComponent<ResidentTracks>().Init(this, panels);
             Voice = gameObject.AddComponent<CompanionVoice>();
             Voice.Init(this, panels, clock);
             Lunch = gameObject.AddComponent<LunchErrand>();

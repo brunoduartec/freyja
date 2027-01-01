@@ -21,6 +21,7 @@ namespace Freyja.Prototype
         internal const float SandLife = 150f, WashedLife = 9f;
         private const float WashedHeight = .15f, SafeHeight = .55f; // metros acima do mar
         private const float RainHaste = 5f;
+        private const float RunPace = 2.8f; // metros por segundo
         internal const float WalkDepth = .7f, RunDepth = 1f;
         private const float Lift = .015f;
         private const float Stride = .62f, Leap = 1.2f, FootApart = .09f;
@@ -33,7 +34,7 @@ namespace Freyja.Prototype
         internal static readonly Color DriedBlood = new Color(.4f, .13f, .1f);
 
         private static readonly RaycastHit[] hits = new RaycastHit[12];
-        private static GroundMarks prints;
+        private static GroundMarks prints, tracks;
 
         private Mesh mesh;
         private Material ink;
@@ -51,11 +52,14 @@ namespace Freyja.Prototype
         internal struct Gait
         {
             private Vector3 last;
-            private float walked;
+            private float walked, stepped;
             private bool left, primed;
 
+            /// <summary>Velocidade do último passo, em metros por segundo.</summary>
+            internal float Pace { get; private set; }
+
             /// <summary>Verdadeiro quando um pé toca o chão; os pés se alternam. Um salto de lugar recomeça a conta.</summary>
-            internal bool Advance(Vector3 position, out Vector3 heading, out bool foot)
+            internal bool Advance(Vector3 position, float now, out Vector3 heading, out bool foot)
             {
                 Vector3 way = position - last;
                 way.y = 0f;
@@ -67,11 +71,14 @@ namespace Freyja.Prototype
                 {
                     primed = true;
                     walked = 0f;
+                    stepped = now;
                     return false;
                 }
                 walked += length;
                 if (walked < Stride) return false;
                 walked -= Stride;
+                Pace = Stride / Mathf.Max(now - stepped, .01f);
+                stepped = now;
                 foot = left = !left;
                 return true;
             }
@@ -148,31 +155,35 @@ namespace Freyja.Prototype
 
         // Pegadas
 
-        /// <summary>Marca o passo de quem anda sozinho pelo caminho (Lara e Breno).</summary>
-        internal static void Walk(ref Gait gait, Transform walker)
+        /// <summary>Marca o passo de quem anda sozinho pelo caminho. <paramref name="party"/>: está com Nilo.</summary>
+        internal static void Walk(ref Gait gait, Transform walker, float size, bool party)
         {
-            if (!gait.Advance(walker.position, out Vector3 heading, out bool left)) return;
+            if (!gait.Advance(walker.position, Time.time, out Vector3 heading, out bool left)) return;
             Vector3 side = new Vector3(heading.z, 0f, -heading.x) * (left ? -FootApart : FootApart);
-            Footprint(walker.position + side, heading, left);
+            Footprint(walker.position + side, heading, left, gait.Pace > RunPace ? RunDepth : WalkDepth, size, party);
         }
 
-        /// <summary>Deixa a sola em areia ou terra, ao ar livre e fora da água. Na areia ela afunda até <paramref name="depth"/>, de 0 a 1.</summary>
-        internal static void Footprint(Vector3 foot, Vector3 heading, bool left, float depth = WalkDepth)
+        /// <summary>
+        /// Deixa a sola em areia ou terra, ao ar livre e fora da água. Na areia ela afunda até <paramref name="depth"/>, de 0
+        /// a 1. Os moradores têm um conjunto só deles, para não tomarem as vagas do rastro de Nilo.
+        /// </summary>
+        internal static void Footprint(Vector3 foot, Vector3 heading, bool left, float depth = WalkDepth, float size = 1f, bool party = true)
         {
-            if (!Soil(foot, out Terrain terrain, out bool sand) || BuildingReveal.At(foot) != null) return;
-            if (prints == null) prints = Pegadas();
-            if (foot.y < prints.sea) return;
-            prints.soil = terrain;
-            int slot = Take(ref prints.next, Capacity);
+            ref GroundMarks set = ref party ? ref prints : ref tracks;
+            if (set == null) set = Pegadas(party ? "Pegadas" : "Pegadas dos moradores");
+            if (foot.y < set.sea || !Soil(foot, out Terrain terrain, out bool sand) ||
+                BuildingReveal.At(foot) != null) return;
+            set.soil = terrain;
+            int slot = Take(ref set.next, Capacity);
             // Na areia o quadro é maior que a sola: sobra lugar para a borda empurrada.
-            if (sand) prints.Stamp(slot, foot, heading, new Vector2(.15f, .23f), Shape.Afundada, Sunk(heading, depth, left),
-                prints.clock, prints.onSoil, left);
-            else prints.Stamp(slot, foot, heading, new Vector2(.085f, .165f), Shape.Sola, Half(Print), prints.clock, prints.onSoil, left);
+            if (sand) set.Stamp(slot, foot, heading, new Vector2(.15f, .23f) * size, Shape.Afundada, Sunk(heading, depth, left),
+                set.clock, set.onSoil, left);
+            else set.Stamp(slot, foot, heading, new Vector2(.085f, .165f) * size, Shape.Sola, Half(Print), set.clock, set.onSoil, left);
         }
 
-        private static GroundMarks Pegadas()
+        private static GroundMarks Pegadas(string name)
         {
-            GroundMarks made = Create("Pegadas", Capacity);
+            GroundMarks made = Create(name, Capacity);
             made.fading = true;
             made.sea = IslandWeather.FindSeaLevel();
             made.ink.SetFloat("_SandLife", SandLife);

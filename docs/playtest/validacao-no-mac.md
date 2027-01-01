@@ -190,4 +190,5 @@ Feito na nuvem, sem Unity 6. O shader foi desenhado num navegador com a areia e 
 2. **Relevo:** andar na praia às 8h, 12h e 17h. A marca parece funda, e não um calombo: a parede do lado do sol fica escura e a do lado oposto, clara. À noite sobra uma marca fraca.
 3. **Fundura:** correr e cair de um pulo marcam mais que andar. Lara e Breno também deixam pegadas.
 4. **Tempo:** longe da água a pegada dura 2 min e meio. Na beira, some em uns 9 s. Com chuva, some cinco vezes mais depressa.
-5. Na terra, a pegada lisa de antes continua igual. Patas, arrasto e mancha também.
+5. **Moradores:** todos deixam rastro na areia e na terra, do tamanho do próprio pé. Seguir Artur ou Caio perto do cais e Tomás no lugar dos caranguejos. O rastro de Nilo não some por causa deles. Ver o custo no Profiler ao meio-dia.
+6. Na terra, a pegada lisa de antes continua igual. Patas, arrasto e mancha também.
