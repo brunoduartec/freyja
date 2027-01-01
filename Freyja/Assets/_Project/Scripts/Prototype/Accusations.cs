@@ -62,7 +62,21 @@ namespace Freyja.Prototype
 
         private static bool Concerns(string resident, Piece piece) => Campaign.Signals(piece.Id, resident) ||
             !piece.Spoken && piece.Source == resident ||
-            piece.Content != null && Regex.IsMatch(piece.Content, @"\b" + Regex.Escape(FirstName(resident)) + @"\b");
+            Names(resident, piece.Content);
+
+        /// <summary>
+        /// O registro fala desta pessoa, para a página dela. Os sinais só valem nos suspeitos do primeiro dia, que têm
+        /// todos os seus: nos outros dias, listar um sinal que nem cita o nome apontaria o possuído.
+        /// </summary>
+        internal static bool About(string resident, string id, string source, string content, bool spoken)
+        {
+            if (spoken && source == resident) return false;
+            return Array.IndexOf(Campaign.Suspects, resident) >= 0 && Campaign.Signals(id, resident) ||
+                !spoken && source != null && source.Contains(resident) || Names(resident, content);
+        }
+
+        private static bool Names(string resident, string content) =>
+            content != null && Regex.IsMatch(content, @"\b" + Regex.Escape(FirstName(resident)) + @"\b");
 
         internal static CompanionHints.Line Comment(Flaw flaw) => flaw switch
         {

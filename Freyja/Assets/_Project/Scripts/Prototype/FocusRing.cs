@@ -61,6 +61,9 @@ namespace Freyja.Prototype
             reveal = true;
         }
 
+        /// <summary>A próxima opção a se apresentar neste desenho fica com o foco.</summary>
+        internal void FocusNext() => Focus(cursor);
+
         /// <summary>Chamar no Update enquanto a tela estiver aberta. Verdadeiro quando uma ação foi executada.</summary>
         internal bool Tick()
         {

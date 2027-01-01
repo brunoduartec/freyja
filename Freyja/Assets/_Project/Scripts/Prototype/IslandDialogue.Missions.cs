@@ -79,7 +79,7 @@ namespace Freyja.Prototype
             if (Time.unscaledTime < explorationNoticeUntil) pendingNotebookNotice = false;
         }
 
-        /// <summary>Uma pergunta na página de hipóteses. Quem responde é o jogador.</summary>
+        /// <summary>Uma pergunta na aba Ilha. Quem responde é o jogador.</summary>
         internal void Wonder(string question)
         {
             if (wondered.Contains(question)) return;
