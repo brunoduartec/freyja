@@ -92,6 +92,7 @@ namespace Freyja.Prototype
         /// <summary>O livro aberto: o registro escolhido primeiro à esquerda, o outro à direita.</summary>
         private void DrawConfrontation(Rect left, Rect right)
         {
+            compared.Add(CompanionIdeas.PairKey(pinnedEntry.Id, selectedEntry.Id));
             DrawConfronted(left, pinnedEntry, ref notebookScroll, "Comparar com outro", CompareWithAnother);
             DrawConfronted(right, selectedEntry, ref detailScroll, "Encerrar confronto", EndConfrontation,
                 Confrontations.Verdict(pinnedEntry.Id, selectedEntry.Id));

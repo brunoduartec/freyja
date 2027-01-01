@@ -310,11 +310,108 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void IdeasComeBeforeReadingTheNotebookAloud()
+        {
+            Line idea = CompanionIdeas.Unheard("Dalva Seixas", "Largo");
+            var known = new Known { Mission = Step.Done, Hour = 12f, Lead = "Descubra quem precisa do lagarto.", Ideas = new[] { idea } };
+            Assert.That(CompanionHints.For(known).Remarks[0].Text, Is.EqualTo("Falta ouvir Dalva, Nilão. Deve estar no largo."));
+            Assert.That(CompanionHints.For(known).Direction.Text, Is.EqualTo(known.Lead));
+            known.Lead = null;
+            Assert.That(CompanionHints.For(known).Quiet, Is.False);
+            Assert.That(CompanionHints.For(known).Direction.Text, Is.EqualTo(idea.Text));
+            known.Ideas = new Line[0];
+            Assert.That(CompanionHints.For(known).Quiet, Is.True);
+        }
+
+        [Test]
+        public void EveryComparisonFitsTheCaptionAndConcludesNothing()
+        {
+            var records = Confrontations.Records.Distinct().Where(NotebookTitles.ById.ContainsKey).ToList();
+            foreach (string a in records)
+            foreach (string b in records)
+            {
+                if (!Confrontations.Linked(a, b)) continue;
+                string text = CompanionIdeas.Compare(NotebookTitles.ById[a], NotebookTitles.ById[b]).Text;
+                Assert.LessOrEqual(text.Length, 85, text);
+            }
+        }
+
+        [Test]
+        public void SuggestionsAreTheSameWhoeverIsPossessed()
+        {
+            string before = Campaign.Possessed(1);
+            try
+            {
+                var records = new[] { "DalvaOnRosa", "CaioOnRosa", "NunoNumbers", "BiaOnNuno", "E11", "CaioTired" };
+                string expected = null;
+                foreach (string suspect in Campaign.Suspects)
+                {
+                    Campaign.Cast(suspect);
+                    string links = string.Join(" ", CompanionIdeas.Links(records, 0, new HashSet<string>()));
+                    expected ??= links;
+                    Assert.That(links, Is.Not.Empty.And.EqualTo(expected), suspect);
+                }
+            }
+            finally { Campaign.Cast(before); }
+        }
+
+        [Test]
+        public void ComparedOrOldPairsAreNotSuggestedAgain()
+        {
+            var records = new[] { "RosaCrossedNames", "CaioSentAway", "E11" };
+            var compared = new HashSet<string>();
+            Assert.That(CompanionIdeas.Links(records, 0, compared)[0], Is.EqualTo(("CaioSentAway", "E11")), "o mais novo primeiro");
+            compared.Add(CompanionIdeas.PairKey("E11", "CaioSentAway"));
+            Assert.That(CompanionIdeas.Links(records, 0, compared).Count, Is.EqualTo(2));
+            Assert.That(CompanionIdeas.Links(records, 3, compared), Is.Empty);
+        }
+
+        [TestCase(14.9f, null)]
+        [TestCase(15f, "três horas")]
+        [TestCase(16.5f, "duas horas")]
+        [TestCase(17.2f, "uma hora")]
+        [TestCase(18f, null)]
+        public void BrenoCountsTheSunFromMidAfternoon(float hour, string expected)
+        {
+            Line? line = CompanionIdeas.Sun(hour);
+            Assert.That(line.HasValue, Is.EqualTo(expected != null));
+            if (expected != null) Assert.That(line.Value.Text, Does.Contain(expected));
+        }
+
+        [TestCase("Casa dos Batista", "na casa dos Batista")]
+        [TestCase("Armazém do cais", "no Armazém do cais")]
+        [TestCase("Salão comunitário", "no salão comunitário")]
+        [TestCase("Cisterna", "na cisterna")]
+        [TestCase("Degraus", "nos degraus")]
+        public void PlacesAreSaidTheWayPeopleSayThem(string place, string said) =>
+            Assert.That(CompanionIdeas.Where(place), Is.EqualTo(said));
+
+        [Test]
         public void ForgottenCluesHaveAComment()
         {
             foreach (string clue in new[] { CompanionHints.Notice, "E01b", "E11", "E15" })
                 Assert.That(CompanionHints.Passed(clue), Is.Not.Null, clue);
             Assert.That(CompanionHints.Passed("E99"), Is.Null);
         }
+
+        [TestCase(true, false, 20f, 5f, false, 0f, "Go")]
+        [TestCase(true, false, 20f, 8f, false, 0f, "Wait")]
+        [TestCase(true, false, 20f, 6f, true, 3f, "Wait")]
+        [TestCase(true, false, 20f, 4f, true, 3f, "Go")]
+        [TestCase(true, false, 20f, 8f, true, 15f, "Quit")]
+        [TestCase(true, false, 20f, 19f, false, 0f, "Quit")]
+        [TestCase(false, false, 9f, 12f, false, 0f, "Go")]
+        [TestCase(false, false, .2f, 12f, false, 0f, "There")]
+        [TestCase(false, true, 2f, 12f, false, 21f, "Quit")]
+        public void WhoeverLeadsWaitsForNiloAndGivesUpWhenHeLeaves(bool guiding, bool arrived, float left, float gap, bool waiting,
+            float stood, string expected) =>
+            Assert.That(CompanionErrand.Decide(guiding, arrived, left, .5f, gap, waiting, stood).ToString(), Is.EqualTo(expected));
+
+        [TestCase(.5f, false)]
+        [TestCase(2f, true)]
+        [TestCase(5.5f, false)]
+        [TestCase(8f, true)]
+        public void WhoFoundTheCluePointsAndRestsTheArm(float stood, bool points) =>
+            Assert.That(CompanionErrand.Points(stood), Is.EqualTo(points));
     }
 }

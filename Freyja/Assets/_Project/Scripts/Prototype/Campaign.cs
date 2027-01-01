@@ -89,15 +89,48 @@ namespace Freyja.Prototype
             if (string.IsNullOrWhiteSpace(resident) || pieces == null) return false;
             // No primeiro dia, o que se diz de um suspeito inocente é a explicação dele, não um sinal.
             if (Array.IndexOf(Suspects, resident) >= 0 && resident != possessed[0]) return false;
-            var origins = new HashSet<string>();
+            return Witnesses(resident, pieces).Count >= 2;
+        }
+
+        // As origens distintas que sustentam a entrega, na ordem apontada, com um registro de cada.
+        private static List<(string Origin, string Id)> Witnesses(string resident, IEnumerable<(string Source, string Id)> pieces)
+        {
+            var found = new List<(string Origin, string Id)>();
             foreach (var (source, id) in pieces)
             {
                 if (id == null || !signs.TryGetValue(id, out var sign) || sign.Resident != resident) continue;
-                string origin = sign.Origin ?? source;
-                if (!string.IsNullOrWhiteSpace(origin) && origin != resident) origins.Add(origin);
+                string origin = OriginOf(id, source);
+                if (!string.IsNullOrWhiteSpace(origin) && origin != resident && !found.Exists(one => one.Origin == origin)) found.Add((origin, id));
             }
-            return origins.Count >= 2;
+            return found;
         }
+
+        /// <summary>De quem ou de onde veio o registro: a voz ouvida duas vezes é uma só.</summary>
+        internal static string OriginOf(string id, string source) =>
+            id != null && signs.TryGetValue(id, out var sign) && sign.Origin != null ? sign.Origin : source;
+
+        /// <summary>O registro foi escrito como sinal desta pessoa, possuída ou não.</summary>
+        internal static bool Signals(string id, string resident) => id != null && signs.TryGetValue(id, out var sign) && sign.Resident == resident;
+
+        // Como a última página chama o que não é fala de ninguém.
+        private static readonly Dictionary<string, string> things = new()
+        {
+            ["E11"] = "uma folha rasgada", ["M05_Etiqueta"] = "uma etiqueta", ["C11"] = "uma voz na escola", ["M05_Voz"] = "uma voz na escola",
+            ["C13"] = "a mala no cais"
+        };
+
+        /// <summary>“Dalva e Caio”, “Sara e uma etiqueta”: o que sustentou a entrega; nulo se foi palpite.</summary>
+        internal static string Reason(string resident, IEnumerable<(string Source, string Id)> pieces)
+        {
+            if (!Sustained(resident, pieces)) return null;
+            var found = Witnesses(resident, pieces).ConvertAll(one => things.TryGetValue(one.Id, out string thing) ? thing : one.Origin.Split(' ')[0]);
+            return found[0] + " e " + found[1];
+        }
+
+        /// <summary>Casa de quem voltou a si, como a mesa do terceiro dia a chama.</summary>
+        internal static string HouseOf(string resident) => resident.Substring(resident.LastIndexOf(' ') + 1);
+
+        internal static bool IsWoman(string suspect) => suspect is "Rosa Marçal" or "Rita Nogueira" or "Luana Batista";
 
         /// <summary>Registros que contam como sinal; os testes conferem que existem no caderno.</summary>
         internal static IEnumerable<string> Signs => signs.Keys;
@@ -108,12 +141,17 @@ namespace Freyja.Prototype
         /// </summary>
         /// <param name="proofs">Dias com cura e se ela foi provada.</param>
         /// <param name="lost">Mortos, na ordem em que morreram.</param>
-        public static string Reckoning(IReadOnlyDictionary<int, bool> proofs, IReadOnlyList<string> lost)
+        /// <param name="reasons">O que sustentou cada cura provada.</param>
+        /// <param name="admitted">Dias em que Nilo contou que foi palpite.</param>
+        public static string Reckoning(IReadOnlyDictionary<int, bool> proofs, IReadOnlyList<string> lost,
+            IReadOnlyDictionary<int, string> reasons = null, ICollection<int> admitted = null)
         {
             var lines = new List<string>();
             for (int day = 1; day <= LastDay; day++)
                 lines.Add(!proofs.TryGetValue(day, out bool proved) ? $"Dia {day}: não descobri a tempo quem não estava em si."
-                    : $"Dia {day}: {possessed[day - 1].Split(' ')[0]} voltou a si. " + (proved ? "Eu sabia por quê." : "Foi palpite."));
+                    : $"Dia {day}: {possessed[day - 1].Split(' ')[0]} voltou a si. " + (
+                        proved ? reasons != null && reasons.TryGetValue(day, out string why) ? char.ToUpperInvariant(why[0]) + why.Substring(1) + " me fizeram ver." : "Eu sabia por quê."
+                        : admitted != null && admitted.Contains(day) ? "Foi palpite, e eu contei isso a " + (IsWoman(possessed[day - 1]) ? "ela." : "ele.") : "Foi palpite."));
             var names = new List<string>();
             foreach (string name in lost) names.Add(name.Split(' ')[0]);
             lines.Add(names.Count == 0 ? "Ninguém morreu." : names.Count == 1 ? names[0] + " morreu."

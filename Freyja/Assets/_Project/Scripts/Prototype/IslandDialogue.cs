@@ -343,7 +343,9 @@ namespace Freyja.Prototype
                 if (OpenNotebook()) SelectNotebookView(NotebookView.Map);
             }
             else if (IslandInput.Notebook)
-                OpenNotebook();
+            {
+                if (OpenNotebook()) OpenMarked();
+            }
             else if (inventory != null && IslandInput.Inventory)
             {
                 readingInventory = true;

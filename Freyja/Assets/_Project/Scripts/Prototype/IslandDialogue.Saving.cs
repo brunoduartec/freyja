@@ -63,6 +63,7 @@ namespace Freyja.Prototype
             game.VisitedPlaces.AddRange(visitedPlaces);
             game.Hypothesis = hypothesis;
             accusations.Capture(game);
+            game.Compared.AddRange(compared);
             game.Pinned = pinnedEntry != null ? pinnedEntry.Id : string.Empty;
             game.DrawingDay = drawingDay;
             game.MissionStarted = FirstMissionStarted;
@@ -97,6 +98,9 @@ namespace Freyja.Prototype
             visitedPlaces.UnionWith(game.VisitedPlaces);
             hypothesis = game.Hypothesis ?? string.Empty;
             accusations.Restore(game);
+            compared.Clear();
+            // Partida antiga não tem comparações.
+            if (game.Compared != null) compared.UnionWith(game.Compared);
             pinnedEntry = notebook.Find(entry => entry.Id == game.Pinned);
             drawingDay = game.DrawingDay;
             FirstMissionStarted = game.MissionStarted;

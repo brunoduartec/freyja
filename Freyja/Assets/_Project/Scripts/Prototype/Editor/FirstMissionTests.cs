@@ -78,6 +78,23 @@ namespace Freyja.Prototype.Tests
         public void CitedPlacesGetANameOnTheMap(string text, string expected) =>
             Assert.That(string.Join("|", SpokenPlaces.Cited(text)), Is.EqualTo(expected));
 
+        [TestCase("A Luana fica no salão, lá no largo. É subida, claro.", "Salão comunitário")]
+        [TestCase("O Artur tá no Armazém do cais, com o registro. Pisa de leve.", "Armazém")]
+        [TestCase("Tem um aviso no galpão, gênio. O Nuno anda por ali também.", "Galpão")]
+        [TestCase("O Joaquim da ilhota entende de bicho. A Elisa sabe o caminho.", "Ilhota")]
+        [TestCase("Marquei “A mala no cais” e “O que Caio viu na mãe” pra você, gênio.", null)]
+        [TestCase("Quem anda diferente por aqui? Tirando o Breno.", null)]
+        public void FriendsPointAtTheFirstPlaceTheyName(string text, string expected) =>
+            Assert.That(SpokenPlaces.First(text), Is.EqualTo(expected));
+
+        [Test]
+        public void FriendsPointAtTheFirstPersonTheyName()
+        {
+            var people = new[] { "Caio Marçal", "Rosa Marçal" };
+            Assert.That(SpokenPlaces.FirstPerson("A Rosa sabe do Caio.", people), Is.EqualTo(1));
+            Assert.That(SpokenPlaces.FirstPerson("Marquei “A mãe de Caio” pra você.", people), Is.EqualTo(-1));
+        }
+
         [Test]
         public void ARunawayLizardSaysWhereItWent()
         {

@@ -145,6 +145,33 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void TheLastPageNamesTheReasonsAndTheAdmittedGuess()
+        {
+            string page = Campaign.Reckoning(new Dictionary<int, bool> { [1] = true, [3] = false }, new string[0],
+                new Dictionary<int, string> { [1] = "uma folha rasgada e Caio" }, new HashSet<int> { 3 });
+            Assert.That(page, Does.StartWith("Dia 1: Artur voltou a si. Uma folha rasgada e Caio me fizeram ver."));
+            Assert.That(page, Does.Contain("Foi palpite, e eu contei isso a ele."));
+        }
+
+        [Test]
+        public void EveryHouseRefusesAndEveryCuredPersonForgives()
+        {
+            var houses = new Dictionary<string, string[]>
+            {
+                ["Marçal"] = new[] { "Artur Marçal", "Rosa Marçal", "Caio Marçal", "Raul Marçal", "Nina Marçal" },
+                ["Pires"] = new[] { "Nuno Pires", "Lídia Pires", "Bia Pires" },
+                ["Nogueira"] = new[] { "Rita Nogueira", "Bento Nogueira", "Joana Nogueira" },
+                ["Batista"] = new[] { "Helena Batista", "Ivo Batista", "Luana Batista" }
+            };
+            foreach (string cured in Missions.Grudges.Healed)
+            {
+                Assert.That(Missions.Grudges.Forgiveness(cured), Is.Not.Null, cured);
+                foreach (string person in houses[Campaign.HouseOf(cured)])
+                    Assert.That(Missions.Grudges.Refusal(person, cured), Is.Not.Null, person + " sobre " + cured);
+            }
+        }
+
+        [Test]
         public void VictimsAreAliveAndRunOut()
         {
             var random = new System.Random(7);

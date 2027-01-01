@@ -46,6 +46,25 @@ Do dia 2 em diante, com a mina fechada e sem pista de Celina, o caderno ganha: �
 | Com a vara | B “Boia tremendo ainda não é nada. Segura.” · L “Vara emprestada a gente devolve.” | B “Na ponta do píer. E só puxa quando a boia sumir.” |
 | Com o bilhete | L “Quem escreveu não pediu socorro. Só avisou.” · B “Remar a manhã toda e não sair do lugar. Dá dó do braço.” | L “O Vítor e o André vivem do mar. Mostra o bilhete a eles.” |
 
+## Deduções (01/01/2027, pedido do Bruno: “poderiam ajudar mais, ser mais inteligentes”)
+
+Terceiro toque em `H` em diante, e sozinhos quando as dicas do passo acabam. Valem igual para culpados e inocentes: não dizem quem está possuído nem o que a comparação conclui.
+
+| Situação | Fala |
+| --- | --- |
+| Dois registros que vale comparar, ainda não postos lado a lado | L “Marquei “Rosa calada demais” e “O que Caio viu na mãe” pra você, gênio.” Na próxima vez que o caderno abrir, os dois já estão lado a lado. Se o último veio da conversa que acabou, ela fala sozinha 8 s depois. |
+| Alguém já teria o que contar, e Nilo não perguntou (o mais perto) | B “Falta ouvir Dalva, Nilão. Deve estar no largo.” O lugar é o de agora. |
+| Das 15h em diante | B “Menos de duas horas de sol. O que não der hoje, não dá mais.” |
+
+Nos dias 2 e 3, essas falas vêm antes da leitura do caderno. Calam-se na isca, diante da mina, perto dos policiais e depois da cura do dia.
+
+## Agir (01/01/2027, pedido do Bruno: “proativos também, não só falar”)
+
+- **Mostrar uma pista.** Nilo fica 6 s a menos de 14 m de uma pista que não leu, no mesmo ambiente: um dos dois vai até ela, chama e espera ao lado, olhando para ela. Uma vez por pista. L “Ô, gênio. Tem um aviso aqui. Vem ler.” · L “Gênio, tem uma folha no chão aqui. Vem antes que ela voe.” · B “Nilão, vem ver isto. Ficou um rastro no canteiro.” · B “Nilão, chega aqui. Largaram uma marmita nas pedras.” · Outras: B “Nilão, vem cá. Isto aqui você ainda não olhou.”
+- **Levar até alguém.** Depois de “Falta ouvir…”, Breno anda na frente, espera quando Nilo fica 7 m para trás e desiste se ele for para outro lado. Ao chegar: B “Pronto, Nilão. Dalva é contigo. Eu fico quietinho.”
+- **Sempre apontar** (pedido do Bruno, 01/01). Toda fala deles que cita um lugar, uma pista ou alguém a menos de 30 m vem com o braço apontado para lá, andando ou parado. Se o alvo ficou às costas, quem fala para, vira e depois alcança Nilo. Vale o primeiro lugar citado; sem lugar, a primeira pessoa. Título de registro não conta, nem um lugar em que Nilo já está.
+- Um sai de cada vez. A saída acaba com conversa, cena, chuva, fuga da polícia ou casa apertada. Quem acha uma pista vira para ela e aponta com o indicador por 4 s, descansa o braço e repete; Breno aponta a pessoa ao chegar (`PointingArm`). O braço mira o alvo de verdade: nenhum clipe do projeto aponta.
+
 ## Sem dica escrita
 
 - **Há um próximo passo aberto no caderno** (assuntos paralelos e dias 2 e 3): L “Ficou coisa aberta no caderno.” Depois ela lê o passo mais recente. Vale também quando a missão tem dica própria, mas o passo é outro (M04, M06, M07 e M08). O pedido de Joaquim fica de fora, porque só Nilo sabe.

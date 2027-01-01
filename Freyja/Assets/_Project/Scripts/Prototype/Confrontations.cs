@@ -91,6 +91,13 @@ namespace Freyja.Prototype
 
         private static (string, string) Key(string a, string b) => string.CompareOrdinal(a, b) <= 0 ? (a, b) : (b, a);
 
+        /// <summary>
+        /// Há o que comparar entre os dois, seja qual for a conclusão. Um par do sorteio vale sempre: se dependesse do
+        /// resultado, a sugestão de Lara já denunciaria o possuído.
+        /// </summary>
+        internal static bool Linked(string a, string b) => a != null && b != null && a != b &&
+            (Shifting.ContainsKey(Key(a, b)) || Pairs.ContainsKey(Key(a, b)));
+
         public static string Verdict(string a, string b)
         {
             if (a == null || b == null || a == b) return Nothing;

@@ -334,6 +334,48 @@ namespace Freyja.Prototype
             ("Entrada da mina", "(a|na|da|pela|à) mina")
         }, name => (name.Item1, new Regex(@"\b" + name.Item2 + @"\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)));
 
+        // Para apontar, valem também os que já nascem com nome no mapa e as duas construções do cais.
+        private static readonly (string Place, Regex Name)[] Shown = System.Array.ConvertAll(new[]
+        {
+            ("Cais", "cais"), ("Píer", "píer"), ("Galpão", "galpão"), ("Armazém", "armazém"), ("Ilhota", "ilhota")
+        }, name => (name.Item1, new Regex(@"\b" + name.Item2 + @"\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)));
+        private static readonly Regex Quoted = new("“[^”]*”");
+
+        /// <summary>O primeiro lugar que a fala cita, ou nulo. Título de registro, entre aspas, não conta.</summary>
+        internal static string First(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return null;
+            text = Quoted.Replace(text, " ");
+            string first = null;
+            int start = int.MaxValue;
+            foreach (var names in new[] { Shown, Spoken })
+                foreach (var (place, name) in names)
+                {
+                    Match match = name.Match(text);
+                    // “No Armazém do cais” é o Armazém, e não o cais.
+                    if (!match.Success || match.Index >= start) continue;
+                    first = place;
+                    start = match.Index;
+                }
+            return first;
+        }
+
+        /// <summary>A primeira pessoa que a fala cita pelo primeiro nome, ou -1.</summary>
+        internal static int FirstPerson(string text, IReadOnlyList<string> people)
+        {
+            if (string.IsNullOrEmpty(text)) return -1;
+            text = Quoted.Replace(text, " ");
+            int found = -1, start = int.MaxValue;
+            for (int i = 0; i < people.Count; i++)
+            {
+                Match match = Regex.Match(text, @"\b" + Regex.Escape(people[i].Split(' ')[0]) + @"\b");
+                if (!match.Success || match.Index >= start) continue;
+                found = i;
+                start = match.Index;
+            }
+            return found;
+        }
+
         /// <summary>Lugares do mapa que um texto cita. A ilhota só conta quando ele também diz o caminho, pela mina.</summary>
         internal static IEnumerable<string> Cited(string text)
         {

@@ -76,6 +76,8 @@ namespace Freyja.Prototype
             public bool LizardUnexplained;
             /// <summary>O próximo passo mais recente do caderno que os dois podem saber, ou nulo.</summary>
             public string Lead;
+            /// <summary>O que os dois deduzem do caderno; nulo ou vazio, nada (<see cref="CompanionIdeas"/>).</summary>
+            public Line[] Ideas;
             /// <summary>Dica própria da missão que deixou esse passo, ou nulo.</summary>
             public Hint Own;
         }
@@ -110,8 +112,13 @@ namespace Freyja.Prototype
                 return known.AskJoaquim && !known.Cured ? new Hint(search.Key, search.Direction, search.Quiet, AboutJoaquim, search.Remarks[0]) : search;
             }
             if (known.Own != null) return known.Own;
+            bool thinking = known.Ideas != null && known.Ideas.Length > 0;
+            // Com o que pensar, a dupla pensa antes de ler o caderno em voz alta.
+            if (known.Lead != null && thinking)
+                return Make("caderno:" + known.Lead, Says(Lara, known.Lead), known.Ideas);
             if (known.Lead != null)
                 return Make("caderno:" + known.Lead, Says(Lara, known.Lead), Says(Lara, "Ficou coisa aberta no caderno. Dá pra ler até daqui."));
+            if (thinking) return Make("ideia", known.Ideas[0], Says(Lara, "Esse caderno ainda tem fio solto. Puxa um, gênio."));
             Line rest = Says(Breno, "A gente pode parar um pouco. Eu fico aqui com você, Nilão.");
             return new Hint("livre", rest, true, rest);
         }
@@ -229,6 +236,16 @@ namespace Freyja.Prototype
             "E15" => Says(Breno, "Nilão, volta. Viu o rastro que ficou no canteiro?"),
             "E01b" => Says(Breno, "Largaram uma marmita nas pedras. Que tipo de gente faz isso?"),
             _ => null
+        };
+
+        /// <summary>Dito por quem sai do lado de Nilo e vai até a pista que ele ainda não viu.</summary>
+        internal static Line Fetched(string clue) => clue switch
+        {
+            Notice => Says(Lara, "Ô, gênio. Tem um aviso aqui. Vem ler."),
+            "E11" => Says(Lara, "Gênio, tem uma folha no chão aqui. Vem antes que ela voe."),
+            "E15" => Says(Breno, "Nilão, vem ver isto. Ficou um rastro no canteiro."),
+            "E01b" => Says(Breno, "Nilão, chega aqui. Largaram uma marmita nas pedras."),
+            _ => Says(Breno, "Nilão, vem cá. Isto aqui você ainda não olhou.")
         };
 
         /// <summary>O aviso de embarque, que não é um <see cref="ReadableClue"/>.</summary>

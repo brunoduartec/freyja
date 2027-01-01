@@ -102,12 +102,15 @@ namespace Freyja.Prototype
         // Quem já se apresentou, o que cada um já disse e a resposta que ficou no meio hoje.
         public List<string> Known = new(), Wondered = new();
         public List<Said> Heard = new(), Unfinished = new();
+        // O que sustentou a cura provada de cada dia; Who é o dia.
+        public List<Said> Reasons = new();
 
         public List<Item> Items = new();
         public List<string> Collected = new();
 
         public bool LaraGuided, HintAsked;
-        public List<string> Commented = new();
+        // Compared: pares do caderno que o jogador já pôs lado a lado.
+        public List<string> Commented = new(), Compared = new();
 
         /// <summary>Missões, polícia e outros estados pequenos, pelo <see cref="SavedPage"/>.</summary>
         public List<string> Facts = new();

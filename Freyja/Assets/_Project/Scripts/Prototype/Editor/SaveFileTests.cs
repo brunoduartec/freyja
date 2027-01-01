@@ -43,6 +43,7 @@ namespace Freyja.Prototype.Tests
                 Day = 1, Resident = "Rosa Marçal", First = "DalvaOnRosa", Second = "CaioOnRosa", Fallen = true
             });
             game.Suspect = "Rosa Marçal";
+            game.Compared.Add("CaioOnRosa|DalvaOnRosa");
             game.Lost = "Raul Marçal";
             game.Known.Add("Nuno Pires");
             game.Heard.Add(new SavedGame.Said { Who = "Nuno Pires", Text = "Fala baixo, seu Nilo." });

@@ -183,8 +183,22 @@ namespace Freyja.Prototype
                 if (one.Fallen)
                     for (float y = area.y + recordTitle.lineHeight * .55f; y < area.yMax; y += recordTitle.lineHeight)
                         Fill(new Rect(area.x, y, area.width, 1.5f), BlueInk);
+                if (!one.Fallen && one.Day == StoryDay && StoryDay <= Campaign.LastDay && !Cured(StoryDay))
+                {
+                    CompanionHints.Line said = Accusations.Comment(FlawOf(one.Resident, new[] { one.First, one.Second }));
+                    GUILayout.Label($"{said.Speaker}: “{said.Text}”", paperBody);
+                }
                 GUILayout.Space(10f);
             }
+        }
+
+        /// <summary>O defeito que Lara ou Breno acham nas peças apontadas contra a pessoa.</summary>
+        internal Accusations.Flaw FlawOf(string resident, IEnumerable<string> ids)
+        {
+            var pieces = new List<Accusations.Piece>();
+            foreach (string id in ids)
+                if (FindEntry(id) is { } entry) pieces.Add(new Accusations.Piece(id, entry.Source, entry.Content, entry.Kind == EntryKind.Depoimento));
+            return Accusations.Check(resident, pieces);
         }
 
         private (string Title, string Source, bool Spoken) DescribePiece(string id) =>
