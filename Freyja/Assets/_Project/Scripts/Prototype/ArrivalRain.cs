@@ -16,6 +16,7 @@ namespace Freyja.Prototype
         private AudioSource rain;
         private Material wet;
         private Light amber;
+        private WetGround ground;
         private float strength = 1;
         private float outdoorSeconds;
         private bool clearing, yielding;
@@ -26,6 +27,8 @@ namespace Freyja.Prototype
         internal void Begin(CaisCameraRig cameraRig, ParticleSystem source, Vector3 origin, float height, AudioClip fallback)
         {
             rig = cameraRig;
+            ground = WetGround.Shared();
+            ground.Settle(true); // já chovia antes de o bote chegar
             drops = Instantiate(source, transform);
             drops.name = "Chuva de chegada";
             drops.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
@@ -96,6 +99,7 @@ namespace Freyja.Prototype
                 shine = strength;
             }
 
+            if (!yielding && ground != null) ground.Pour(strength);
             bool shelter = clearing && rig.OccupiedBuilding != null;
             float outside = shelter ? 0 : strength;
             float mist = clearing ? outside * .48f : outside;
