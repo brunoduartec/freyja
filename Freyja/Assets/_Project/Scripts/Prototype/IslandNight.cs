@@ -333,9 +333,16 @@ namespace Freyja.Prototype.Missions
         {
             get
             {
-                yield return ("Noite: começar agora (Dia 1 ou 2)", () => Begin());
-                yield return ("Noite: deitar", Sleep);
+                yield return ("Noite: começar agora (Dia 1 ou 2; feche o painel)", () => StartCoroutine(Uncovered(() => Begin())));
+                yield return ("Noite: deitar (feche o painel)", () => StartCoroutine(Uncovered(Sleep)));
             }
+        }
+
+        // O próprio painel do F3 conta como janela aberta, e a noite não começa por baixo de uma.
+        private IEnumerator Uncovered(Action go)
+        {
+            while (Board.Session.IsModalOpen) yield return null;
+            go();
         }
 
         private void OnGUI()
