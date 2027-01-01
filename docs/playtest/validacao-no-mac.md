@@ -93,4 +93,25 @@ Em lote, com o Unity da versão do projeto e sem `-quit`:
 
 Falas novas das specs 252 e 253 e de `PoliceVoices.cs`. Marcar as que não soam como a pessoa.
 
+## 11. Igreja com cruz e vitrais (01/01)
+
+1. Console sem erro em `Vitrais.shader` e sem aviso de script ausente em `Igreja_180/Cruz e vitrais`.
+2. De fora, às 11h e às 21h: cruz inteira no alto da torre, rosácea sobre a porta, dois vitrais ao lado do banco, acesos à noite. Conferir se as flores não atravessam o vidro.
+3. Dentro, às 9h, 12h e 15h30: as cores caem no piso, nos bancos e em Nilo e andam com o sol. Cruz da torre, molduras e vidros somem com as paredes e voltam ao sair.
+4. Entrar e sair três vezes, e passar da igreja para uma casa vizinha: nada fica aceso nem invisível.
+5. O altar com telhadinho não aparece, só o de pedra com toalha. Atrás do altar, a cruz não prende Nilo. Se a luz ficar forte ou fraca, mudar `_SunStrength` e `_SkyStrength` em `Luz_Vitral.mat` e as constantes `SUN, SKY` de `vitrais.py`.
+
+## 12. Farol, sino e ilha para mexer (01/01)
+
+Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
+
+1. **Farol:** depois das 18h o facho gira (uma volta em 15 s) e uma luz passa pelo chão. Conferir a força do facho de longe e dentro da sala da lente. A alavanca fica na sala do vigia, perto da mureta de frente para a câmera: ver se não atrapalha a porta nem a escada. Apagar à noite deve durar até alguém acender; acender de dia deve se acertar sozinho ao escurecer. Salvar e continuar com ele apagado.
+2. **Sino:** puxar a corda na torre. Três badaladas, corda descendo e sino balançando. Ver se o eixo do balanço está certo.
+3. **Luneta:** no mirante, `E` abre a vista. Ver o mar e o céu em perspectiva, se o tubo não aparece na frente e se parar num lugar anota o nome no mapa. `Esc` fecha.
+4. **Sentar:** uma cadeira de mesa, uma poltrona, o sofá dos Nogueira, um banco da igreja e um banco de fora. Ver se Nilo fica virado para a frente, na altura certa, e levanta onde estava.
+5. **Lampiões:** um de dentro de casa, um da rua e um da igreja, de dia e de noite. Ver se acende o lampião certo.
+6. **Bichos e praia:** carinho num gato, milho para as galinhas, 15 conchas, pedra no mar (parado, virado para a água).
+7. **Prioridade do botão:** ao lado de um morador, de uma pista e de um item, a placa deve oferecer essas ações, e não o objeto. Conversar com Lara e Breno perto de móveis continua possível.
+8. **Desempenho e ruído:** andar pelas casas e ver se a placa troca de texto demais. Peça comum perde para as outras em `Weight`; para tirar uma, apagar a linha em `IslandTouches.Rules.cs`.
+
 *Depois do passo 7, atualizar `tasks.md` da 245, da 252 e da 253 e `NOTES.md`.*

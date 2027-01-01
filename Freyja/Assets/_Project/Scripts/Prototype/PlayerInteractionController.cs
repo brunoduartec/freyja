@@ -76,6 +76,9 @@ namespace Freyja.Prototype
         private float phaseTimer;
         private Vector3 expectedPosition;
         private SeatedHands seatedHands;
+        // Assento que não é um SmartObject: cadeira, sofá ou banco comum. Nilo levanta onde estava.
+        private bool freeSeat;
+        private Vector3 standAt;
 
         public PlayerInteractionState State => state;
 
@@ -123,6 +126,7 @@ namespace Freyja.Prototype
             if (session != null && session.IsModalOpen &&
                 (state == PlayerInteractionState.Approaching || state == PlayerInteractionState.Entering))
             {
+                if (freeSeat) player.ResetTo(standAt, transform.rotation);
                 Cancel();
                 return;
             }
@@ -161,6 +165,19 @@ namespace Freyja.Prototype
             }
             if (state != PlayerInteractionState.Idle || !hasTarget) return false;
             return BeginApproach();
+        }
+
+        /// <summary>Senta num móvel comum, sem reserva, e ao levantar volta para onde está agora.</summary>
+        internal bool SitAt(Vector3 feet, Quaternion facing)
+        {
+            if (!isActiveAndEnabled || state != PlayerInteractionState.Idle) return false;
+            controlWasEnabled = player.ControlEnabled;
+            player.ControlEnabled = false;
+            player.SetMoveInput(Vector2.zero);
+            freeSeat = true;
+            standAt = transform.position;
+            TakeSeat(feet, facing);
+            return true;
         }
 
         private void Probe()
@@ -266,11 +283,16 @@ namespace Freyja.Prototype
                 return;
             }
 
+            TakeSeat(pose.position, pose.rotation);
+        }
+
+        private void TakeSeat(Vector3 feet, Quaternion facing)
+        {
             // A capsula do jogador sobrepoe o colisor do banco na pose e o CharacterController a empurraria para fora;
             // enquanto sentado o corpo fica desligado (Tick ignora body desabilitado) e o personagem e posicionado pela pose.
             bodyDisabledByInteraction = true;
             player.Body.enabled = false;
-            player.ResetTo(pose.position, pose.rotation);
+            player.ResetTo(feet, facing);
             expectedPosition = transform.position;
             sitAnimationStarted = PlayState(SittingIdleLoop, blendDuration);
             if (!sitAnimationStarted && !missingSitStateWarned)
@@ -305,7 +327,8 @@ namespace Freyja.Prototype
             if (phaseTimer < exitDuration) return;
 
             Transform approach = active.Slot != null ? active.Slot.Approach : null;
-            if (approach != null) player.ResetTo(approach.position, transform.rotation);
+            if (freeSeat) player.ResetTo(standAt, transform.rotation);
+            else if (approach != null) player.ResetTo(approach.position, transform.rotation);
             Finish();
         }
 
@@ -327,6 +350,7 @@ namespace Freyja.Prototype
         {
             if (hasHandle) handle.Release();
             hasHandle = false;
+            freeSeat = false;
             active = default;
         }
 
@@ -345,7 +369,7 @@ namespace Freyja.Prototype
                 : controlWasEnabled;
         }
 
-        private bool IsHandleValid() => hasHandle && handle.IsValid;
+        private bool IsHandleValid() => freeSeat || hasHandle && handle.IsValid;
 
         private bool Teleported()
         {

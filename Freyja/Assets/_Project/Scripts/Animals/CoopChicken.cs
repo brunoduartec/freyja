@@ -23,6 +23,7 @@ namespace Freyja.Prototype
         private Joint leftLegPose;
         private Joint leftAnklePose;
         private Joint headPose;
+        private float peckUntil;
 
         private void Awake()
         {
@@ -51,6 +52,15 @@ namespace Freyja.Prototype
             if (routeLength <= Mathf.Epsilon)
                 return;
 
+            if (Time.time < peckUntil)
+            {
+                // Parada, com o relógio da volta parado junto: depois do milho ela segue de onde estava.
+                startTime += Time.deltaTime;
+                walkWeight = Mathf.MoveTowards(walkWeight, 0f, Time.deltaTime * 8f);
+                headPose.Apply(26f + 26f * Mathf.Sin((Time.time + startOffset * 5f) * 11f));
+                return;
+            }
+
             float walkDuration = routeLength / speed;
             float period = walkDuration + pauseDuration;
             float elapsed = Mathf.Repeat(Time.time - startTime + startOffset * period, period);
@@ -67,6 +77,9 @@ namespace Freyja.Prototype
             leftAnklePose.Apply(-28f * Mathf.Max(0f, -step) * walkWeight);
             headPose.Apply((walking ? 6f * Mathf.Sin(stride * 2f) : 2f * Mathf.Sin(Time.time * 2f)) * (walking ? walkWeight : 1f));
         }
+
+        /// <summary>Cisca o milho jogado no chão.</summary>
+        internal void Peck(float seconds) => peckUntil = Time.time + seconds;
 
         private void PositionAt(float distance, bool immediate)
         {

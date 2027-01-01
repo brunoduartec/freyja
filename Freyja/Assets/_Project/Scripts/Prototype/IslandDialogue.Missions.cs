@@ -17,7 +17,7 @@ namespace Freyja.Prototype
         internal bool ScreenOpen => openScreen != null;
 
         /// <summary>A primeira leitura do rastro passa à frente da isca.</summary>
-        internal bool TaskNearer(Vector3 clue, string id) => nearbySpot?.Label != null &&
+        internal bool TaskNearer(Vector3 clue, string id) => nearbySpot?.Label != null && !nearbySpot.Idle &&
             nearbySpot.WinsAgainst(player.position, clue, nearbySpot.Bait && id != null && !HasEntry(id) ? id : null);
 
         // Uma pessoa mais à frente do que o objeto fica com o botão.

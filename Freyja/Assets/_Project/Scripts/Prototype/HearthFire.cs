@@ -150,6 +150,10 @@ namespace Freyja.Prototype
             }
         }
 
+        /// <summary>Há fogo aceso perto deste lugar.</summary>
+        internal bool BurnsNear(Vector3 place, float reach) => flames.Exists(flame => flame.Source.Shape != Shape.Steam &&
+            flame.Source.Shape != Shape.Candle && flame.Level > .4f && (flame.Source.Position - place).sqrMagnitude < reach * reach);
+
         private void Check(Flame flame, float now, bool settled)
         {
             Fire source = flame.Source;

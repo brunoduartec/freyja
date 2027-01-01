@@ -151,6 +151,17 @@ namespace Freyja.Prototype
             graph.Evaluate();
         }
 
+        /// <summary>Para, vira para quem faz carinho e fica um pouco.</summary>
+        internal void Pet(Vector3 hand, float seconds)
+        {
+            if (agent != null && agent.isOnNavMesh) agent.ResetPath();
+            travelling = false;
+            nextDecision = Time.time + seconds;
+            Vector3 way = hand - transform.position;
+            way.y = 0f;
+            if (way.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(way);
+        }
+
         private bool PickDestination()
         {
             const float radius = 7f;
