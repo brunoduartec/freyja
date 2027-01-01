@@ -452,6 +452,8 @@ namespace Freyja.Prototype.Cinematics
                 CinematicSubtitles.Draw(live.Lines, live.Elapsed, .1f);
             if (!IsPlaying && shade <= 0f) return;
             GUI.depth = -110;
+            if (IsPlaying && take.Dread > 0f)
+                IslandUiArt.Fill(new Rect(0f, 0f, Screen.width, Screen.height), new Color(.42f, .02f, .03f, .2f * take.Dread));
             if (shade > 0f)
                 IslandUiArt.Fill(new Rect(0f, 0f, Screen.width, Screen.height),
                     new Color(Night.r, Night.g, Night.b, Mathf.Clamp01(shade)));

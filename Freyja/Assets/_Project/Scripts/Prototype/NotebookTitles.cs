@@ -9,7 +9,7 @@ namespace Freyja.Prototype
     public static class NotebookTitles
     {
         public const int Longest = 28;
-        private const string Death = "morte_", Delivery = "entrega_";
+        private const string Death = "morte_", Delivery = "entrega_", Scream = "grito_";
 
         public static readonly IReadOnlyDictionary<string, string> ById = new Dictionary<string, string>
         {
@@ -127,6 +127,7 @@ namespace Freyja.Prototype
 
         /// <summary>Um objeto examinado já tem nome próprio e fica com ele.</summary>
         public static string Of(string id, string source) =>
-            ById.TryGetValue(id, out string title) ? title : id.StartsWith(Death) ? "A morte de " + source : id.StartsWith(Delivery) ? "A entrega do lagarto" : source;
+            ById.TryGetValue(id, out string title) ? title : id.StartsWith(Death) ? "A morte de " + source : id.StartsWith(Delivery) ? "A entrega do lagarto" :
+            id.StartsWith(Scream) ? "O grito de " + source.Split(' ')[0] : source;
     }
 }

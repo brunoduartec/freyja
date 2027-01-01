@@ -114,4 +114,13 @@ Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
 7. **Prioridade do botão:** ao lado de um morador, de uma pista e de um item, a placa deve oferecer essas ações, e não o objeto. Conversar com Lara e Breno perto de móveis continua possível.
 8. **Desempenho e ruído:** andar pelas casas e ver se a placa troca de texto demais. Peça comum perde para as outras em `Weight`; para tirar uma, apagar a linha em `IslandTouches.Rules.cs`.
 
+## 13. Tremor e grito (01/01)
+
+1. Importar e conferir o Console: `Grito.wav` mudou para `Audio/Eventos`, e a abertura usa a mesma gravação pela biblioteca. Rodar `CampaignTests`.
+2. **Pôr do sol sem cura**, no Dia 1 com os quatro suspeitos (F3) e nos Dias 2 e 3: a pessoa para no largo, treme por dois segundos e grita, com a cabeça para trás, os braços abertos, a tela vermelha e a câmera sacudida. Depois vem a porta com "morreu". Ver se o rosto fica no quadro, se os braços não atravessam o corpo e se o som não estoura.
+3. Pular a cena: a morte acontece do mesmo jeito, e o caderno guarda "O grito de ...".
+4. **Dia com cura:** nenhum grito, nenhum tranco.
+5. **Durante o dia:** depois das 12h, longe da pessoa, um grito ao longe e o aviso com o lugar. Perto dela, trancos de um terço de segundo; depois das 15h, mais longos e frequentes. Ver sentada, andando e em conversa, e se a pose volta ao normal depois de cada tranco.
+6. **Equilíbrio:** decidir se os trancos denunciam cedo demais. Ajuste em `PossessionSigns`.
+
 *Depois do passo 7, atualizar `tasks.md` da 245, da 252 e da 253 e `NOTES.md`.*

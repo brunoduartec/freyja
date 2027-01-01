@@ -154,6 +154,48 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void TheScreamNamesWhoNobodyCured()
+        {
+            string page = Campaign.Reckoning(new Dictionary<int, bool> { [1] = true }, new[] { "Clara Faria" }, screamed: day => day == 2);
+            Assert.That(page, Does.Contain("Dia 2: só soube quem era quando Luana gritou."));
+            Assert.That(page, Does.Contain("Dia 3: não descobri a tempo quem não estava em si."));
+            Assert.That(NotebookTitles.Of(Campaign.Scream(2), "Luana Batista"), Is.EqualTo("O grito de Luana"));
+        }
+
+        [TestCase(8f, 0)]
+        [TestCase(12f, 1)]
+        [TestCase(14.9f, 1)]
+        [TestCase(15f, 2)]
+        [TestCase(18f, 0)]
+        [TestCase(2f, 0)]
+        public void TheSignsGrowWithTheDay(float hour, int stage) => Assert.That(PossessionSigns.StageAt(hour), Is.EqualTo(stage));
+
+        [Test]
+        public void TheFitsGetLongerAndCloser()
+        {
+            var (early, wait) = PossessionSigns.Fit(1);
+            var (late, rest) = PossessionSigns.Fit(2);
+            Assert.That(late, Is.GreaterThan(early));
+            Assert.That(rest, Is.LessThan(wait));
+        }
+
+        [Test]
+        public void TheScreamSceneTremblesBeforeItScreams()
+        {
+            var script = Resources.Load<CinematicScript>("Cinematics/M02_Grito");
+            Assert.That(script, Is.Not.Null);
+            int tremble = System.Array.FindIndex(script.Beats, beat => beat.Kind == CinematicScript.Move.Tremble);
+            int scream = System.Array.FindIndex(script.Beats, beat => beat.Kind == CinematicScript.Move.Scream);
+            Assert.That(tremble, Is.GreaterThanOrEqualTo(0));
+            Assert.That(scream, Is.GreaterThan(tremble));
+            // Som, gesto e corte da câmera no mesmo instante.
+            float moment = script.Beats[scream].Start;
+            Assert.That(System.Array.Exists(script.Sounds, sound => sound.Key == "Grito" && sound.Start == moment), Is.True);
+            Assert.That(script.Shots[1].Start, Is.EqualTo(moment));
+            foreach (CinematicScript.Sound sound in script.Sounds) Assert.That(Freyja.Audio.FreyjaAudio.Clip(sound.Key), Is.Not.Null, sound.Key);
+        }
+
+        [Test]
         public void EveryHouseRefusesAndEveryCuredPersonForgives()
         {
             var houses = new Dictionary<string, string[]>

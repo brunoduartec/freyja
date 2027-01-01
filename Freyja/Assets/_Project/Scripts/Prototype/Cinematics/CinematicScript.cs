@@ -49,7 +49,11 @@ namespace Freyja.Prototype.Cinematics
             /// <summary>O animal salta do ombro ao de <see cref="Beat.TargetRole"/> ou ao chão, em <see cref="Beat.Target"/>.</summary>
             Leap,
             /// <summary>Pousa em <see cref="Beat.Target"/> o que tem entre as mãos ou pendurado na direita.</summary>
-            Put
+            Put,
+            /// <summary>O corpo começa a tremer e piora durante <see cref="Beat.Seconds"/>; não para sozinho.</summary>
+            Tremble,
+            /// <summary>Grita por <see cref="Beat.Seconds"/>: cabeça para trás, braços abertos e câmera sacudida.</summary>
+            Scream
         }
 
         [Serializable]

@@ -17,6 +17,8 @@ namespace Freyja.Prototype
         private const float CheckSeconds = .25f;
         private const string WrongDelivery = "M02_Escapou";
         private const string Secret = "M08_Segredo";
+        private const string ScreamScene = "M02_Grito";
+        private static readonly Vector3 Square = new Vector3(405.2f, 7f, -4f);
         private static readonly string[] Cures = { null, "M05_CuraDeLuana", "M07_CasacoDoBebe" };
         private static readonly string[] Mornings = { null, null, "M05_TrintaEUm", "M07_MalaNoCais", "M09_AlemDaCabecaDePedra" };
         // Onde o lagarto está em cada dia; no primeiro, quem o mostra é Caio (spec 232).
@@ -65,6 +67,7 @@ namespace Freyja.Prototype
             dawn = transition;
             Campaign.Draw(random);
             scenes.MarkPlayed(Campaign.Today(Day));
+            gameObject.AddComponent<PossessionSigns>().Init(scenes, this, panels, clock);
             var gutter = Resources.Load<WaterRun>("Calha_Canteiro");
             if (gutter == null) return;
             channel = Instantiate(gutter);
@@ -207,7 +210,7 @@ namespace Freyja.Prototype
         private readonly Dictionary<int, bool> proofs = new();
         // Na ordem das mortes, para a última página.
         private readonly List<string> lostNames = new();
-        private string Reckoning => Campaign.Reckoning(proofs, lostNames, reasons, admitted);
+        private string Reckoning => Campaign.Reckoning(proofs, lostNames, reasons, admitted, day => scenes.HasPlayed(Campaign.Scream(day)));
 
         internal bool Deliver(string resident, IEnumerable<(string Source, string Id)> pointed = null)
         {
@@ -311,11 +314,39 @@ namespace Freyja.Prototype
             {
                 string fallen = victim;
                 SceneStage door = SceneStage.AtHome(fallen);
-                Next(() => scenes.Perform("M02_PorDoSolMorte", () => Bury(fallen), door, after));
+                Scream(() => Next(() => scenes.Perform("M02_PorDoSolMorte", () => Bury(fallen), door, after)));
             }
             // Artur e Caio na rede: só cabe quando é Artur quem voltou.
             else if (Day == 1 && Campaign.Possessed(1) == "Artur Marçal") Next(() => scenes.Perform("M02_PorDoSolCura", null, null, after));
             else after();
+        }
+
+        /// <summary>O ponto sem volta: quem ninguém curou treme e grita antes de matar.</summary>
+        private void Scream(Action next)
+        {
+            int day = Day;
+            string resident = Campaign.Possessed(day);
+            void Heard()
+            {
+                scenes.MarkPlayed(Campaign.Scream(day));
+                panels.Dialogue.RegisterScene(new CinematicScript.Record
+                {
+                    Id = Campaign.Scream(day), Source = resident, Location = "Vila",
+                    Text = $"{resident} parou ao pôr do sol, tremeu e gritou com duas vozes. Já não dava tempo."
+                });
+            }
+            // No largo há chão e vista; sem espaço ali, onde a pessoa estiver.
+            SceneStage stage = panels.Dialogue.ResidentModel(resident) == null ? null
+                : SceneStage.Find(ScreamScene, Square, resident) ?? SceneStage.Find(ScreamScene, Place(resident), resident);
+            if (stage != null)
+            {
+                Next(() => scenes.Perform(ScreamScene, Heard, stage, next));
+                return;
+            }
+            // Sem lugar para a câmera, o grito se ouve do mesmo jeito.
+            Freyja.Audio.FreyjaAudio.Play("Grito", Freyja.Audio.AudioBus.Effects, .8f);
+            Heard();
+            next();
         }
 
         private void Bury(string fallen)

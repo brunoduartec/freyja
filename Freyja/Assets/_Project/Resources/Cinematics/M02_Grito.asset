@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M02_Grito
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M02_Grito
+  duration: 6
+  fadeIn: 0.5
+  fadeOut: 0.35
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 0, y: 0, z: 0}
+  objective: 
+  clearRadius: 6
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds:
+  - Key: Tensao_Braam
+    Start: 0.2
+    Volume: 0.55
+  - Key: Grito
+    Start: 2.2
+    Volume: 0.85
+  shots:
+  - Note: Para de andar e começa a tremer
+    Start: 0
+    Eye: {x: 0.5, y: 1.5, z: -3.5}
+    EyeEnd: {x: 0.42, y: 1.42, z: -2.5}
+    Focus: {x: 0, y: 1.1, z: 0}
+    FocusEnd: {x: 0, y: 1.2, z: 0}
+    Fov: 40
+    FovEnd: 36
+  - Note: O grito, de baixo e de perto
+    Start: 2.2
+    Eye: {x: 0.55, y: 1.05, z: -1.8}
+    EyeEnd: {x: 0.45, y: 1, z: -1.45}
+    Focus: {x: 0, y: 1.36, z: 0}
+    FocusEnd: {x: 0, y: 1.4, z: 0}
+    Fov: 46
+    FovEnd: 42
+  actors:
+  - Role: Alvo
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 192
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props: []
+  beats:
+  - Role: Alvo
+    Start: 0.3
+    Kind: 18
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.9
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: Alvo
+    Start: 2.2
+    Kind: 19
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 2.9
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: 
+    Text: "O sol toca o mar. {alvo} para de andar."
+    Start: 0.3
+    Seconds: 1.8
+    Card: 0
+  - Speaker: 
+    Text: "{alvo} grita com duas vozes. O lagarto j\xE1 n\xE3o serve."
+    Start: 2.5
+    Seconds: 3.3
+    Card: 0
+  glides: []
+  record:
+    Id: 
+    Source: 
+    Location: 
+    Text: 
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: 17.9

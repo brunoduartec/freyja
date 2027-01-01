@@ -85,6 +85,12 @@ MonoBehaviour:
   - key: Gaivota_5
     clips:
     - {fileID: 8300000, guid: e8e8c972e44ac419ca399c2d91bbdd06, type: 3}
+  - key: Grito
+    clips:
+    - {fileID: 8300000, guid: 49f7fc9006ef546996742a646e9f42f3, type: 3}
+  - key: Grito_Longe
+    clips:
+    - {fileID: 8300000, guid: ede7ecf58cc442549b75abfe1f483415, type: 3}
   - key: Investigacao_InvestigationTheme
     clips:
     - {fileID: 8300000, guid: 1a82f45ed74d84704b524c8192d7a06c, type: 3}

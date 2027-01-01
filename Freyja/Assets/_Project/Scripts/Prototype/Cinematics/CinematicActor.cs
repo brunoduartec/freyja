@@ -792,6 +792,7 @@ namespace Freyja.Prototype.Cinematics
             OfferHand();
             CarryRider();
             UseArms();
+            Convulse();
             // Depois dos braços, para o objeto não ficar um quadro atrás das mãos.
             Carry();
             AdvanceLeap();
@@ -1112,6 +1113,34 @@ namespace Freyja.Prototype.Cinematics
             if (neck != null) neck.rotation = Quaternion.Slerp(Quaternion.identity, turn, .4f * lookWeight) * neck.rotation;
             Quaternion rest = neck != null ? Quaternion.Slerp(Quaternion.identity, turn, .6f) : turn;
             head.rotation = Quaternion.Slerp(Quaternion.identity, rest, lookWeight) * head.rotation;
+        }
+
+        private float trembleSeconds, trembleTime, screamLeft, fury;
+
+        /// <summary>O corpo começa a falhar e piora até o grito.</summary>
+        public void Tremble(float seconds)
+        {
+            trembleSeconds = Mathf.Max(seconds, .01f);
+            trembleTime = 0f;
+        }
+
+        public void Scream(float seconds)
+        {
+            if (trembleSeconds <= 0f) Tremble(.01f);
+            screamLeft = seconds;
+        }
+
+        // Depois do olhar e dos braços: o tremor passa por cima de tudo o que a cena pediu.
+        private void Convulse()
+        {
+            if (trembleSeconds <= 0f || !animator.isHuman) return;
+            float dt = Time.deltaTime;
+            trembleTime += dt;
+            screamLeft -= dt;
+            // O grito sobe de um golpe e vai embora devagar.
+            fury = Mathf.MoveTowards(fury, screamLeft > 0f ? 1f : 0f, dt / (screamLeft > 0f ? .16f : .9f));
+            float ramp = Mathf.Clamp01(trembleTime / trembleSeconds);
+            PossessedBody.Pose(animator, transform, Mathf.SmoothStep(0f, 1f, fury), Mathf.Max(fury, .65f * ramp * ramp), 0f);
         }
 
         private void OnDestroy()

@@ -32,6 +32,9 @@ namespace Freyja.Prototype
         /// <summary>Marco do dia em curso; some quando o dia acaba.</summary>
         public static string Today(int day) => "hoje_" + day;
 
+        /// <summary>Marco do dia que acabou com o possuído gritando no pôr do sol.</summary>
+        internal static string Scream(int day) => "grito_" + day;
+
         /// <summary>Marco da cura do possuído daquele dia; fica até o fim da partida.</summary>
         public static string Cure(int day) => "cura_" + day;
 
@@ -137,18 +140,22 @@ namespace Freyja.Prototype
 
         /// <summary>
         /// O que a última página diz da partida: quem voltou a si, se foi prova ou palpite, e quem morreu.
-        /// O possuído que não foi curado continua sem nome.
+        /// O possuído que não foi curado só tem nome se Nilo o ouviu gritar.
         /// </summary>
         /// <param name="proofs">Dias com cura e se ela foi provada.</param>
         /// <param name="lost">Mortos, na ordem em que morreram.</param>
         /// <param name="reasons">O que sustentou cada cura provada.</param>
         /// <param name="admitted">Dias em que Nilo contou que foi palpite.</param>
+        /// <param name="screamed">Dias que acabaram com o grito do possuído.</param>
         public static string Reckoning(IReadOnlyDictionary<int, bool> proofs, IReadOnlyList<string> lost,
-            IReadOnlyDictionary<int, string> reasons = null, ICollection<int> admitted = null)
+            IReadOnlyDictionary<int, string> reasons = null, ICollection<int> admitted = null,
+            Predicate<int> screamed = null)
         {
             var lines = new List<string>();
             for (int day = 1; day <= LastDay; day++)
-                lines.Add(!proofs.TryGetValue(day, out bool proved) ? $"Dia {day}: não descobri a tempo quem não estava em si."
+                lines.Add(!proofs.TryGetValue(day, out bool proved) ? screamed != null && screamed(day)
+                        ? $"Dia {day}: só soube quem era quando {possessed[day - 1].Split(' ')[0]} gritou."
+                        : $"Dia {day}: não descobri a tempo quem não estava em si."
                     : $"Dia {day}: {possessed[day - 1].Split(' ')[0]} voltou a si. " + (
                         proved ? reasons != null && reasons.TryGetValue(day, out string why) ? char.ToUpperInvariant(why[0]) + why.Substring(1) + " me fizeram ver." : "Eu sabia por quê."
                         : admitted != null && admitted.Contains(day) ? "Foi palpite, e eu contei isso a " + (IsWoman(possessed[day - 1]) ? "ela." : "ele.") : "Foi palpite."));
