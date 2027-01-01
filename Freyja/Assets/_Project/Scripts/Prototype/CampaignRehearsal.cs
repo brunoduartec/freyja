@@ -235,13 +235,27 @@ namespace Freyja.Prototype
         {
             int day = Director.Day;
             string who = Campaign.Possessed(day);
+            yield return Search(who);
             (string First, string Second)? proof = Proof(who);
-            if (Check(proof.HasValue, $"achar conversando duas peças que provem {First(who)} no Dia {day}"))
+            if (Check(proof.HasValue, $"juntar uma coisa e uma fala que provem {First(who)} no Dia {day}"))
                 yield return Accuse(who, proof.Value.First, proof.Value.Second);
             yield return TakeLizard();
             yield return Give(who);
             yield return Until(() => Director.CuredToday, 60f, "a cura de " + First(who));
             if (proof.HasValue) Check(Director.ProvedToday, $"a cura do Dia {day} vale como prova");
+        }
+
+        // Uma coisa contra a pessoa, achada pelo mesmo gesto de quem joga; a tela se resolve sozinha.
+        private IEnumerator Search(string who)
+        {
+            var search = scenes.Missions.Get<HouseSearch>();
+            string label = search.Against(who);
+            if (!Check(label != null, "haver o que achar contra " + First(who))) yield break;
+            yield return Settle("“" + label + "”");
+            search.Examine(who, place => StandBy(panels.Player, place, () => (place - panels.Player.position).sqrMagnitude <= 4.4f));
+            yield return new WaitForSecondsRealtime(.6f);
+            search.Finish();
+            yield return Settle("depois de “" + label + "”");
         }
 
         private (string, string)? Proof(string who)

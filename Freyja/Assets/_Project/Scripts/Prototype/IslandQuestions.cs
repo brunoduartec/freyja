@@ -67,6 +67,7 @@ namespace Freyja.Prototype
             ["M04_Maura"] = new[] { "maura", "mulher" },
             ["M04_Lagarto"] = new[] { "maura", "agua", "lagarto" },
             ["M03_Verso"] = new[] { "maura" },
+            ["MauraPresente"] = new[] { "maura" },
             ["LizardCalms"] = new[] { "lagarto" },
             ["LizardInHand"] = new[] { "lagarto" },
             ["M03_Papel"] = new[] { "seixas" },
@@ -95,7 +96,7 @@ namespace Freyja.Prototype
             {
                 Id = "maura", Title = "Quem foi Maura?",
                 Truth = "Maura cuidava da água e da gente",
-                Records = new[] { "M03_Verso", "M04_Maura", "M04_Lagarto" },
+                Records = new[] { "M03_Verso", "M04_Maura", "M04_Lagarto", "MauraPresente" },
                 Parts = new[]
                 {
                     new Part { Id = "maura-cuidado", Sentence = "Quem cuidava da água e da gente era {0}. No ombro dela dormia {1}.", Answers = new[] { "maura", "lagarto" } },

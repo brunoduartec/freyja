@@ -21,7 +21,7 @@ namespace Freyja.Prototype
         }
 
         /// <summary>O que os amigos veem de errado nas peças. Nunca olha quem está possuído.</summary>
-        internal enum Flaw { None, TooFew, SameMouth, OwnWords, OffTopic }
+        internal enum Flaw { None, TooFew, SameMouth, OwnWords, OffTopic, OnlyTalk, OnlyThings }
 
         internal readonly struct Piece
         {
@@ -57,7 +57,10 @@ namespace Freyja.Prototype
             string from = Campaign.OriginOf(a.Id, a.Source), other = Campaign.OriginOf(b.Id, b.Source);
             if (a.Spoken && from == resident || b.Spoken && other == resident) return Flaw.OwnWords;
             if (!Concerns(resident, a) || !Concerns(resident, b)) return Flaw.OffTopic;
-            return from == other ? Flaw.SameMouth : Flaw.None;
+            if (from == other) return Flaw.SameMouth;
+            // Uma coisa e uma fala (spec 256).
+            bool told = a.Spoken || Campaign.IsVoice(a.Id);
+            return told != (b.Spoken || Campaign.IsVoice(b.Id)) ? Flaw.None : told ? Flaw.OnlyTalk : Flaw.OnlyThings;
         }
 
         private static bool Concerns(string resident, Piece piece) => Campaign.Signals(piece.Id, resident) ||
@@ -83,6 +86,8 @@ namespace Freyja.Prototype
             Flaw.SameMouth => CompanionHints.Says(CompanionHints.Lara, "É a mesma boca duas vezes, gênio. Isso é um eco, não são duas pistas."),
             Flaw.OwnWords => CompanionHints.Says(CompanionHints.Lara, "Essa quem contou foi a própria pessoa. Ninguém se entrega assim de graça."),
             Flaw.OffTopic => CompanionHints.Says(CompanionHints.Breno, "Essa aí não fala da pessoa, Nilão. Eu li duas vezes. Com fome, mas li."),
+            Flaw.OnlyTalk => CompanionHints.Says(CompanionHints.Lara, "Conversa com conversa, gênio. Falta uma coisa que dê pra pegar na mão."),
+            Flaw.OnlyThings => CompanionHints.Says(CompanionHints.Breno, "Duas coisas, Nilão, e nenhuma fala. Alguém aí tem boca pra contar."),
             _ => CompanionHints.Says(CompanionHints.Lara, "Dá pra defender. Não quer dizer que é verdade, gênio. Quer dizer que dá.")
         };
 

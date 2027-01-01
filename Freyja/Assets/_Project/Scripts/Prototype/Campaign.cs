@@ -100,11 +100,16 @@ namespace Freyja.Prototype
             ["SaraOnLuana"] = ("Luana Batista", null), ["HelenaAdmits"] = ("Luana Batista", null),
             ["C13"] = ("Ivo Batista", "A mala no cais"), ["HelenaOnIvo"] = ("Ivo Batista", null),
             ["LuanaAdmits"] = ("Ivo Batista", null), ["OsvaldoOnIvo"] = ("Ivo Batista", null),
+            // O que se acha nas casas (spec 256).
+            ["ArturTiras"] = ("Artur Marçal", null), ["RosaFio"] = ("Rosa Marçal", null),
+            ["NunoCartas"] = ("Nuno Pires", null), ["RitaCaderno"] = ("Rita Nogueira", null),
+            ["LuanaManha"] = ("Luana Batista", null), ["LuanaQuadro"] = ("Luana Batista", null),
+            ["IvoMala"] = ("Ivo Batista", "A mala no cais"), ["IvoDegrau"] = ("Ivo Batista", null), ["IvoBerco"] = ("Ivo Batista", null),
         };
 
         /// <summary>
-        /// A entrega é sustentada quando o jogador aponta dois sinais da pessoa, de origens distintas e que não
-        /// sejam fala dela mesma (spec 245, regra do protótipo web). Sem isso, a cura certa vale como palpite.
+        /// A entrega é sustentada quando o jogador aponta uma coisa achada e uma fala sobre a pessoa, de origens distintas
+        /// e que não sejam fala dela mesma (specs 245 e 256). Só com conversa, a cura certa vale como palpite.
         /// </summary>
         /// <param name="pieces">Origem e registro de cada peça apontada.</param>
         public static bool Sustained(string resident, IEnumerable<(string Source, string Id)> pieces)
@@ -112,8 +117,22 @@ namespace Freyja.Prototype
             if (string.IsNullOrWhiteSpace(resident) || pieces == null) return false;
             // No primeiro dia, o que se diz de um suspeito inocente é a explicação dele, não um sinal.
             if (Array.IndexOf(Suspects, resident) >= 0 && resident != possessed[0]) return false;
-            return Witnesses(resident, pieces).Count >= 2;
+            return Pair(Witnesses(resident, pieces)) != null;
         }
+
+        // Uma coisa e uma fala, na ordem em que foram apontadas.
+        private static ((string Origin, string Id) First, (string Origin, string Id) Second)? Pair(List<(string Origin, string Id)> found)
+        {
+            int thing = found.FindIndex(one => IsThing(one.Id)), told = found.FindIndex(one => !IsThing(one.Id));
+            if (thing < 0 || told < 0) return null;
+            return (found[Math.Min(thing, told)], found[Math.Max(thing, told)]);
+        }
+
+        /// <summary>A voz na escola: Nilo a anotou como fato, mas ela é uma fala.</summary>
+        internal static bool IsVoice(string id) => id is "C11" or "M05_Voz";
+
+        /// <summary>Um sinal que se acha ou se faz, e não uma fala.</summary>
+        internal static bool IsThing(string id) => id != null && signs.ContainsKey(id) && things.ContainsKey(id) && !IsVoice(id);
 
         // As origens distintas que sustentam a entrega, na ordem apontada, com um registro de cada.
         private static List<(string Origin, string Id)> Witnesses(string resident, IEnumerable<(string Source, string Id)> pieces)
@@ -139,15 +158,18 @@ namespace Freyja.Prototype
         private static readonly Dictionary<string, string> things = new()
         {
             ["E11"] = "uma folha rasgada", ["M05_Etiqueta"] = "uma etiqueta", ["C11"] = "uma voz na escola", ["M05_Voz"] = "uma voz na escola",
-            ["C13"] = "a mala no cais"
+            ["C13"] = "a mala no cais", ["IvoMala"] = "a mala no cais", ["ArturTiras"] = "uma folha em tiras", ["RosaFio"] = "um fio de rede",
+            ["NunoCartas"] = "umas folhas amassadas", ["RitaCaderno"] = "um caderno aberto", ["LuanaManha"] = "um caderno aberto",
+            ["LuanaQuadro"] = "o quadro da sala", ["IvoDegrau"] = "um degrau solto", ["IvoBerco"] = "um berço"
         };
 
         /// <summary>“Dalva e Caio”, “Sara e uma etiqueta”: o que sustentou a entrega; nulo se foi palpite.</summary>
         internal static string Reason(string resident, IEnumerable<(string Source, string Id)> pieces)
         {
             if (!Sustained(resident, pieces)) return null;
-            var found = Witnesses(resident, pieces).ConvertAll(one => things.TryGetValue(one.Id, out string thing) ? thing : one.Origin.Split(' ')[0]);
-            return found[0] + " e " + found[1];
+            string Name((string Origin, string Id) one) => things.TryGetValue(one.Id, out string thing) ? thing : one.Origin.Split(' ')[0];
+            var (first, second) = Pair(Witnesses(resident, pieces)).Value;
+            return Name(first) + " e " + Name(second);
         }
 
         /// <summary>Casa de quem voltou a si, como a mesa do terceiro dia a chama.</summary>

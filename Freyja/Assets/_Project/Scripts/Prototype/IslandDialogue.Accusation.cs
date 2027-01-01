@@ -164,7 +164,7 @@ namespace Freyja.Prototype
             GUILayout.Space(14f);
             GUILayout.BeginVertical();
             GUILayout.Label(accused, paperHeading);
-            GUILayout.Label(ready ? "Duas peças escolhidas." : accusationPieces.Count == 0 ? "Escolha duas peças." : "Falta uma peça.", paperMeta);
+            GUILayout.Label(ready ? "Duas peças escolhidas." : accusationPieces.Count == 0 ? "Escolha duas peças: uma coisa que você achou e uma fala." : "Falta uma peça.", paperMeta);
             GUILayout.EndVertical();
             GUILayout.EndHorizontal();
             GUILayout.Space(8f);
