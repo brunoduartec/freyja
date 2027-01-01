@@ -1,6 +1,6 @@
 """Cruz da torre, altar e vitrais da igreja, sem abrir o Unity.
 
-Uso, na raiz:  python3 Tools/Igreja180/vitrais.py     (precisa de Pillow)
+Uso, na raiz:  python3 Tools/Igreja180/vitrais.py     (precisa de Pillow e numpy)
 
 Escreve a textura, as malhas e os materiais em Art/Environment/Vitrais e põe o grupo "Cruz e vitrais" no prefab
 Igreja_180. Pode rodar de novo: o grupo anterior é trocado e os identificadores não mudam. Se Assemble.cs remontar o
@@ -15,6 +15,7 @@ import re
 import struct
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -216,6 +217,45 @@ def atlas_rect(design):
 
 def pane_size(design):
     return (2 * ROSE_RADIUS, 2 * ROSE_RADIUS) if design < 0 else (WIDE, TALL)
+
+
+# A luz projetada usa uma cópia desfocada dos desenhos, com folga em volta para a cor se espalhar além do vidro.
+BLUR, PAD = .11, .36                               # desvio do desfoque e folga, em metros
+
+
+def light_size(design):
+    w, h = pane_size(design)
+    return w + 2 * PAD, h + 2 * PAD
+
+
+def light_rect(design):
+    return (0, 0, .5, .5) if design < 0 else (.25 * design, .5, .25, .5)
+
+
+def write_light(sharp, path):
+    source = Image.open(sharp).convert("RGB")
+    sheet = Image.new("RGB", (ATLAS, ATLAS), (0, 0, 0))
+    for design in (-1, 0, 1, 2, 3):
+        (w, h), (lw, lh) = pane_size(design), light_size(design)
+        u, v, du, dv = (c * ATLAS for c in atlas_rect(design))
+        x, y, dx, dy = (round(c * ATLAS) for c in light_rect(design))
+        inner = source.crop((round(u), round(ATLAS - v - dv), round(u + du), round(ATLAS - v)))
+        size = round(dx * w / lw), round(dy * h / lh)
+        cell = np.zeros((dy, dx, 3))
+        ox, oy = (dx - size[0]) // 2, (dy - size[1]) // 2
+        cell[oy:oy + size[1], ox:ox + size[0]] = (np.asarray(inner.resize(size, Image.LANCZOS)) / 255.0) ** 2.2
+        for axis, sigma in ((0, BLUR * dy / lh), (1, BLUR * dx / lw)):
+            reach = math.ceil(3 * sigma)
+            kernel = np.exp(-.5 * (np.arange(-reach, reach + 1) / sigma) ** 2)
+            cell = np.apply_along_axis(np.convolve, axis, cell, kernel / kernel.sum(), "same")
+        # Misturadas, as cores puxam para o cinza e o laranja. Devolve a força de cada uma.
+        gray = cell.mean(axis=2, keepdims=True)
+        cell = np.clip(gray + (cell * (1, 1, 1.35) - gray) * 1.7, 0, 1)
+        # Some de vez antes da beirada, para não deixar risco.
+        ramp = lambda n: np.clip(np.minimum(np.arange(n), np.arange(n)[::-1]) / (.05 * n), 0, 1)
+        cell *= (ramp(dy)[:, None] * ramp(dx)[None])[..., None]
+        sheet.paste(Image.fromarray(np.uint8(np.round(cell ** (1 / 2.2) * 255))), (x, ATLAS - y - dy))
+    sheet.save(path, optimize=True)
 
 
 # ---------------------------------------------------------------- malhas
@@ -487,9 +527,11 @@ def write_art():
     write_atlas(texture)
     # Mesmas opções das pinturas de parede, mas suave e sem repetir.
     base = (PROJECT / "Art/Environment/Paredes239/Texturas/Igreja.png.meta").read_text(encoding="utf-8")
-    base = re.sub(r"guid: \w+", "guid: " + guid("Vitrais.png"), base, count=1)
     base = base.replace("filterMode: 0", "filterMode: 1").replace("maxTextureSize: 2048", "maxTextureSize: 1024")
-    Path(str(texture) + ".meta").write_text(base, encoding="utf-8")
+    soft = ART / "Vitrais_Luz.png"
+    write_light(texture, soft)
+    for image in (texture, soft):
+        Path(str(image) + ".meta").write_text(re.sub(r"guid: \w+", "guid: " + guid(image.name), base, count=1), encoding="utf-8")
     meta(ART / "Vitrais.shader", "ShaderImporter:\n  externalObjects: {}\n  defaultTextures: []\n  nonModifiableTextures: []\n")
     quiet = ("_GLOSSYREFLECTIONS_OFF", "_SPECULARHIGHLIGHTS_OFF")
     sheet = guid("Vitrais.png")
@@ -499,7 +541,7 @@ def write_art():
     material("Altar_Pano", STANDARD, {}, MATTE, {"_Color": (.93, .90, .82, 1), "_EmissionColor": (0, 0, 0, 1)}, quiet)
     material("Altar_Ouro", STANDARD, {}, MATTE, {"_Color": (.86, .64, .24, 1), "_EmissionColor": (0, 0, 0, 1)}, quiet)
     material("Altar_Livro", STANDARD, {}, MATTE, {"_Color": (.48, .13, .12, 1), "_EmissionColor": (0, 0, 0, 1)}, quiet)
-    material("Luz_Vitral", f"{{fileID: 4800000, guid: {guid('Vitrais.shader')}, type: 3}}", {"_MainTex": sheet},
+    material("Luz_Vitral", f"{{fileID: 4800000, guid: {guid('Vitrais.shader')}, type: 3}}", {"_MainTex": guid("Vitrais_Luz.png")},
              {"_SunStrength": SUN, "_SkyStrength": SKY},
              {"_Low": (.2, -.2, .2, 0), "_High": (7, 3.8, 12.4, 0)})
     glass, frame = build_windows()
@@ -511,7 +553,7 @@ def write_art():
     return meshes
 
 
-SUN, SKY = .6, .14
+SUN, SKY = .85, .16
 
 
 def write_prefab():
@@ -663,9 +705,9 @@ BoxCollider:
     for _, (x, z), foot, (rx, rz), depth, design in WINDOWS:
         if not depth:
             continue
-        (w, h), rect = pane_size(design), atlas_rect(design)
-        panes += (f"  - Center: {{x: {x}, y: {foot + h / 2:.4f}, z: {z}}}\n    Right: {{x: {rx}, y: 0, z: {rz}}}\n"
-                  f"    Size: {{x: {w}, y: {h}}}\n    Atlas: {{x: {rect[0]:.6f}, y: {rect[1]:.6f}, z: {rect[2]:.6f}, w: {rect[3]:.6f}}}\n")
+        (w, h), rect = light_size(design), light_rect(design)
+        panes += (f"  - Center: {{x: {x}, y: {foot + pane_size(design)[1] / 2:.4f}, z: {z}}}\n    Right: {{x: {rx}, y: 0, z: {rz}}}\n"
+                  f"    Size: {{x: {w:.4f}, y: {h:.4f}}}\n    Atlas: {{x: {rect[0]:.6f}, y: {rect[1]:.6f}, z: {rect[2]:.6f}, w: {rect[3]:.6f}}}\n")
     script = re.search(r"guid: (\w+)", (PROJECT / "Scripts/Prototype/StainedGlass.cs.meta").read_text())[1]
     added.append(f"""--- !u!114 &{file_id("grupo/m")}
 MonoBehaviour:

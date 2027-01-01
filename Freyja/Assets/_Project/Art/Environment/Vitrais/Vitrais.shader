@@ -5,9 +5,9 @@ Shader "Freyja/Igreja/Luz dos vitrais"
 {
     Properties
     {
-        _MainTex ("Desenhos dos vitrais", 2D) = "black" {}
-        _SunStrength ("Força do sol pelo vidro", Range(0, 1)) = .6
-        _SkyStrength ("Força da claridade do céu", Range(0, 1)) = .14
+        _MainTex ("Cores desfocadas dos vitrais", 2D) = "black" {}
+        _SunStrength ("Força do sol pelo vidro", Range(0, 2)) = .85
+        _SkyStrength ("Força da claridade do céu", Range(0, 2)) = .16
         _Low ("Canto menor da nave", Vector) = (.2, -.2, .2, 0)
         _High ("Canto maior da nave", Vector) = (7, 3.8, 12.4, 0)
     }
@@ -96,9 +96,9 @@ Shader "Freyja/Igreja/Luz dos vitrais"
                 for (int n = 0; n < PANES; n++)
                 {
                     if (n >= _PaneCount) break;
-                    direct += Through(p, sun, n, 1);
+                    direct += Through(p, sun, n, 0);
                     float3 slant = normalize(float3(_PaneAxis[n].y, 1.15, -_PaneAxis[n].x));
-                    sky += Through(p, slant, n, 3.5) * saturate(dot(normal, slant) + .15);
+                    sky += Through(p, slant, n, 3) * saturate(dot(normal, slant) + .15);
                 }
                 direct *= _SunColor.rgb * saturate(dot(normal, sun) * 1.4 + .1);
                 sky *= dot(_SunColor.rgb, .333);

@@ -18,8 +18,8 @@ namespace Freyja.Prototype
         {
             [Tooltip("Centro do vidro, no espaço da igreja.")] public Vector3 Center;
             [Tooltip("Direita de quem olha o vidro de fora.")] public Vector3 Right;
-            public Vector2 Size;
-            [Tooltip("Canto e tamanho do desenho na textura.")] public Vector4 Atlas;
+            [Tooltip("Tamanho da mancha de luz: o vidro mais a folga do desfoque.")] public Vector2 Size;
+            [Tooltip("Canto e tamanho na textura desfocada.")] public Vector4 Atlas;
         }
 
         public Pane[] Panes = Array.Empty<Pane>();
