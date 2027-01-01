@@ -48,7 +48,7 @@ namespace Freyja.Prototype
                 if (!heard && t >= 1.97f)
                 {
                     heard = true;
-                    var clip = Resources.Load<AudioClip>("Hotel248/Grito");
+                    var clip = Freyja.Audio.FreyjaAudio.Clip("Grito");
                     if (clip != null)
                     {
                         var scream = arrivalSet.AddComponent<AudioSource>();

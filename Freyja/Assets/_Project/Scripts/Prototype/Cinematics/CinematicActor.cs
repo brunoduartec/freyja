@@ -792,6 +792,8 @@ namespace Freyja.Prototype.Cinematics
             OfferHand();
             CarryRider();
             UseArms();
+            Convulse();
+            Strike();
             // Depois dos braços, para o objeto não ficar um quadro atrás das mãos.
             Carry();
             AdvanceLeap();
@@ -1116,9 +1118,78 @@ namespace Freyja.Prototype.Cinematics
             head.rotation = Quaternion.Slerp(Quaternion.identity, rest, lookWeight) * head.rotation;
         }
 
+        private float trembleSeconds, trembleTime, screamLeft, fury;
+
+        /// <summary>O corpo começa a falhar e piora até o grito.</summary>
+        public void Tremble(float seconds)
+        {
+            trembleSeconds = Mathf.Max(seconds, .01f);
+            trembleTime = 0f;
+        }
+
+        public void Scream(float seconds)
+        {
+            if (trembleSeconds <= 0f) Tremble(.01f);
+            screamLeft = seconds;
+        }
+
+        // Depois do olhar e dos braços: o tremor passa por cima de tudo o que a cena pediu.
+        private void Convulse()
+        {
+            if (trembleSeconds <= 0f || !animator.isHuman) return;
+            float dt = Time.deltaTime;
+            trembleTime += dt;
+            screamLeft -= dt;
+            // O grito sobe de um golpe e vai embora devagar.
+            fury = Mathf.MoveTowards(fury, screamLeft > 0f ? 1f : 0f, dt / (screamLeft > 0f ? .16f : .9f));
+            float ramp = Mathf.Clamp01(trembleTime / trembleSeconds);
+            PossessedBody.Pose(animator, transform, Mathf.SmoothStep(0f, 1f, fury), Mathf.Max(fury, .65f * ramp * ramp), 0f);
+        }
+
+        private Material shadow;
+
+        /// <summary>Só o contorno: quem olha vê alguém, mas não quem.</summary>
+        public void Shroud()
+        {
+            if (shadow != null) return;
+            foreach (Renderer part in GetComponentsInChildren<Renderer>(true))
+            {
+                Material[] worn = part.sharedMaterials;
+                if (worn.Length == 0 || worn[0] == null) continue;
+                // O mesmo preto do vulto da chegada.
+                if (shadow == null) shadow = new Material(worn[0]) { color = Color.black, mainTexture = null };
+                for (int i = 0; i < worn.Length; i++) worn[i] = shadow;
+                part.sharedMaterials = worn;
+            }
+        }
+
+        private const float StrikeSeconds = .22f;
+        private float stabSeconds, stabTime;
+
+        /// <summary>A mão direita sobe devagar e desce de um golpe.</summary>
+        public void Stab(float seconds)
+        {
+            stabSeconds = Mathf.Max(seconds, .01f);
+            stabTime = 0f;
+        }
+
+        // Depois do tremor: o braço com a faca não se abre com o grito.
+        private void Strike()
+        {
+            if (stabSeconds <= 0f || !animator.isHuman || rightArm == null || rightHand == null) return;
+            stabTime += Time.deltaTime;
+            float raise = Mathf.SmoothStep(0f, 1f, stabTime / stabSeconds), fall = Mathf.Clamp01((stabTime - stabSeconds) / StrikeSeconds);
+            Vector3 up = transform.up, ahead = transform.forward, shoulder = rightArm.position;
+            Vector3 high = shoulder + (up * .78f + ahead * .18f + transform.right * .1f) * armLength;
+            Vector3 low = shoulder + (ahead * .88f - up * .2f - transform.right * .1f) * armLength;
+            HandPose.Reach(rightArm, rightHand.parent, rightHand,
+                Vector3.Lerp(Vector3.Lerp(rightHand.position, high, raise), low, fall * fall), transform.right + up * .2f);
+        }
+
         private void OnDestroy()
         {
             if (graph.IsValid()) graph.Destroy();
+            if (shadow != null) Destroy(shadow);
             if (lit != null)
                 foreach (Material material in lit) Destroy(material);
         }

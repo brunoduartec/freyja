@@ -8,8 +8,8 @@ namespace Freyja.Prototype
     // O que Lara e Breno podem ler do caderno para dar uma dica (spec 244). Nada aqui escreve nele.
     public sealed partial class IslandDialogue
     {
-        // O segredo de Joaquim é só de Nilo (M08), e o aviso do sino das quatro já aponta o possuído do dia.
-        private static readonly string[] unshared = { "C16", "E03" };
+        // O segredo de Joaquim é só de Nilo (M08), e o aviso do sino das quatro já aponta o possuído do dia. Quem matou, só Nilo sabe (spec 258).
+        private static readonly string[] unshared = { "C16", "E03", "vi_1", "vi_2", "vi_3", "faca_1", "faca_2", "faca_3" };
 
         /// <summary>O jogador anda pela ilha ou usa um banco, sem painel nem conversa.</summary>
         internal bool Exploring => CanExplore;
@@ -166,6 +166,32 @@ namespace Freyja.Prototype
                 ? PlaceIn(lead, notice) ?? PersonIn(lead, float.PositiveInfinity) : null;
         }
 
+        /// <summary>Onde este morador está agora; nulo, morto ou fora de vista.</summary>
+        internal Vector3? Whereabouts(string name)
+        {
+            Resident who = name != null ? FindResident(name) : null;
+            return who?.Anchor != null && who.Anchor.gameObject.activeInHierarchy && !IsDeadResident(name) ? who.Anchor.position : (Vector3?)null;
+        }
+
+        /// <summary>O nome do lugar em que este morador está agora.</summary>
+        internal string PlaceOf(string name) => Whereabouts(name) is Vector3 there
+            ? BuildingReveal.At(there)?.DisplayName ?? FindNearestLandmark(there).Name : null;
+
+        internal string PartnerName => speaker?.Name;
+
+        /// <summary>Ids do caderno; com <paramref name="day"/> (“Dia 2 ”), só os daquele dia.</summary>
+        internal IEnumerable<string> RecordsOf(string day)
+        {
+            foreach (NotebookEntry entry in notebook)
+                if (day == null || entry.Time.StartsWith(day, System.StringComparison.Ordinal)) yield return entry.Id;
+        }
+
+        /// <summary>O que a casa desta pessoa pensa de Nilo; nulo, ela não tem casa na ilha.</summary>
+        private HouseTrust? TrustIn(string person) => HouseAccess.HomeOf(person) is { } home ? Missions?.Get<CompanionTasks>()?.TrustOf(home) : null;
+
+        /// <summary>Quem perdeu o jeito de sempre não é ouvido de passagem.</summary>
+        internal bool OutOfSorts(string person) => Subdued(person);
+
         /// <summary>O morador mais perto entre os que servem, ou nulo.</summary>
         internal Vector3? Nearest(System.Predicate<string> wanted)
         {
@@ -255,9 +281,15 @@ namespace Freyja.Prototype
         {
             get
             {
+                (string, string) errand = default;
                 for (int i = leads.Count - 1; i >= 0; i--)
-                    if (System.Array.IndexOf(unshared, leads[i].Scene) < 0) return (leads[i].Scene, leads[i].Text);
-                return default;
+                {
+                    if (System.Array.IndexOf(unshared, leads[i].Scene) >= 0) continue;
+                    // O que um dos dois foi buscar não toma a vez da missão.
+                    if (!leads[i].Scene.StartsWith(CompanionTask.LeadPrefix, System.StringComparison.Ordinal)) return (leads[i].Scene, leads[i].Text);
+                    if (errand == default) errand = (leads[i].Scene, leads[i].Text);
+                }
+                return errand;
             }
         }
     }

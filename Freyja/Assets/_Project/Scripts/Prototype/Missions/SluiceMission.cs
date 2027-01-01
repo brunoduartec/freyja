@@ -32,6 +32,8 @@ namespace Freyja.Prototype.Missions
         private Transform[] main;
         private Transform prints;
         private bool active, turning, out_, solved, searched;
+        /// <summary>A água voltou a correr até a horta.</summary>
+        internal bool Watered => solved;
         private int at = -1;
         private float mainFlow, settled;
 

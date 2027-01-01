@@ -394,6 +394,7 @@ namespace Freyja.Prototype
             }
             yield return Until(() => Director.Day == day + 1, 240f, $"o Dia {day + 1} depois do pôr do sol");
             if (!met) yield break;
+            if (NightPlan.Follows(day)) Check(scenes.HasPlayed("noite_" + day) && !scenes.AtNight, $"a noite do Dia {day} começa e acaba quando Nilo se deita");
             Check(scenes.HasPlayed("morte_" + day) != cure, cure ? $"ninguém morre no Dia {day}" : $"alguém morre no Dia {day}");
             if (day < Campaign.LastDay) yield return Settle($"o controle na manhã do Dia {day + 1}", 240f);
         }
