@@ -1,6 +1,6 @@
 # 258 · Dia de salvar, noite de entender
 
-*01/01/2027 · Proposta, aguardando aprovação do Bruno. Pedidos dele: "ele atrai a pessoa pra atrás de alguma casa e aí na hora da morte ele grita e da uma apunhalada com uma faca", sem que a ilha saiba quem foi; "O Nilo acaba sabendo o assassino"; "Vamos pensar no arco do misterio". Respondeu "Gostei" à noite calma para investigar. Substitui o grito no largo do PR 33.*
+*01/01/2027 · Aprovada pelo Bruno em 01/01, com as três etapas de uma vez ("Implemente e implante tudo no unity e mande pra main"). Pedidos dele: "ele atrai a pessoa pra atrás de alguma casa e aí na hora da morte ele grita e da uma apunhalada com uma faca", sem que a ilha saiba quem foi; "O Nilo acaba sabendo o assassino"; "Vamos pensar no arco do misterio". Respondeu "Gostei" à noite calma para investigar. Substitui o grito no largo do PR 33.*
 
 Hoje a cura e o mistério disputam os mesmos 15 minutos do dia, e o pôr do sol pula para a manhã. De dia, Nilo tenta salvar alguém. De noite, entende a ilha.
 
