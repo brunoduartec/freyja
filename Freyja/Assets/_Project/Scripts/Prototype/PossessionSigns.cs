@@ -1,22 +1,22 @@
-using Freyja.Audio;
 using Freyja.Environment;
+using Freyja.NpcScheduling.Unity;
 using Freyja.Prototype.Cinematics;
 using UnityEngine;
 
 namespace Freyja.Prototype
 {
     /// <summary>
-    /// A possessão cresce com o dia, como no teste 3D: ao meio-dia ouve-se um grito ao longe, e dali em diante a pessoa
-    /// tem trancos curtos, mais frequentes no fim da tarde. Não escreve no caderno nem vale como prova.
+    /// A possessão cresce com o dia: do meio-dia em diante a pessoa tem trancos curtos, mais frequentes no fim da tarde,
+    /// mas só sem outro morador por perto (spec 258). Não escreve no caderno nem vale como prova.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class PossessionSigns : MonoBehaviour
     {
         internal const float Noon = 12f, Late = 15f;
         private const float CheckSeconds = .5f;
-        // Mais perto que isto, o grito não seria "ao longe": espera Nilo se afastar.
-        private const float Away = 18f;
         private const float InSight = 30f;
+        // Com um morador mais perto que isto, a pessoa se segura. Nilo, Lara e Breno não contam.
+        internal const float Company = 9f;
 
         private CinematicDirector scenes;
         private CampaignDirector campaign;
@@ -24,6 +24,8 @@ namespace Freyja.Prototype
         private CoastalDayNight clock;
         private Animator body;
         private Renderer skin;
+        private NpcActivityController[] neighbours;
+        private bool alone;
         private int stage;
         private float nextCheck, nextJolt, jolt, joltSeconds;
 
@@ -40,8 +42,6 @@ namespace Freyja.Prototype
 
         /// <summary>Quanto dura um tranco e o intervalo mais curto até o próximo, em segundos.</summary>
         internal static (float Length, float Pause) Fit(int stage) => stage > 1 ? (.5f, 1.4f) : (.34f, 3f);
-
-        private static string Heard(int day) => "longe_" + day;
 
         private void Update()
         {
@@ -70,21 +70,23 @@ namespace Freyja.Prototype
                 skin = now != null ? now.GetComponentInChildren<SkinnedMeshRenderer>() : null;
                 jolt = 0f;
             }
-            if (body == null || scenes.HasPlayed(Heard(campaign.Day)) || !scenes.Quiet) return;
-            Vector3 way = body.transform.position - panels.Player.position;
-            if (way.sqrMagnitude < Away * Away) return;
-            scenes.MarkPlayed(Heard(campaign.Day));
-            Camera view = Camera.main;
-            float pan = view != null ? Vector3.Dot(view.transform.right, way.normalized) * .6f : 0f;
-            FreyjaAudio.Play("Grito_Longe", AudioBus.Effects, Mathf.Lerp(.8f, .45f, Mathf.InverseLerp(Away, 90f, way.magnitude)), 0f, pan);
-            panels.Dialogue.Tell($"Um grito ao longe, perto de: {IslandDialogue.PlaceNear(body.transform.position)}. Todos fingem que não ouviram.");
+            alone = body != null && (body.transform.position - panels.Player.position).sqrMagnitude <= InSight * InSight && Alone();
+        }
+
+        private bool Alone()
+        {
+            neighbours ??= FindObjectsByType<NpcActivityController>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (NpcActivityController other in neighbours)
+                if (other != null && other.isActiveAndEnabled && !body.transform.IsChildOf(other.transform) &&
+                    (scenes.Party == null || !scenes.Party.Escorts(other)) &&
+                    (other.transform.position - body.transform.position).sqrMagnitude < Company * Company) return false;
+            return true;
         }
 
         // Só com o corpo à vista: fora do quadro o Animator não reescreve os ossos, e o giro se acumularia.
         private void LateUpdate()
         {
-            if (body == null || jolt <= 0f || Time.deltaTime <= 0f || skin == null || !skin.isVisible || skin.forceRenderingOff) return;
-            if ((body.transform.position - panels.Player.position).sqrMagnitude > InSight * InSight) return;
+            if (body == null || !alone || jolt <= 0f || Time.deltaTime <= 0f || skin == null || !skin.isVisible || skin.forceRenderingOff) return;
             float swell = Mathf.Sin(Mathf.Clamp01(jolt / joltSeconds) * Mathf.PI);
             PossessedBody.Pose(body, body.transform, 0f, .8f * swell, swell);
         }

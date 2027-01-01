@@ -48,13 +48,68 @@ namespace Freyja.Prototype.Cinematics
         private static bool Edge(Vector3 from, Vector3 to) => NavMesh.Raycast(from, to, out _, NavMesh.AllAreas);
 
         // Gente no caminho não conta: a cena a esconde.
-        private static bool Blocked(Vector3 from, Vector3 to)
+        internal static bool Blocked(Vector3 from, Vector3 to)
         {
             Vector3 way = to - from;
             foreach (RaycastHit hit in Physics.SphereCastAll(from, .15f, way.normalized, way.magnitude, ~0, QueryTriggerInteraction.Ignore))
                 if (hit.collider.GetComponentInParent<Animator>() == null && hit.collider.GetComponentInParent<CharacterController>() == null &&
                     hit.collider.GetComponentInParent<NavMeshAgent>() == null) return true;
             return false;
+        }
+
+        private const int Walkable = NavMesh.AllAreas & ~(1 << IslandWaypointNetwork.SeamArea);
+        // Da parede ao lugar da vítima: cabem os dois e a câmera.
+        private const float Hidden = 1.6f;
+
+        /// <summary>
+        /// Um canto atrás de uma casa, longe da porta, aonde os dois chegam a pé e onde a cena cabe (spec 258).
+        /// Nulo se nenhum servir.
+        /// </summary>
+        internal static (Vector3 Spot, string House)? Behind(string scene, Vector3 from, Vector3 also)
+        {
+            var homes = new System.Collections.Generic.List<BuildingReveal>();
+            foreach (BuildingReveal house in Object.FindObjectsByType<BuildingReveal>(FindObjectsSortMode.None))
+                if (house.DisplayName.StartsWith("Casa ")) homes.Add(house);
+            Vector3 middle = (from + also) * .5f;
+            homes.Sort((a, b) => (a.transform.position - middle).sqrMagnitude.CompareTo((b.transform.position - middle).sqrMagnitude));
+            var path = new NavMeshPath();
+            foreach (BuildingReveal house in homes)
+            {
+                if (!Front(house, out _, out Vector3 step, out Vector3 inward, out Bounds walls)) continue;
+                Vector3 side = Vector3.Cross(Vector3.up, inward);
+                // Primeiro os fundos, depois os lados. A frente nunca: a rua a vê.
+                foreach (Vector3 way in new[] { inward, side, -side })
+                {
+                    float reach = Mathf.Abs(Vector3.Dot(walls.extents, new Vector3(Mathf.Abs(way.x), 0f, Mathf.Abs(way.z)))) + Hidden;
+                    Vector3 place = new Vector3(walls.center.x, step.y, walls.center.z) + way * reach;
+                    if (!NavMesh.SamplePosition(place, out NavMeshHit ground, 1.5f, Walkable) || BuildingReveal.At(ground.position) != null) continue;
+                    if (!Reaches(from, ground.position, path) || !Reaches(also, ground.position, path)) continue;
+                    if (Find(scene, ground.position, null) != null) return (ground.position, house.DisplayName);
+                }
+            }
+            return null;
+        }
+
+        private static bool Reaches(Vector3 from, Vector3 to, NavMeshPath path) =>
+            NavMesh.SamplePosition(from, out NavMeshHit start, 2f, Walkable) &&
+            NavMesh.CalculatePath(start.position, to, Walkable, path) && path.status == NavMeshPathStatus.PathComplete;
+
+        // A porta, o degrau e o sentido em que a casa se abre para dentro.
+        private static bool Front(BuildingReveal house, out Transform door, out Vector3 step, out Vector3 inward, out Bounds walls)
+        {
+            step = inward = default;
+            walls = default;
+            door = System.Array.Find(house.GetComponentsInChildren<Transform>(true), part => part.name == "parede_porta");
+            if (door == null) return false;
+            foreach (Renderer part in house.GetComponentsInChildren<Renderer>(true))
+                if (walls.size == Vector3.zero) walls = part.bounds;
+                else walls.Encapsulate(part.bounds);
+            Bounds leaf = door.GetComponentInChildren<Renderer>(true) is { } wall ? wall.bounds : new Bounds(door.position, Vector3.one);
+            // A parede da porta é fina no sentido em que a casa se abre.
+            inward = leaf.size.x < leaf.size.z ? Vector3.right * Mathf.Sign(walls.center.x - leaf.center.x)
+                : Vector3.forward * Mathf.Sign(walls.center.z - leaf.center.z);
+            step = new Vector3(leaf.center.x, leaf.min.y, leaf.center.z);
+            return true;
         }
 
         private static string HomeOf(string resident) => resident switch
@@ -76,17 +131,7 @@ namespace Freyja.Prototype.Cinematics
             foreach (BuildingReveal house in Object.FindObjectsByType<BuildingReveal>(FindObjectsSortMode.None))
             {
                 if (house.DisplayName != home) continue;
-                Transform door = System.Array.Find(house.GetComponentsInChildren<Transform>(true), part => part.name == "parede_porta");
-                if (door == null) continue;
-                Bounds walls = default;
-                foreach (Renderer part in house.GetComponentsInChildren<Renderer>(true))
-                    if (walls.size == Vector3.zero) walls = part.bounds;
-                    else walls.Encapsulate(part.bounds);
-                Bounds leaf = door.GetComponentInChildren<Renderer>(true) is { } wall ? wall.bounds : new Bounds(door.position, Vector3.one);
-                // A parede da porta é fina no sentido em que a casa se abre.
-                Vector3 inward = leaf.size.x < leaf.size.z ? Vector3.right * Mathf.Sign(walls.center.x - leaf.center.x)
-                    : Vector3.forward * Mathf.Sign(walls.center.z - leaf.center.z);
-                var step = new Vector3(leaf.center.x, leaf.min.y, leaf.center.z);
+                if (!Front(house, out _, out Vector3 step, out Vector3 inward, out _)) continue;
                 return new SceneStage { Anchor = step, Yaw = Quaternion.LookRotation(inward).eulerAngles.y, Target = resident,
                     // Só nos Costa o banco ocupa a silhueta da cadeira no segundo plano.
                     BehindChair = resident == "Marina Costa" ? System.Array.Find(house.GetComponentsInChildren<Transform>(true),

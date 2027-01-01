@@ -299,7 +299,8 @@ namespace Freyja.Prototype.Cinematics
             if (script.Id == "M02_PorDoSolMorte" && stage?.BehindChair != null) absent.Add(stage.BehindChair);
             absent.AddRange(Party.Bodies());
             absent.AddRange(PatrolBodies());
-            take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore, Campaign.Missing);
+            take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore, Campaign.Missing,
+                Prototype.Campaign.Possessed(Campaign.Day));
             if (PoliceLanding.Directs(script.Id)) dock = PoliceLanding.Begin(take, panels, opening, Campaign);
             take.PrepareDialogue(panels.Dialogue.Memory);
             if (script.ShowHour >= 0f) clock.PreviewHour = script.ShowHour;
@@ -427,6 +428,8 @@ namespace Freyja.Prototype.Cinematics
                     "Lagarto" => Object.FindFirstObjectByType<LizardPatrol>() is { } lizard ? lizard.Model : null,
                     "Nilo" => panels.Player != null ? panels.Player.GetComponentInChildren<Animator>() : null,
                     "Alvo" => dialogue != null && target != null ? dialogue.ResidentModel(target) : null,
+                    // Quem não está em si hoje; a cena decide se dá para ver o rosto.
+                    "Possuído" => dialogue != null ? dialogue.PossessedModel : null,
                     _ => dialogue != null ? dialogue.ResidentModel(actor.Role) : null
                 };
                 // Quem morreu fica inativo e não volta nas cenas.

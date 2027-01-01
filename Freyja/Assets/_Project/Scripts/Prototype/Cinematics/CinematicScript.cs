@@ -53,7 +53,11 @@ namespace Freyja.Prototype.Cinematics
             /// <summary>O corpo começa a tremer e piora durante <see cref="Beat.Seconds"/>; não para sozinho.</summary>
             Tremble,
             /// <summary>Grita por <see cref="Beat.Seconds"/>: cabeça para trás, braços abertos e câmera sacudida.</summary>
-            Scream
+            Scream,
+            /// <summary>Vira uma silhueta preta até o fim da cena.</summary>
+            Shroud,
+            /// <summary>Ergue a mão direita durante <see cref="Beat.Seconds"/> e então a desce de um golpe.</summary>
+            Stab
         }
 
         [Serializable]

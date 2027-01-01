@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
-  m_Name: M02_Grito
+  m_Name: M02_FacaVista
   m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
-  id: M02_Grito
-  duration: 6
-  fadeIn: 0.5
-  fadeOut: 0.35
+  id: M02_FacaVista
+  duration: 4.6
+  fadeIn: 0.4
+  fadeOut: 0.1
   trigger:
     Center: {x: 0, y: 0, z: 0}
     Radius: 0
@@ -30,7 +30,7 @@ MonoBehaviour:
     Unless: 
   anchor: {x: 0, y: 0, z: 0}
   objective: 
-  clearRadius: 6
+  clearRadius: 5
   trace:
     Prefab: {fileID: 0}
     Position: {x: 0, y: 0, z: 0}
@@ -38,71 +38,98 @@ MonoBehaviour:
   sounds:
   - Key: Tensao_Braam
     Start: 0.2
-    Volume: 0.55
+    Volume: 0.5
   - Key: Grito
-    Start: 2.2
+    Start: 2.3
     Volume: 0.85
   shots:
-  - Note: Para de andar e começa a tremer
+  - Note: De longe, por onde Nilo chegou
     Start: 0
-    Eye: {x: 0.5, y: 1.5, z: -3.5}
-    EyeEnd: {x: 0.42, y: 1.42, z: -2.5}
-    Focus: {x: 0, y: 1.1, z: 0}
-    FocusEnd: {x: 0, y: 1.2, z: 0}
-    Fov: 40
-    FovEnd: 36
-  - Note: O grito, de baixo e de perto
-    Start: 2.2
-    Eye: {x: 0.55, y: 1.05, z: -1.8}
-    EyeEnd: {x: 0.45, y: 1, z: -1.45}
-    Focus: {x: 0, y: 1.36, z: 0}
-    FocusEnd: {x: 0, y: 1.4, z: 0}
-    Fov: 46
-    FovEnd: 42
+    Eye: {x: 1.5, y: 1.65, z: -5}
+    EyeEnd: {x: 1.3, y: 1.6, z: -4.3}
+    Focus: {x: 0, y: 1.2, z: 0.5}
+    FocusEnd: {x: 0, y: 1.25, z: 0.6}
+    Fov: 38
+    FovEnd: 35
+  - Note: O rosto
+    Start: 2.3
+    Eye: {x: -0.95, y: 1.5, z: 0.15}
+    EyeEnd: {x: -0.8, y: 1.48, z: 0.3}
+    Focus: {x: 0.05, y: 1.5, z: 1.25}
+    FocusEnd: {x: 0.05, y: 1.52, z: 1.25}
+    Fov: 44
+    FovEnd: 40
   actors:
   - Role: Alvo
     Position: {x: 0, y: 0, z: 0}
-    Yaw: 192
+    Yaw: 180
     Stays: 0
     Leaves: 0
     Optional: 0
     Aboard: 0
-  props: []
+  - Role: "Possu\xEDdo"
+    Position: {x: 0.1, y: 0, z: 1.25}
+    Yaw: 180
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 7000000000000000001, guid: 0b65db86d5515f858c4ed549b8b8c1cd, type: 3}
+    Role: "Possu\xEDdo"
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 3
+    Pitch: 0
+    KeepRotation: 0
   beats:
-  - Role: Alvo
-    Start: 0.3
+  - Role: "Possu\xEDdo"
+    Start: 0.1
     Kind: 18
     Clip: {fileID: 0}
     Loop: 0
     LoopFrom: 0
     LoopTo: 0
     Speed: 1
-    Seconds: 1.9
+    Seconds: 2.2
     Yaw: 0
     TargetRole: 
     Target: {x: 0, y: 0, z: 0}
-  - Role: Alvo
-    Start: 2.2
+  - Role: "Possu\xEDdo"
+    Start: 2.3
     Kind: 19
     Clip: {fileID: 0}
     Loop: 0
     LoopFrom: 0
     LoopTo: 0
     Speed: 1
-    Seconds: 2.9
+    Seconds: 2.2
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Possu\xEDdo"
+    Start: 3.2
+    Kind: 21
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.3
     Yaw: 0
     TargetRole: 
     Target: {x: 0, y: 0, z: 0}
   lines:
-  - Speaker: 
-    Text: "O sol toca o mar. {alvo} para de andar."
+  - Speaker: Nilo
+    Text: "N\xE3o vai dar tempo."
     Start: 0.3
-    Seconds: 1.8
+    Seconds: 1.7
     Card: 0
-  - Speaker: 
-    Text: "{alvo} grita com duas vozes. O lagarto j\xE1 n\xE3o serve."
+  - Speaker: Nilo
+    Text: "{possuido}!"
     Start: 2.5
-    Seconds: 3.3
+    Seconds: 1.6
     Card: 0
   glides: []
   record:

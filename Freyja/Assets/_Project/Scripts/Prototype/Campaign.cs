@@ -23,6 +23,20 @@ namespace Freyja.Prototype
             new[] { "Dalva Seixas", "Mauro Neves", "Osvaldo Seixas" }
         };
 
+        /// <summary>Todos que podem correr perigo e todos que podem não estar em si.</summary>
+        internal static IEnumerable<string> Victims
+        {
+            get { foreach (string[] group in victims) foreach (string name in group) yield return name; }
+        }
+        internal static IEnumerable<string> Killers
+        {
+            get
+            {
+                foreach (string name in Suspects) yield return name;
+                for (int day = 2; day <= LastDay; day++) yield return possessed[day - 1];
+            }
+        }
+
         /// <summary>De vinte e oito a trinta e três, como a vila conta em voz alta.</summary>
         public static string InWords(int people) =>
             people >= 30 ? "trinta" + (people == 30 ? "" : " e " + Units[people - 30]) : "vinte e " + Units[people - 20];
@@ -32,8 +46,14 @@ namespace Freyja.Prototype
         /// <summary>Marco do dia em curso; some quando o dia acaba.</summary>
         public static string Today(int day) => "hoje_" + day;
 
-        /// <summary>Marco do dia que acabou com o possuído gritando no pôr do sol.</summary>
+        /// <summary>Marco do dia que acabou com um grito atrás de uma casa. A vila ouviu, ninguém viu.</summary>
         internal static string Scream(int day) => "grito_" + day;
+
+        /// <summary>Marco de que Nilo viu quem foi.</summary>
+        internal static string Saw(int day) => "sabe_" + day;
+
+        /// <summary>A faca caída no lugar da morte; lida, diz de que cozinha saiu.</summary>
+        internal static string Knife(int day) => "faca_" + day;
 
         /// <summary>Marco da cura do possuído daquele dia; fica até o fim da partida.</summary>
         public static string Cure(int day) => "cura_" + day;
@@ -140,21 +160,21 @@ namespace Freyja.Prototype
 
         /// <summary>
         /// O que a última página diz da partida: quem voltou a si, se foi prova ou palpite, e quem morreu.
-        /// O possuído que não foi curado só tem nome se Nilo o ouviu gritar.
+        /// O possuído que não foi curado só tem nome se Nilo descobriu depois.
         /// </summary>
         /// <param name="proofs">Dias com cura e se ela foi provada.</param>
         /// <param name="lost">Mortos, na ordem em que morreram.</param>
         /// <param name="reasons">O que sustentou cada cura provada.</param>
         /// <param name="admitted">Dias em que Nilo contou que foi palpite.</param>
-        /// <param name="screamed">Dias que acabaram com o grito do possuído.</param>
+        /// <param name="known">Dias em que Nilo soube, tarde demais, quem foi.</param>
         public static string Reckoning(IReadOnlyDictionary<int, bool> proofs, IReadOnlyList<string> lost,
             IReadOnlyDictionary<int, string> reasons = null, ICollection<int> admitted = null,
-            Predicate<int> screamed = null)
+            Predicate<int> known = null)
         {
             var lines = new List<string>();
             for (int day = 1; day <= LastDay; day++)
-                lines.Add(!proofs.TryGetValue(day, out bool proved) ? screamed != null && screamed(day)
-                        ? $"Dia {day}: só soube quem era quando {possessed[day - 1].Split(' ')[0]} gritou."
+                lines.Add(!proofs.TryGetValue(day, out bool proved) ? known != null && known(day)
+                        ? $"Dia {day}: não deu tempo. Foi {possessed[day - 1].Split(' ')[0]}, e só eu sei."
                         : $"Dia {day}: não descobri a tempo quem não estava em si."
                     : $"Dia {day}: {possessed[day - 1].Split(' ')[0]} voltou a si. " + (
                         proved ? reasons != null && reasons.TryGetValue(day, out string why) ? char.ToUpperInvariant(why[0]) + why.Substring(1) + " me fizeram ver." : "Eu sabia por quê."

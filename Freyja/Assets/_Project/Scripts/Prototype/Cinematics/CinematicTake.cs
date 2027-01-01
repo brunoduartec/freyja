@@ -33,7 +33,8 @@ namespace Freyja.Prototype.Cinematics
         private int nextBeat, nextSound, shot = -1;
 
         public CinematicTake(CinematicScript script, Vector3 anchor, IReadOnlyDictionary<string, Animator> cast,
-            IEnumerable<Transform> alsoHide = null, float yaw = 0f, string target = null, string ashore = null, string missing = null)
+            IEnumerable<Transform> alsoHide = null, float yaw = 0f, string target = null, string ashore = null, string missing = null,
+            string possessed = null)
         {
             turn = Quaternion.Euler(0f, yaw, 0f);
             this.script = script ? script : throw new ArgumentNullException(nameof(script));
@@ -79,7 +80,7 @@ namespace Freyja.Prototype.Cinematics
             if (!string.IsNullOrEmpty(target))
                 Lines = Array.ConvertAll(Lines, line =>
                 {
-                    line.Text = line.Text.Replace("{alvo}", target);
+                    line.Text = line.Text.Replace("{alvo}", target).Replace("{possuido}", possessed?.Split(' ')[0]);
                     line.Speaker = line.Speaker == "Alvo" ? target.Split(' ')[0] : line.Speaker;
                     return line;
                 });
@@ -291,6 +292,12 @@ namespace Freyja.Prototype.Cinematics
                     actor.Scream(beat.Seconds);
                     screamAt = beat.Start;
                     screamSeconds = Mathf.Max(beat.Seconds, .01f);
+                    break;
+                case CinematicScript.Move.Shroud:
+                    actor.Shroud();
+                    break;
+                case CinematicScript.Move.Stab:
+                    actor.Stab(beat.Seconds);
                     break;
                 case CinematicScript.Move.Sleeve:
                     actor.Sleeve(beat.Seconds);

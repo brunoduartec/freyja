@@ -17,8 +17,6 @@ namespace Freyja.Prototype
         private const float CheckSeconds = .25f;
         private const string WrongDelivery = "M02_Escapou";
         private const string Secret = "M08_Segredo";
-        private const string ScreamScene = "M02_Grito";
-        private static readonly Vector3 Square = new Vector3(405.2f, 7f, -4f);
         private static readonly string[] Cures = { null, "M05_CuraDeLuana", "M07_CasacoDoBebe" };
         private static readonly string[] Mornings = { null, null, "M05_TrintaEUm", "M07_MalaNoCais", "M09_AlemDaCabecaDePedra" };
         // Onde o lagarto está em cada dia; no primeiro, quem o mostra é Caio (spec 232).
@@ -68,6 +66,8 @@ namespace Freyja.Prototype
             Campaign.Draw(random);
             scenes.MarkPlayed(Campaign.Today(Day));
             gameObject.AddComponent<PossessionSigns>().Init(scenes, this, panels, clock);
+            meeting = gameObject.AddComponent<SecretMeeting>();
+            meeting.Init(scenes, this, panels, clock);
             var gutter = Resources.Load<WaterRun>("Calha_Canteiro");
             if (gutter == null) return;
             channel = Instantiate(gutter);
@@ -75,6 +75,10 @@ namespace Freyja.Prototype
         }
 
         private WaterRun channel;
+        private SecretMeeting meeting;
+
+        /// <summary>Quem o possuído vai chamar hoje. Fica escolhido e gravado: seguir a pessoa não troca quem corre perigo.</summary>
+        internal string Hunted => victim ??= Campaign.DrawVictim(Day, dead, random, panels.Dialogue.HasMet);
 
         /// <summary>Nenhum passo da campanha espera a vez, e a história ainda não acabou.</summary>
         internal bool Settled => pending == null && Day <= Campaign.LastDay;
@@ -91,6 +95,7 @@ namespace Freyja.Prototype
             game.Remark = remark ?? string.Empty;
             Police.Capture(new SavedPage(game, "polícia"));
             var page = new SavedPage(game, "campanha");
+            meeting.Capture(page);
             foreach (var (day, proved) in proofs)
             {
                 page.Write("cura" + day, true);
@@ -112,6 +117,7 @@ namespace Freyja.Prototype
             if (Array.IndexOf(Campaign.Suspects, game.Suspect) >= 0) Campaign.Cast(game.Suspect);
             Police.Restore(new SavedPage(game, "polícia"));
             var page = new SavedPage(game, "campanha");
+            meeting.Restore(page);
             for (int day = 1; day <= Campaign.LastDay; day++)
             {
                 if (page.Is("cura" + day)) proofs[day] = page.Is("prova" + day);
@@ -210,7 +216,7 @@ namespace Freyja.Prototype
         private readonly Dictionary<int, bool> proofs = new();
         // Na ordem das mortes, para a última página.
         private readonly List<string> lostNames = new();
-        private string Reckoning => Campaign.Reckoning(proofs, lostNames, reasons, admitted, day => scenes.HasPlayed(Campaign.Scream(day)));
+        private string Reckoning => Campaign.Reckoning(proofs, lostNames, reasons, admitted, panels.Dialogue.KnowsKiller);
 
         internal bool Deliver(string resident, IEnumerable<(string Source, string Id)> pointed = null)
         {
@@ -305,7 +311,7 @@ namespace Freyja.Prototype
             // O fim do dia diz se a cura foi prova ou palpite (spec 245); Lara fala de manhã, até 85 caracteres.
             if (CuredToday) remark = ProvedToday ? "Você juntou as peças antes de entregar. Deu certo por mérito."
                 : "Acertou no chute. Da próxima vez, quero ver as peças antes.";
-            victim = CuredToday ? null : victim ?? Campaign.DrawVictim(Day, dead, random, panels.Dialogue.HasMet);
+            victim = CuredToday ? null : Hunted;
             // Ainda com sunSeen ligado: quem continuar daqui volta a este pôr do sol.
             scenes.FinishLive();
             scenes.Saves.Save();
@@ -314,39 +320,11 @@ namespace Freyja.Prototype
             {
                 string fallen = victim;
                 SceneStage door = SceneStage.AtHome(fallen);
-                Scream(() => Next(() => scenes.Perform("M02_PorDoSolMorte", () => Bury(fallen), door, after)));
+                meeting.End(fallen, () => Next(() => scenes.Perform("M02_PorDoSolMorte", () => Bury(fallen), door, after)), Next);
             }
             // Artur e Caio na rede: só cabe quando é Artur quem voltou.
             else if (Day == 1 && Campaign.Possessed(1) == "Artur Marçal") Next(() => scenes.Perform("M02_PorDoSolCura", null, null, after));
             else after();
-        }
-
-        /// <summary>O ponto sem volta: quem ninguém curou treme e grita antes de matar.</summary>
-        private void Scream(Action next)
-        {
-            int day = Day;
-            string resident = Campaign.Possessed(day);
-            void Heard()
-            {
-                scenes.MarkPlayed(Campaign.Scream(day));
-                panels.Dialogue.RegisterScene(new CinematicScript.Record
-                {
-                    Id = Campaign.Scream(day), Source = resident, Location = "Vila",
-                    Text = $"{resident} parou ao pôr do sol, tremeu e gritou com duas vozes. Já não dava tempo."
-                });
-            }
-            // No largo há chão e vista; sem espaço ali, onde a pessoa estiver.
-            SceneStage stage = panels.Dialogue.ResidentModel(resident) == null ? null
-                : SceneStage.Find(ScreamScene, Square, resident) ?? SceneStage.Find(ScreamScene, Place(resident), resident);
-            if (stage != null)
-            {
-                Next(() => scenes.Perform(ScreamScene, Heard, stage, next));
-                return;
-            }
-            // Sem lugar para a câmera, o grito se ouve do mesmo jeito.
-            Freyja.Audio.FreyjaAudio.Play("Grito", Freyja.Audio.AudioBus.Effects, .8f);
-            Heard();
-            next();
         }
 
         private void Bury(string fallen)

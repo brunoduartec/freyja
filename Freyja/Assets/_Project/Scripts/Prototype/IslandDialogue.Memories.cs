@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Freyja.Prototype
@@ -8,8 +9,8 @@ namespace Freyja.Prototype
         /// <summary>Nilo viu quem foi, ou leu na faca de que cozinha ela saiu.</summary>
         internal bool KnowsKiller(int day) => cinematics != null && cinematics.HasPlayed("sabe_" + day) || HasEntry("faca_" + day);
 
-        // A manhã depois do primeiro dia sem cura.
-        private bool MorningAfterKilling => StoryDay == 2 && !Cured(1) && LostYesterday != null;
+        // A manhã depois de um dia sem cura.
+        private bool MorningAfterKilling => StoryDay is 2 or 3 && !Cured(StoryDay - 1) && LostYesterday != null;
 
         private Resident WithMemories(Resident person)
         {
@@ -30,7 +31,7 @@ namespace Freyja.Prototype
             // A pergunta só existe para quem Nilo já sabe que foi: oferecê-la antes entregaria o nome.
             if (MemoryVoices.Blank.TryGetValue(name, out string blank))
             {
-                bool Asked() => MorningAfterKilling && Campaign.Possessed(1) == name && KnowsKiller(1);
+                bool Asked() => MorningAfterKilling && Campaign.Possessed(StoryDay - 1) == name && KnowsKiller(StoryDay - 1);
                 string kin = MemoryVoices.BlankInMourning.TryGetValue(name, out string mourning) ? mourning : null;
                 topics.Add(new Topic(MemoryVoices.AskWhere, blank, when: () => Asked() && (kin == null || Mourning(name) == null)));
                 if (kin != null) topics.Add(new Topic(MemoryVoices.AskWhere, kin, when: () => Asked() && Mourning(name) != null));
@@ -38,9 +39,9 @@ namespace Freyja.Prototype
             if (name == "Vítor Gomes")
                 foreach (var rumor in MemoryVoices.Rumor)
                     topics.Add(new Topic(MemoryVoices.AskRumor, rumor.Value,
-                        when: () => MorningAfterKilling && MemoryVoices.Scapegoat(Campaign.Possessed(1), LostYesterday) == rumor.Key));
+                        when: () => MorningAfterKilling && MemoryVoices.Scapegoat(Campaign.Possessed(StoryDay - 1), LostYesterday) == rumor.Key));
             if (name == "Cecília Moura")
-                topics.Add(new Topic(MemoryVoices.TellCecilia, MemoryVoices.Disbelief, when: () => MorningAfterKilling && KnowsKiller(1)));
+                topics.Add(new Topic(MemoryVoices.TellCecilia, MemoryVoices.Disbelief, when: () => MorningAfterKilling && KnowsKiller(StoryDay - 1)));
             if (topics.Count == 0) return person;
             // Antes dos assuntos de sempre, para não ficar no fim da lista.
             topics.AddRange(person.Topics);
@@ -70,6 +71,8 @@ namespace Freyja.Prototype
         internal static string Scapegoat(string killer, string victim)
         {
             const string nuno = "Nuno Pires", artur = "Artur Marçal";
+            // No segundo dia, quem sabe das coisas antes dos outros.
+            if (Array.IndexOf(Campaign.Suspects, killer) < 0) return "Dalva Seixas";
             if (killer == nuno) return artur;
             if (killer == artur) return nuno;
             return FreshGrief(nuno, victim) ? artur : nuno;
@@ -101,7 +104,8 @@ namespace Freyja.Prototype
             ["Artur Marçal"] = "No cais, contando. … Não. O caderno tá em branco das cinco em diante. Eu não deixo hora em branco, visitante. Quem mexeu no meu caderno?",
             ["Rosa Marçal"] = "Em casa, criatura. Acho. Quando dei por mim, era noite e a janta tava por fazer. Eu nunca deixei janta por fazer.",
             ["Nuno Pires"] = "Em casa, seu Nilo. Está anotado? Não está. Curioso. Eu anoto até quando espirro.",
-            ["Rita Nogueira"] = "No balcão. … O caderno diz que não. Parou às cinco, no meio de uma conta. O caderno não erra. Quer levar alguma coisa ou não, zero compras?"
+            ["Rita Nogueira"] = "No balcão. … O caderno diz que não. Parou às cinco, no meio de uma conta. O caderno não erra. Quer levar alguma coisa ou não, zero compras?",
+            ["Luana Batista"] = "Na escola, arrumando as cadeiras. … Não, isso foi antes. Depois eu tava em casa, com o sapato cheio de terra. Não completa a frase por mim. Eu também não sei o resto."
         };
 
         internal static readonly IReadOnlyDictionary<string, string> BlankInMourning = new Dictionary<string, string>
@@ -114,7 +118,8 @@ namespace Freyja.Prototype
         internal static readonly IReadOnlyDictionary<string, string> Rumor = new Dictionary<string, string>
         {
             ["Nuno Pires"] = "Não vi nada. Mas o Nuno chama gente por número de casa. Gente não é número. … Hm. Pode ser só o Nuno, marinheiro.",
-            ["Artur Marçal"] = "Não vi nada. Mas o Artur risca nome de gente viva. Não gosto. … Hm. Pode ser só mau humor, marinheiro."
+            ["Artur Marçal"] = "Não vi nada. Mas o Artur risca nome de gente viva. Não gosto. … Hm. Pode ser só mau humor, marinheiro.",
+            ["Dalva Seixas"] = "Não vi nada. Mas a Dalva sabe de tudo antes de todo mundo. Como é que sabe? … Hm. Pode ser só a Dalva, marinheiro."
         };
 
         internal const string Disbelief = "O visitante chegou ontem e já sabe. Há gente aqui há quarenta anos que não aponta ninguém sem prova. Não entra na ata. Próximo ponto.";

@@ -24,7 +24,7 @@ namespace Freyja.Prototype.Tests
             var keepers = Campaign.Suspects.Select(name => (1, name)).Append((2, Campaign.Possessed(2))).Append((3, Campaign.Possessed(3))).ToArray();
             CollectionAssert.AreEquivalent(keepers, MemoryVoices.Whole.Keys);
             CollectionAssert.AreEquivalent(keepers, MemoryVoices.Broken.Keys);
-            CollectionAssert.AreEquivalent(Campaign.Suspects, MemoryVoices.Blank.Keys);
+            CollectionAssert.AreEquivalent(Campaign.Suspects.Append(Campaign.Possessed(2)), MemoryVoices.Blank.Keys);
         }
 
         [Test]
@@ -57,6 +57,9 @@ namespace Freyja.Prototype.Tests
                     Assert.That(blamed, Is.Not.EqualTo(killer));
                     Assert.IsTrue(MemoryVoices.Rumor.ContainsKey(blamed));
                 }
+            string later = MemoryVoices.Scapegoat(Campaign.Possessed(2), "Clara Faria");
+            Assert.That(later, Is.Not.EqualTo(Campaign.Possessed(2)));
+            Assert.IsTrue(MemoryVoices.Rumor.ContainsKey(later));
             Assert.That(MemoryVoices.Scapegoat("Rosa Marçal", "Lídia Pires"), Is.EqualTo("Artur Marçal"));
             Assert.That(MemoryVoices.Scapegoat("Nuno Pires", "Marina Costa"), Is.EqualTo("Artur Marçal"));
         }
