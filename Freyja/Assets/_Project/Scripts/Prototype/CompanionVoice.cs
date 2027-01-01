@@ -179,10 +179,11 @@ namespace Freyja.Prototype
             idle = 0f;
             volunteered.Add((hint.Key, idea.Text));
             panels.Dialogue.NameCited(idea.Text);
-            Show(idea.Speaker, idea.Text);
+            var person = panels.Dialogue.Witness(idea);
+            Show(idea.Speaker, idea.Text, null, person?.Where);
             panels.Dialogue.Mark(idea);
             // Breno não só diz quem falta ouvir: vai na frente até a pessoa.
-            if (panels.Dialogue.Witness(idea) is { } witness)
+            if (person is { } witness)
                 scenes.Party.Guide(idea.Speaker, witness.Where, () =>
                 {
                     CompanionHints.Line led = CompanionIdeas.Led(witness.Name);
@@ -221,7 +222,7 @@ namespace Freyja.Prototype
                 return false;
             }
             commented.Add(clue);
-            Say(line.Speaker, line.Text);
+            Say(line.Speaker, line.Text, () => place != null ? place.position : (Vector3?)null);
             return true;
         }
 
@@ -291,7 +292,7 @@ namespace Freyja.Prototype
                     !(CompanionHints.Passed(clue) is CompanionHints.Line line) || Near(line.Speaker) == null) return;
                 commented.Add(clue);
                 lastUnasked = Time.unscaledTime;
-                Show(Near(line.Speaker), line.Text);
+                Show(Near(line.Speaker), line.Text, null, () => place);
             }
         }
 
@@ -315,13 +316,14 @@ namespace Freyja.Prototype
         }
 
         /// <summary>Uma fala solta de Lara ou Breno, na mesma legenda das dicas.</summary>
-        internal void Say(string name, string text)
+        internal void Say(string name, string text, System.Func<Vector3?> spot = null)
         {
             lastUnasked = Time.unscaledTime;
-            Show(name, text);
+            Show(name, text, null, spot);
         }
 
-        private void Show(string name, string text, CompanionHints.Hint source = null)
+        // Quem fala de um lugar, de alguém ou de uma pista aponta para lá.
+        private void Show(string name, string text, CompanionHints.Hint source = null, System.Func<Vector3?> spot = null)
         {
             if (source != null && garden == null) garden = panels.Dialogue.Missions?.Get<LureMission>();
             gardenSpeech = source != null && garden != null && source == garden.GardenHint ? source : null;
@@ -329,6 +331,8 @@ namespace Freyja.Prototype
             speech = text;
             saidAt = Time.unscaledTime;
             seconds = Mathf.Clamp(1.6f + text.Length * .055f, 3f, 6f);
+            spot ??= panels.Dialogue.Spot(text, panels.NoticeAnchor);
+            if (spot != null && scenes.Party != null) scenes.Party.PointOut(name, spot, Mathf.Min(seconds, 4f));
         }
 
         // O lagarto pode erguer a cabeça antes do fim de “vai por trás”.

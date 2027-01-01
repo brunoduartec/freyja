@@ -48,7 +48,9 @@ namespace Freyja.Prototype
             public RainGuard Guard;
             public PointingArm Arm;
             // Mostra alguém por um instante, já fora da saída.
-            public Vector3 Shown;
+            public Func<Vector3?> Shown;
+            // O alvo ficou para trás dele: para, vira e só depois alcança Nilo.
+            public bool Planted;
             public float ShowUntil;
             // Telhado procurado em anéis em volta de RoofFrom, um por passo.
             public bool RoofSought, HasRoof;
@@ -90,7 +92,7 @@ namespace Freyja.Prototype
             public Vector3 Point, Goal;
         }
 
-        private const float GuidePace = 3.6f, FetchPace = 4.4f, LongestGuide = 120f, LongestFetch = 22f, ShowSeconds = 2.6f;
+        private const float GuidePace = 3.6f, FetchPace = 4.4f, LongestGuide = 120f, LongestFetch = 22f, ShowSeconds = 2.6f, PlantedGap = 7f;
         private Errand errand;
 
         /// <summary>Nilo está num lugar em que os três não cabem.</summary>
@@ -154,11 +156,24 @@ namespace Freyja.Prototype
             return Connected(going.Friend.Root.position, going.Goal, out going.Left);
         }
 
+        /// <summary>Aponta para um lugar enquanto fala dele, andando ou parado.</summary>
+        internal void PointOut(string name, Func<Vector3?> spot, float seconds)
+        {
+            Companion friend = Array.Find(companions, other => other.Name == name);
+            if (friend == null || friend.Root == null || !(spot() is Vector3 point)) return;
+            if (friend.Arm == null) friend.Arm = PointingArm.For(friend.Routine);
+            friend.Shown = spot;
+            friend.ShowUntil = Time.time + seconds;
+            friend.Planted = !friend.Lent && Vector3.Angle(friend.Root.forward, CompanionTrail.Flat(point - friend.Root.position)) > PointingArm.Widest - 10f;
+        }
+
         // O que o amigo aponta agora. Aponta, descansa o braço olhando para Nilo e aponta de novo.
         private Vector3? Showing(Companion friend)
         {
             if (scenes.Busy(friend.Name) || panels.Dialogue.Partner != null) return null;
-            if (Time.time < friend.ShowUntil) return friend.Shown;
+            if (Time.time < friend.ShowUntil) return friend.Shown?.Invoke();
+            // À espera de Nilo, mostra para onde vão.
+            if (errand != null && errand.Friend == friend && errand.Waiting && CompanionErrand.Points(errand.Stood)) return errand.Point + Vector3.up * 1.1f;
             return errand != null && errand.Friend == friend && errand.There && CompanionErrand.Points(errand.Stood) ? errand.Point : (Vector3?)null;
         }
 
@@ -200,8 +215,8 @@ namespace Freyja.Prototype
                 // Quem guiou já cumpriu o papel e volta para o lado de Nilo.
                 if (errand.Guiding)
                 {
-                    friend.Shown = errand.Point + Vector3.up * 1.1f;
-                    friend.ShowUntil = Time.time + ShowSeconds;
+                    Vector3 person = errand.Point + Vector3.up * 1.1f;
+                    PointOut(friend.Name, () => person, ShowSeconds);
                     errand = null;
                 }
                 arrived?.Invoke();
@@ -305,12 +320,14 @@ namespace Freyja.Prototype
             }
             foreach (Companion friend in companions)
             {
+                // Lara aponta também enquanto guia até o largo.
+                if (friend.Lent && friend.Arm != null) friend.Arm.Point(Showing(friend));
                 if (!friend.Following || friend.Lent) continue;
                 if (friend.Away) Regroup(friend, nilo);
                 // Chama olhando para Nilo e depois olha para o que achou.
                 Vector3? shown = Showing(friend);
                 Face(friend, shown ?? nilo, shown.HasValue ? 15f : 65f);
-                friend.Arm.Point(friend.Walker.Velocity.sqrMagnitude < .25f ? shown : null);
+                friend.Arm.Point(shown);
             }
 
             if (Time.time < nextStep) return;
@@ -344,6 +361,9 @@ namespace Freyja.Prototype
                 return;
             }
             if (takingCover) { Stop(friend); return; }
+            if (Time.time >= friend.ShowUntil) friend.Planted = false;
+            if (friend.Planted && partner == null && !Waiting && !IslandWeather.Raining &&
+                CompanionTrail.Flat(friend.Root.position - nilo).magnitude < PlantedGap) { Stop(friend); return; }
             if (Run(friend, nilo)) return;
             if (WaitUnderRoof(friend, nilo)) return;
             if (partner != null)

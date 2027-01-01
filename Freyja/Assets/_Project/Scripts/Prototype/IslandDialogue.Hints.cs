@@ -144,6 +144,31 @@ namespace Freyja.Prototype
                 System.Array.Exists(who.Topics, HasNews) ? who.Anchor.position : (Vector3?)null);
         }
 
+        private const float PersonInSight = 30f, AlreadyThere = 4f;
+
+        /// <summary>Para onde apontar enquanto a fala é dita: o primeiro lugar citado ou, sem lugar, alguém citado que esteja à vista.</summary>
+        internal System.Func<Vector3?> Spot(string text, Transform notice)
+        {
+            string place = SpokenPlaces.First(text);
+            if (place != null)
+            {
+                Vector3? spot = place switch
+                {
+                    "Galpão" => notice != null ? notice.position : (Vector3?)null,
+                    "Armazém" => BuildingReveal.Named("Armazém do cais") is { } store ? store.transform.TransformPoint(store.EntryBounds.center) : (Vector3?)null,
+                    _ => System.Array.Find(Landmarks, landmark => landmark.Name == place).Position + Vector3.up * 1.2f
+                };
+                // Quem já está lá não precisa que apontem.
+                if (spot is Vector3 there && CompanionTrail.Flat(there - player.position).magnitude > AlreadyThere) return () => there;
+            }
+            var people = System.Array.FindAll(residents, resident => !IsCompanion(resident) && resident.Anchor != null && resident.Anchor.gameObject.activeInHierarchy &&
+                !IsDeadResident(resident.Name) && (resident.Anchor.position - player.position).sqrMagnitude < PersonInSight * PersonInSight);
+            int who = SpokenPlaces.FirstPerson(text, System.Array.ConvertAll(people, resident => resident.Name));
+            if (who < 0) return null;
+            Transform anchor = people[who].Anchor;
+            return () => anchor != null ? anchor.position + Vector3.up * 1.1f : (Vector3?)null;
+        }
+
         /// <summary>A pista pode ser mostrada por Lara ou Breno.</summary>
         internal bool Shareable(string id) => System.Array.IndexOf(unshared, id) < 0;
 

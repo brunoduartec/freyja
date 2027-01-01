@@ -209,6 +209,9 @@ namespace Freyja.Prototype
             }
         }
 
+        /// <summary>A construção ativa com este nome, ou nulo.</summary>
+        internal static BuildingReveal Named(string name) => ActiveBuildings.Find(building => building != null && building.DisplayName == name);
+
         /// <summary>Construção que contém este ponto, ou null do lado de fora.</summary>
         internal static BuildingReveal At(Vector3 point)
         {
