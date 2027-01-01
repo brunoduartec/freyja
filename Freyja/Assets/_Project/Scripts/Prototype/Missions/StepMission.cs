@@ -42,6 +42,8 @@ namespace Freyja.Prototype.Missions
         private float nextCheck;
 
         internal bool Firm => firm;
+        /// <summary>Falta a cunha, e Nilo já sabe que ela está com Mauro.</summary>
+        internal bool SeekingWedge => asked && !firm && !Dialogue.Has(Wedge) && !Campaign.IsDead("Mauro Neves");
         internal bool Holding => held != null;
         private int Placed => stones.Count(stone => stone.Set);
         internal static bool Fits(Shape stone, int gap) => Gaps[gap].Shape == stone;
@@ -234,6 +236,8 @@ namespace Freyja.Prototype.Missions
 
         private void Follow()
         {
+            // O passo do caderno cita a horta; o mapa precisa saber qual é.
+            if (SeekingWedge) Dialogue.Reveal("Horta");
             Dialogue.SetLead(Lead, Campaign.Day > Prototype.Campaign.LastDay || !Known ? null
                 : !firm ? !Dialogue.Has(Wedge) ? "Buscar a cunha de Ivo com Mauro, na horta, ou na mesa da casa dele."
                     : Placed < Gaps.Length ? "Assentar as três pedras do degrau, ao pé da escadaria." : "Travar o degrau com a cunha."

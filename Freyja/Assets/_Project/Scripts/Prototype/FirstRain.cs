@@ -125,7 +125,7 @@ namespace Freyja.Prototype
             FreyjaAudio.Play("Trovao_Rumor", AudioBus.Ambient, .8f, .08f, 0f, 0f);
             scenes.Party.Rally(warehouse);
             scenes.Shelter.Refuge = warehouse;
-            Ask("Corra para o Armazém do cais.");
+            Ask("Abrigue-se da chuva no Armazém do cais.");
             Enter(Phase.Running);
         }
 

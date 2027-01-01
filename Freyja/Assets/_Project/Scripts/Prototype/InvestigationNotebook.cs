@@ -408,7 +408,8 @@ namespace Freyja.Prototype
             Knows(EntryId.Celina) && (Knows(EntryId.CaioTired) || Knows(EntryId.CaioSentAway)));
         /// <summary>Objetivo passageiro, à frente do da etapa (chuva do começo, spec 245).</summary>
         internal string Errand { get; set; }
-        internal string PierObjective => Errand ?? (FirstMissionStarted ? FirstMission.Objective(MissionStep) : null);
+        internal string PierObjective => Errand ?? (FirstMissionStarted ? FirstMission.Objective(MissionStep,
+            clock != null ? clock.Hour : CoastalDayNight.DayStart, cinematics != null && cinematics.HasPlayed("M02_FolhaRasgada")) : null);
 
         internal const string CelinaQuestion = "O que mudou na conta no dia em que Celina se foi?";
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Freyja.Prototype.Missions;
 using UnityEngine;
 
 namespace Freyja.Prototype
@@ -83,7 +84,10 @@ namespace Freyja.Prototype
         };
 
         private int Destination => PierObjective == null ? -1 :
-            System.Array.FindIndex(Landmarks, landmark => landmark.Name == FirstMission.Place(MissionStep));
+            System.Array.FindIndex(Landmarks, landmark => landmark.Name == (SeekingWedge ? "Horta" : FirstMission.Place(MissionStep)));
+
+        /// <summary>Entre os caminhos abertos depois de Nuno, o jogador escolheu o degrau de Ivo.</summary>
+        private bool SeekingWedge => MissionStep == FirstMission.Step.Luana && Missions?.Get<StepMission>() is { SeekingWedge: true };
 
         /// <summary>Abre o mapa no destino da missão ou, sem destino, no lugar mais perto de Nilo.</summary>
         private void SelectDestination()
