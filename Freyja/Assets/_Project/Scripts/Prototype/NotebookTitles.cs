@@ -122,7 +122,13 @@ namespace Freyja.Prototype
             ["C13"] = "A mala no cais",
             ["C14"] = "O casaco do bebê",
             ["C16"] = "A mesma mesa",
-            ["C17"] = "A mesa no largo"
+            ["C17"] = "A mesa no largo",
+            ["lembranca_1"] = "A mulher da mala",
+            ["lembranca_2"] = "A noite da vasilha",
+            ["lembranca_3"] = "A mesa onde ninguém sentou",
+            ["pesadelo_1"] = "O sonho do cais",
+            ["pesadelo_2"] = "O sonho da prateleira",
+            ["pesadelo_3"] = "O sonho dos pratos"
         };
 
         /// <summary>Um objeto examinado já tem nome próprio e fica com ele.</summary>
