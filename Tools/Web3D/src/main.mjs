@@ -2,12 +2,14 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../vendor/GLTFLoader.js';
 import { Game } from './game.mjs';
-import { FRUIT, HOUSES, LIZARD, PIER, PLACES, colliders, free, ground, height, postings, walkable } from './layout.mjs';
-import { Held, ITEMS, build, fitStone, mend, thingFor } from './hands.mjs';
+import { DOORS, FRUIT, HOUSES, LIZARD, PIER, PLACES, ROOM, colliders, free, ground, height, postings, walkable } from './layout.mjs';
+import { Held, ITEMS, build, fitStone, joinStrips, mend, pullThread, thingFor } from './hands.mjs';
 import { World, flatten, tint } from './world.mjs';
 import { dress } from './drama.mjs';
 import { NAMES, suspectOf } from './suspects.mjs';
 import { WORDS, blanks } from './ilha.mjs';
+import { CAUGHT, HOME, RECALL, SHEET, SPOTS } from './casa.mjs';
+import { interior } from './interior.mjs';
 import { OUTINGS } from './suspects-later.mjs';
 import { Outing } from './outing.mjs';
 import { attack, eve, scream, SPOT } from './scenes.mjs';
@@ -67,13 +69,17 @@ let saved = null, past = {}, remains = null;
 let cut = null;     // cena em andamento
 let hunt = null;    // o tempo entre o grito e o ataque
 let quake = 0;
+let home = null;    // Nilo dentro da casa de Artur e Rosa: { t, warned }
+let room = null;    // o cenário da casa por dentro
+let quiet = 0;      // segundos andando sem achar nada novo
 let outings = [];   // suspeitos que saíram sozinhos agora
 
 const store = {
   read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } },
   write(value) { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* sem armazenamento: joga sem continuar depois */ } },
 };
-const snapshot = () => game && player ? { dia: dayNumber, game: game.save(), past, cast: 5, at: [player.x, player.z], yaw } : saved;
+const snapshot = () => game && player ? { dia: dayNumber, game: game.save(), past, cast: 6, at: where(), yaw } : saved;
+const where = () => home ? [...ROOM.outside] : [player.x, player.z];
 const keep = () => store.write(saved = snapshot());
 
 // O culpado é sorteado, e nunca é o mesmo da última vez que aquele dia foi jogado.
@@ -104,6 +110,8 @@ async function start(number, from = null) {
   remains?.removeFromParent();
   remains = hunt = null;
   outings = [];
+  home = null;
+  quiet = 0;
   for (const r of residents.values()) scene.remove(r.group);
   residents = new Map();
   const posts = postings(data, number);
@@ -141,7 +149,7 @@ function opening() {
   sheet(DAYS[dayNumber], [
     make('p', { textContent: data.introduction }),
     make('p', { textContent: data.scenarios[0].opening }),
-    make('p', { className: 'note', textContent: 'Ande com o polegar esquerdo e gire a câmera arrastando no lado direito. No computador, use WASD ou setas, Shift para ir devagar e E para falar. Perguntar e examinar gastam a luz do dia, e ao pôr do sol alguém mata. Os objetos com losango podem ser pegos e virados na mão. O losango rosa mostra onde há uma pista a seguir. Quando um suspeito sair andando sozinho, siga de longe: isso não gasta luz.' }),
+    make('p', { className: 'note', textContent: 'Ande com o polegar esquerdo e gire a câmera arrastando no lado direito. No computador, use WASD ou setas, Shift para ir devagar e E para falar. Perguntar e examinar gastam a luz do dia, e ao pôr do sol alguém mata. Os objetos com losango podem ser pegos e virados na mão. O losango rosa mostra onde há uma pista a seguir, e tocar no objetivo dá uma dica. Quando um suspeito sair andando sozinho, siga de longe: isso não gasta luz.' }),
   ], make('button', { className: 'main', textContent: 'Começar o dia', onclick: closeSheet }));
 }
 
@@ -172,13 +180,23 @@ function closeHands(then) {
   refresh();
   keep();
   dusk();
+  wrapUp();
 }
-function handsSay(text, ...rest) { $('hands-say').replaceChildren(make('p', { className: 'line', textContent: text }), ...rest); $('hands-say').scrollTop = 0; }
+// O lugar avisa quando já deu o que tinha.
+let finished = null;
+function wrapUp() {
+  const label = finished;
+  finished = null;
+  if (label && mode === 'walk' && $('toast').hidden && !game.left(label) && !game.over) toast('Lara: «Acho que aqui já deu, gênio.»', 3600);
+}
+function handsSay(text, ...rest) { $('hands-say').replaceChildren(make('p', { className: 'line', textContent: text }), ...rest.filter(Boolean)); $('hands-say').scrollTop = 0; }
 const found = clue => make('p', { className: 'clue' }, make('b', { textContent: `Pista: ${clue.title}` }), make('small', { textContent: `Anotado em ${game.page(clue)}` }));
 // Conclui a interação: só agora a ação é gasta e a pista entra no caderno.
 function settleThing(id) {
   const clues = [];
   if (game.begin(id)) while (game.open) clues.push(...(game.next()?.clues ?? []));
+  quiet = 0;
+  if (clues.length) finished = game.interaction(id).point?.label ?? null;
   clues.forEach(noted);
   refresh();
   keep();
@@ -219,6 +237,26 @@ function lookAt(item) {
   hold3d({ kind: ITEMS[item].kind }, ITEMS[item].name);
   handsSay(ITEMS[item].text, make('button', { className: 'main', textContent: 'Guardar', onclick: () => closeHands() }));
 }
+// Gestos da casa: juntar as tiras e puxar o fio. O desenho muda com quem está possuído; o gesto, não.
+function crafting(thing) {
+  const end = () => {
+    sound.play('impacto', .2, 1.6);
+    const text = game.interaction(thing.id).lines.map(l => l.text).join(' '), clues = settleThing(thing.id).map(found), needle = thing.id === 'i-rosa-2';
+    if (needle) { game.take('agulha'); refresh(); keep(); }
+    handsSay(text, ...clues, needle && make('p', { className: 'line', textContent: 'A agulha de rede estava embaixo.' }), make('button', { className: 'main', textContent: needle ? 'Levar a agulha para Rosa' : 'Deixar no cesto', onclick: () => closeHands() }));
+  };
+  if (SPOTS[thing.id].craft === 'fio') {
+    const odd = data.possessed === 'rosa';
+    openHands(thing.title, pullThread(odd, n => {
+      sound.play('impacto', .08, 2.6);
+      handsSay(odd ? ['', 'O fio vem fácil. A malha se abre e se fecha de novo.', 'De novo no mesmo lugar.', 'O fio está gasto aqui. Só aqui.'][n] : ['', 'Uma carreira inteira se solta.', 'Outra. Os nós vão ficando apertados demais.', 'Tem alguma coisa escura no meio da malha.'][n]);
+    }, end));
+    return handsSay('Um fio ficou para fora da rede de Rosa. Puxe para baixo.');
+  }
+  const guilty = data.possessed === 'artur';
+  openHands(thing.title, joinStrips(SHEET[guilty ? 'guilty' : 'clear'], guilty ? -1 : 2, () => sound.play('impacto', .06, 2.8), end));
+  handsSay('Cinco tiras, com a letra de Artur. Arraste cada uma para o lado até a folha fazer sentido.');
+}
 function fitting(thing) {
   openHands(thing.title, fitStone(() => sound.play('impacto', .12, 1.8), () => {
     sound.play('impacto', .5, 1.1);
@@ -250,7 +288,19 @@ function setThings() {
   scene.remove(...[crate, bait?.mesh].filter(Boolean));
   bait = null;
   const byPlace = {}, taken = [];
-  for (const i of data.interactions) if (i.point) (byPlace[i.point.label] ??= []).push(i);
+  if (room) scene.remove(room);
+  room = data.house ? interior() : null;
+  if (room) scene.add(room);
+  for (const i of data.interactions) if (i.point && data.house && SPOTS[i.id]) {
+    const { at: [ax, az], y } = SPOTS[i.id], group = new THREE.Group(), item = build(i.id === 'm-agulha' ? { kind: 'tin' } : thingFor(dayNumber, i.id)), mark = new THREE.Mesh(new THREE.OctahedronGeometry(.1), new THREE.MeshBasicMaterial({ color: '#fff4df' }));
+    item.scale.setScalar(i.id === 'c-ver-relogio' ? .75 : .5);
+    item.rotation.x = ['c-ver-relogio', 'm-agulha'].includes(i.id) ? 0 : -1;
+    mark.position.y = i.id === 'c-ver-relogio' ? .55 : .5;
+    group.add(item, mark);
+    group.position.set(ROOM.x + ax, y, ROOM.z + az);
+    scene.add(group);
+    things.set(i.id, { id: i.id, label: HOME, x: ROOM.x + ax, z: ROOM.z + az, group, mark, inside: true, stay: true });
+  } else if (i.point) (byPlace[i.point.label] ??= []).push(i);
   for (const [label, list] of Object.entries(byPlace)) list.forEach((i, n) => {
     const [px, pz] = PLACES[label], a = n / list.length * Math.PI * 2 + .6, r = list.length > 1 ? 1.7 : 0;
     const [x, z] = freeSpot(px + Math.cos(a) * r, pz + Math.sin(a) * r, taken), group = new THREE.Group(), spec = i.needs === 'laje' ? { kind: 'slab' } : thingFor(dayNumber, i.id);
@@ -289,6 +339,7 @@ function doThing(id) {
   if (!thing) return;
   if (thing.needs) return toast(`Falta um pedaço desta laje. ${game.done.has('i-e08') ? 'Ele ficou na sala comunitária.' : 'As letras param no meio.'}`, 4200);
   if (game.interaction(id).needs === 'laje') return fitting(thing);
+  if (data.house && SPOTS[id]?.craft) return crafting(thing);
   if (thingFor(dayNumber, id)) return inspect(thing);
   openTalk({ type: 'place', id: thing.place });
   speak(id);
@@ -315,9 +366,8 @@ function refresh() {
   $('left').textContent = hunt ? 'corra' : left === 1 ? '1 ação até o grito' : `${left} ações até o grito`;
   $('clock').className = hunt || left <= total * .3 ? 'late' : '';
   const { text, hint } = game.objective();
-  leads = game.leads();
-  const guide = dayNumber === 1 && !game.done.has('d-joaquim') && game.spent < 3;
-  $('goal').textContent = hunt ? `É ${hunt.name}. Os gritos vêm do largo.` : guide ? 'Fale com Joaquim, na saída do cais.' : goalText();
+  leads = game.focus();
+  $('goal').textContent = hunt ? `É ${hunt.name}. Os gritos vêm do largo.` : goalText();
   $('book').classList.toggle('call', game.ready && !game.accused && !hunt);
   $('hint').textContent = hunt ? '' : `${text} ` + (hint ?? leads.map(l => l.text).at(-1) ?? '') + ` A ilha: ${game.ilha.step()}`;
   for (const r of residents.values()) r.stage = game.signs;
@@ -325,7 +375,8 @@ function refresh() {
   $('fresh').hidden = !fresh;
   const open = new Set(game.things().map(t => t.id));
   for (const t of things.values()) {
-    t.group.visible = open.has(t.id);
+    t.group.visible = open.has(t.id) || Boolean(t.stay);
+    t.mark.visible = open.has(t.id);
     t.mark.material.color.set(leads.some(l => l.target.id === t.label) ? '#ff6f8b' : '#fff4df');
   }
   pockets();
@@ -333,6 +384,10 @@ function refresh() {
   if (game.holding) hold();
 }
 function goalText() {
+  const early = game.morning();
+  if (home) return home.warned ? 'Alguém está chegando. A porta fica à esquerda.' : game.left(HOME) ? 'Mexa no que chamar a atenção. Artur pode voltar.' : 'Aqui já deu. A porta fica à esquerda.';
+  if (early) return early.text;
+  if (game.items.has('agulha')) return 'Devolva a agulha a Rosa, na porta da casa dela.';
   const active = outings.filter(o => o.open).map(o => game.person(o.id).name.split(' ')[0]);
   const sure = game.accused && game.person(game.accused.id).name.split(' ')[0], where = LIZARD[data.caterpillar.location];
   if (active.length) return `Siga ${active.join(' ou ')} de longe. Se chegar perto, a pessoa desiste.`;
@@ -366,6 +421,10 @@ function openTalk(target) {
   $('hud').hidden = true;
   $('toast').hidden = true;
   $('who').textContent = target.type === 'character' ? game.person(target.id).name : target.id;
+  if (target.id === 'artur' && game.choices.casa === 'pego') {
+    game.choose('casa', 'lembrou');
+    return $('say').replaceChildren(make('p', { className: 'who', textContent: 'Artur' }), make('p', { className: 'line', textContent: RECALL }), make('button', { className: 'main', textContent: 'Continuar', onclick: topics }));
+  }
   topics();
 }
 function topics() {
@@ -381,6 +440,7 @@ function topics() {
   box.scrollTop = 0;
 }
 function speak(id) {
+  quiet = 0;
   const doing = game.interaction(id).doing;
   if (doing === 'rede' && !game.done.has(id) && mode === 'talk' && !mending.done) { mending.done = true; return mending(id); }
   mending.done = false;
@@ -412,13 +472,16 @@ function noted(clue) {
 function closeTalk() {
   // Sair no meio da fala ainda registra o que faltava ouvir: a ação já foi paga.
   while (game.open) game.next()?.clues.forEach(noted);
+  if (talkTo?.type === 'place') finished = talkTo.id;
   $('talk').hidden = true;
   $('hud').hidden = false;
   talkTo = null;
   mode = 'walk';
+  if (home?.caught) return leaveHouse();
   refresh();
   keep();
   dusk();
+  wrapUp();
 }
 $('leave').onclick = closeTalk;
 
@@ -638,6 +701,11 @@ function deliverTo(person, evidence) {
 // Sinais e cenas da possessão -----------------------------------------------
 // Depois de cada ação: a luz acabou, ou a possessão deu mais um sinal? Devolve true se o dia virou.
 function dusk() {
+  if (home) {
+    if (!game.turned) return false;
+    leaveHouse();
+    return true;
+  }
   if (game.turned) { turnPoint(); return true; }
   const sign = game.sign();
   if (!sign) {
@@ -701,6 +769,70 @@ function caught(o) {
   $('who').textContent = 'De longe, sem ser visto';
   $('say').replaceChildren(make('p', { className: 'who', textContent: clue.source.label }), make('p', { className: 'line', textContent: clue.description }),
     make('p', { className: 'clue' }, make('b', { textContent: `Pista: ${clue.title}` }), make('small', { textContent: `Anotado em ${game.page(clue)}` })), make('button', { className: 'main', textContent: 'Concluir', onclick: closeTalk }));
+}
+// A casa por dentro -------------------------------------------------------------
+function settleParty(x, z, step) {
+  player.place(x, z);
+  trail = [[x, z]];
+  companions.forEach((c, i) => c.place(x + step[i][0], z + step[i][1]));
+  snap = true;
+  near = null;
+}
+function enterHouse() {
+  if (!data.house) return toast('Rosa trancou a porta hoje. Não há nada para ver aqui.');
+  if (!game.done.has('c-convite')) return toast(game.done.has('d-joaquim') ? 'A porta está encostada. Melhor falar com Rosa antes.' : 'A porta está encostada. Breno: «Tem um velho no cais querendo falar com a gente, Nilão.»', 3800);
+  if (game.shut()) return toast('Artur trancou a porta. Volte mais tarde.');
+  if (performance.now() < (enterHouse.wait ?? 0)) return toast('Artur está lá dentro. Espere ele sair.');
+  home = { t: 0, warned: false };
+  settleParty(ROOM.x + ROOM.entry[0], ROOM.z + ROOM.entry[1], [[-.45, -.75], [-.35, 1.1]]);
+  yaw = Math.PI;
+  player.turn(Math.PI / 2);
+  sound.play('impacto', .15, .8);
+  refresh();
+  if (game.left(HOME)) toast('Breno: «A gente fica na porta, Nilão. Olha tudo, mas olha rápido.»', 3600);
+}
+function leaveHouse() {
+  const caught = home.caught, fled = home.warned && !caught, rest = game.left(HOME);
+  if (caught) { const a = residents.get('artur'); a.place(...caught); a.goal = null; }
+  if (fled) { game.choices.artur = 'escapou'; enterHouse.wait = performance.now() + 15000; }
+  home = null;
+  settleParty(...ROOM.outside, [[-.9, .5], [.9, .6]]);
+  yaw = 0;
+  player.turn(0);
+  sound.play('impacto', .15, .8);
+  refresh();
+  keep();
+  if (dusk()) return;
+  if ($('toast').hidden || caught || fled) toast(caught ? 'A chave gira duas vezes. Artur vai se lembrar disso.' : fled ? `Artur entra e não vê vocês. ${rest ? 'Dá para voltar daqui a pouco.' : ''}` : rest ? 'Breno: «Ficou coisa sem olhar lá dentro, Nilão.»' : 'Lara: «Acho que aqui já deu, gênio.»', 4200);
+}
+// O tempo só corre enquanto Nilo anda pela casa. Artur vem uma vez por dia, com aviso.
+const WARN = 16, ARRIVE = 27;
+function haunt(dt) {
+  if (game.choices.artur || hunt || outings.some(o => o.id === 'artur')) return;
+  const before = home.t;
+  home.t += dt;
+  if (home.warned && Math.floor(before / .62) !== Math.floor(home.t / .62)) sound.play('impacto', .05 + (home.t - WARN) * .012, .7);
+  if (!home.warned && home.t > WARN) {
+    home.warned = true;
+    refresh();
+    toast('Breno: «Passos. É o Artur, Nilão! Sai pela porta, agora!»', 5200);
+  }
+  if (home.t < ARRIVE) return;
+  const artur = residents.get('artur');
+  game.choices.artur = 'pegou';
+  game.choose('casa', 'pego');
+  game.choices.volta = game.spent + 2;
+  home.caught = [artur.x, artur.z];
+  artur.place(ROOM.x - ROOM.hw + .5, ROOM.z + 1.05);
+  artur.lookAt(player.x, player.z, 1);
+  sound.play('impacto', .5, .6);
+  talkTo = { type: 'character', id: 'artur' };
+  mode = 'talk';
+  $('talk').hidden = false;
+  $('hud').hidden = $('toast').hidden = true;
+  $('who').textContent = 'Artur Marçal';
+  const line = n => $('say').replaceChildren(make('p', { className: 'who', textContent: 'Artur' }), make('p', { className: 'line', textContent: CAUGHT[n] }), make('button', { className: 'main', textContent: n ? 'Sair' : 'Continuar', onclick: () => n ? closeTalk() : line(1) }));
+  line(0);
 }
 const kit = {
   scene, get eye() { return goalEye; }, get aim() { return goalAim; }, get player() { return player; }, get companions() { return companions; },
@@ -865,7 +997,7 @@ function minimap() {
   const g = $('map').getContext('2d'), k = 96 / MAP.w, at = p => [(p.x - MAP.x) * k, (p.z - MAP.z) * k];
   g.drawImage(mapBase, 0, 0, 96, 77);
   for (const p of spots()) { g.fillStyle = p.lead ? '#ff4f76' : p.place ? '#fff4df' : '#232547'; const [x, y] = at(p), s = p.lead ? 5 : 3; g.fillRect(x - s / 2, y - s / 2, s, s); }
-  const [x, y] = at(player);
+  const [px, pz] = where(), [x, y] = at({ x: px, z: pz });
   g.save(); g.translate(x, Math.min(74, y)); g.rotate(-player.yaw); g.fillStyle = '#ffdf6b'; g.strokeStyle = '#232547';
   g.beginPath(); g.moveTo(0, 6); g.lineTo(4, -4); g.lineTo(-4, -4); g.closePath(); g.fill(); g.stroke(); g.restore();
 }
@@ -889,7 +1021,7 @@ function bigMap() {
     box.append(s);
   };
   spots().filter(p => p.lead).forEach(p => label(p, 'lead'));
-  label({ name: 'Nilo', x: player.x, z: player.z }, 'you');
+  label({ name: 'Nilo', x: where()[0], z: where()[1] }, 'you');
   const rest = spots().filter(p => !p.lead).map(p => p.name).join(', ');
   book('mapa', [box, make('h3', { textContent: 'Para seguir' }), ...leads.map(l => make('p', { className: 'note', textContent: l.text })), make('h3', { textContent: 'Também na ilha' }), make('p', { className: 'note', textContent: `${rest}.` })]);
 }
@@ -918,7 +1050,7 @@ view.addEventListener('pointermove', e => {
     const dx = e.clientX - stick.x, dy = e.clientY - stick.y, d = Math.hypot(dx, dy), k = Math.min(1, d / 48) / (d || 1);
     stick.dx = dx * k; stick.dy = dy * k;
     $('stick').firstElementChild.style.transform = `translate(${stick.dx * 42}px,${stick.dy * 42}px)`;
-  } else if (e.pointerId === look.id) {
+  } else if (e.pointerId === look.id && !home) {
     yaw -= (e.clientX - look.x) * .0075;
     pitch = Math.min(.95, Math.max(.06, pitch + (e.clientY - look.y) * .005));
     look.x = e.clientX; look.y = e.clientY;
@@ -969,6 +1101,14 @@ function findNear() {
     else if (game.items.has('laranja') && !bait && Math.hypot(player.x - lizard.x, player.z - lizard.z) < 13) best = { type: 'bait', d: .8, text: 'Pôr a laranja no chão' };
   }
   if (best?.type === 'lizard') return best;
+  if (home) {
+    const open = new Set(game.things().map(t => t.id));
+    for (const t of things.values()) if (t.inside && open.has(t.id)) offer({ type: 'thing', id: t.id }, t.x, t.z, 1.5, game.interaction(t.id).title);
+    if (!best || home.warned) offer({ type: 'exit' }, ROOM.x - ROOM.hw, ROOM.z + 1.05, 1.5, 'Sair da casa');
+    return best;
+  }
+  offer({ type: 'enter' }, ...ROOM.door, 1.7, 'Entrar na casa de Rosa');
+  for (const d of DOORS) offer({ type: 'door', id: d.i }, d.x, d.z, 1.3, 'Bater à porta');
   if (!game.items.has('laranja') && !game.holding) offer({ type: 'fruit' }, crate.position.x, crate.position.z, 2, 'Pegar uma laranja');
   for (const [id, r] of residents) if (r.group.visible) offer({ type: 'character', id }, r.x, r.z, 2.6, `Falar com ${game.person(id).name.split(' ')[0]}`);
   for (const t of things.values()) if (t.group.visible) offer({ type: 'thing', id: t.id }, t.x, t.z, 1.9, game.interaction(t.id).title);
@@ -977,6 +1117,9 @@ function findNear() {
 function act() {
   if (!near) return;
   if (near.type === 'thing') return doThing(near.id);
+  if (near.type === 'enter') return enterHouse();
+  if (near.type === 'exit') return leaveHouse();
+  if (near.type === 'door') return toast(['Trancada. Depois do grito, ninguém abre para visita.', 'Ninguém atende. Hoje não há o que ver aqui.', 'Uma tranca corre do lado de dentro. Aqui não vão abrir.'][near.id % 3]);
   if (near.type === 'bait') return layBait();
   if (near.type === 'fruit') { game.take('laranja'); toast('Laranja no bolso. Rita vai anotar.'); refresh(); keep(); return; }
   if (near.type !== 'lizard') return openTalk(near);
@@ -1039,6 +1182,11 @@ function film(dt) {
     portrait(r, Math.atan2(player.x - r.x, player.z - r.z) + .3, .72);
     player.body.visible = false;
     companions.forEach(c => { c.body.visible = false; });
+  } else if (home) {
+    // De cima e de frente, como uma casa de bonecas. A câmera acompanha Nilo sem passar das paredes.
+    const tall = camera.aspect < 1, reach = tall ? 3.2 : 1.6;
+    goalAim.set(ROOM.x + Math.max(-reach, Math.min(reach, player.x - ROOM.x)), .5, ROOM.z + (tall ? .1 : -.3));
+    goalEye.copy(goalAim).add(dir.set(0, tall ? 7.6 : 6.4, tall ? 7.4 : 6.6));
   } else {
     const slope = talkTo ? .45 : pitch;
     dir.set(-Math.sin(yaw) * Math.cos(slope), Math.sin(slope), -Math.cos(yaw) * Math.cos(slope));
@@ -1108,7 +1256,7 @@ function frame(now) {
       speed = move.d * 4.9;
       const done = player.step(Math.sin(heading) * speed * dt, Math.cos(heading) * speed * dt);
       player.face(heading, dt);
-      if (dragged <= 0) yaw -= move.x * dt * 1.35;
+      if (dragged <= 0 && !home) yaw -= move.x * dt * 1.35;
       if (done < speed * dt * .2) speed *= .3;
       const last = trail.at(-1);
       if (Math.hypot(player.x - last[0], player.z - last[1]) > .25) { trail.push([player.x, player.z]); if (trail.length > 60) trail.shift(); }
@@ -1116,6 +1264,8 @@ function frame(now) {
     dragged -= dt;
     if (game.lizardOut() && lizard.update(dt, player, speed, bait?.at)) toast(bait ? 'O lagarto se assustou. Afaste-se da laranja e volte devagar.' : 'O lagarto foge de mãos vazias. Talvez uma fruta ajude.');
     if (outings.length && !hunt) followOutings(dt);
+    if (home) haunt(dt);
+    else if (!hunt && (quiet += dt) > 75) { quiet = 0; const text = game.remind(); if (text && $('toast').hidden) toast(text, 5200); }
     if (ticks % 6 === 0 && mode === 'walk') {
       near = findNear();
       $('act').hidden = !near;
@@ -1128,8 +1278,9 @@ function frame(now) {
   else if (game) {
     player.speed = speed;
     player.animate(dt);
-    companions.forEach(c => c.update(dt, player, trail));
+    companions.forEach(c => { if (home) { c.speed = 0; c.lookAt(player.x, player.z, dt * .5); c.animate(dt); } else c.update(dt, player, trail); });
     for (const [id, r] of residents) {
+      if (home?.caught && id === 'artur') { r.speed = 0; r.animate(dt); continue; }
       const talking = talkTo?.id === id;
       if (r.fallen) continue;
       // Quem saiu sozinho segue o próprio caminho e espera enquanto há conversa ou caderno aberto.
@@ -1156,6 +1307,7 @@ function frame(now) {
   const moment = cut ? cut.moment : !game ? .25 : stage === 'night' ? 1.12 : hunt ? 1.02 : game.spent / data.clock.actions;
   world.update(still.matches ? 0 : dt, moment, mode === 'title' ? { x: 0, z: 2 } : player);
   if (still.matches) world.shown = moment;
+  if (home) { scene.background.set('#1c1d3a'); scene.fog.color.copy(scene.background); }
   extras.forEach(a => a.animate(dt));
   film(dt);
   names();
@@ -1179,7 +1331,7 @@ function menu() {
 async function boot(state) {
   saved = state?.dia ? state : store.read();
   past = saved?.past ?? {};
-  if (saved && saved.cast !== 5) saved = null; // partida de antes do os objetos na mão
+  if (saved && saved.cast !== 6) saved = null; // partida de antes da casa por dentro
   await load([...SCENERY, 'nilo', 'lara', 'breno', 'lagarto', 'galo', 'gato', 'marinheiro']);
   samples = { idle: sampleClip(cache.get('nilo'), /idle/i, 12), walk: sampleClip(cache.get('nilo'), /walk/i, 14) };
   world = new World(scene, name => cache.get(name).scene);
@@ -1212,7 +1364,7 @@ const mute = () => { $('sound').textContent = sound.enabled() ? 'Som' : 'Sem som
 $('sound').onclick = () => { sound.toggle(); mute(); };
 mute();
 // Acesso para o teste automático.
-window.freyja = { get game() { return game; }, get player() { return player; }, get residents() { return residents; }, get lizard() { return lizard; }, get mode() { return mode; }, get cut() { return cut; }, get hunt() { return hunt; }, get outings() { return outings; }, dusk, get places() { return places; }, get things() { return things; }, get held() { return held; }, get bait() { return bait; }, info: renderer.info, set yaw(v) { yaw = v; } };
+window.freyja = { get game() { return game; }, get player() { return player; }, get residents() { return residents; }, get lizard() { return lizard; }, get mode() { return mode; }, get cut() { return cut; }, get hunt() { return hunt; }, get outings() { return outings; }, dusk, get places() { return places; }, get things() { return things; }, get held() { return held; }, get bait() { return bait; }, get home() { return home; }, enterHouse, leaveHouse, get near() { return near; }, info: renderer.info, set yaw(v) { yaw = v; } };
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => snapshot() ?? {});
 if (hot?.ready) hot.ready(state => boot(state).catch(fail));

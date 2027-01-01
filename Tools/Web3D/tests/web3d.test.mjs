@@ -17,6 +17,7 @@ const { dress } = await import(join(site, 'src/drama.mjs'));
 const { OUTINGS } = await import(join(site, 'src/suspects-later.mjs'));
 const { Outing, NOTICE } = await import(join(site, 'src/outing.mjs'));
 const { Island, QUESTIONS, WORDS, blanks } = await import(join(site, 'src/ilha.mjs'));
+const { HOME, SPOTS } = await import(join(site, 'src/casa.mjs'));
 const L = await import(join(site, 'src/layout.mjs'));
 const raw = await Promise.all([1, 2, 3].map(async n => JSON.parse(await readFile(join(site, `data/case-dia${n}.json`), 'utf8'))));
 const cases = [...POOL.map((_, seed) => dress(raw[0], 1, {}, seed)), ...[2, 3].flatMap(n => POOLS[n].map((_, seed) => dress(raw[n - 1], n, {}, seed)))];
@@ -112,7 +113,7 @@ cases.forEach((data, index) => {
 
   test(`dia ${tag}: perguntar por que a vila não age é de graça`, () => {
     const game = new Game(data, { seed: 7 });
-    const free = data.interactions.filter(i => i.free && !i.condition.markers);
+    const free = data.interactions.filter(i => i.free && !i.condition.markers && !i.condition.allEvidence?.length);
     assert.ok(free.length > 1);
     for (const i of free) { assert.ok(game.begin(i.id)); while (game.next()); }
     assert.equal(game.spent, 0);
@@ -365,4 +366,40 @@ test('o lagarto foge de mãos vazias e vem comer quando há fruta e distância',
   assert.ok(liz.eating);
   assert.equal(liz.update(.05, { x: bait[0] + 1, z: bait[1] }, 1.5, bait), false, 'devagar, dá para chegar');
   assert.ok(L.walkable(...L.free(...L.FRUIT, .5)));
+});
+
+test('casa de Rosa: ela abre a porta, os objetos se alcançam a pé e a folha muda com o culpado', () => {
+  const ids = Object.keys(SPOTS);
+  for (const data of cases.slice(0, 4)) {
+    for (const id of ids) assert.ok(data.interactions.some(i => i.id === id), `${data.possessed}: ${id}`);
+    const game = new Game(data, { seed: 7 }), play = id => { assert.ok(game.begin(id), `${data.possessed}: ${id}`); while (game.next()); };
+    assert.equal(game.focus().length, 1);
+    play('d-joaquim');
+    assert.equal(game.focus()[0].target.id, 'rosa');
+    play('c-convite');
+    assert.equal(game.focus()[0].target.id, HOME);
+    game.choices.volta = game.spent + 2;
+    assert.ok(game.focus().length && game.focus().every(l => l.target.id !== HOME));
+    delete game.choices.volta;
+    for (const id of ids) play(id);
+    assert.equal(game.left(HOME), 0);
+    assert.ok(game.focus().length <= 3);
+    play('c-osso');
+    assert.ok(game.clues().some(e => e.id === 'm-presente'));
+    const title = id => data.evidence.find(e => e.id === id).title;
+    assert.equal(title('e11') === 'O nome em todas as linhas', data.possessed === 'artur');
+    assert.equal(data.evidence.some(e => e.title === 'A rede que não avança'), data.possessed === 'rosa');
+  }
+  for (const data of cases.slice(4)) assert.equal(data.house, undefined);
+  const seen = new Set(['-10,2']), queue = [[-10, 2]], at = ([i, j]) => [L.ROOM.x + i / 2, L.ROOM.z + j / 2];
+  while (queue.length) {
+    const [i, j] = queue.pop();
+    for (const next of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) {
+      const [x, z] = at(next);
+      if (seen.has(String(next)) || !L.indoors(x, z) || !L.walkable(x, z)) continue;
+      seen.add(String(next)); queue.push(next);
+    }
+  }
+  assert.ok(seen.size < 2000);
+  for (const [id, { at: [x, z] }] of Object.entries(SPOTS)) assert.ok([...seen].some(k => { const [i, j] = k.split(',').map(Number); return Math.hypot(i / 2 - x, j / 2 - z) < 1.5; }), id);
 });

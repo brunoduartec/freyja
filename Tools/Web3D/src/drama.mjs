@@ -3,6 +3,7 @@
 import { MORNING, NAMES, POOLS, cast, suspectOf } from './suspects.mjs';
 import { MORNING3 } from './suspects-later.mjs';
 import { dressIsland } from './ilha.mjs';
+import { dressHouse } from './casa.mjs';
 const say = (speaker, text, effects) => ({ speaker, text, ...(effects && { effects }) });
 const first = c => c.name.split(' ')[0];
 
@@ -116,6 +117,7 @@ export function dress(original, day, past = {}, seed = 0, joaquim = JOAQUIM_ID) 
     data.scenarios[0].opening += ` Joaquim deixou um recado no cais: «Ouvi três portas antes de clarear. ${doors[0]}, ${doors[1]} e ${doors[2]}. É um deles.»`;
   }
   dressIsland(data, day, joaquim);
+  if (day === 1) dressHouse(data);
   // Rosa lembra do que foi feito com a rede de Celina, salvo se ontem era ela.
   if (day === 2 && past.choices?.rede && past[1]?.who !== 'rosa') {
     const left = past.choices.rede === 'deixou';

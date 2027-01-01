@@ -81,7 +81,7 @@ export class Game {
       knownEvidence: state.knownEvidence,
       // Olhar de perto e perguntar pela vila não são pistas a seguir: contam como já feitos.
       askedInteractions: [...this.done, ...data.interactions.filter(i => /^d-(perto|vila)/.test(i.id)).map(i => i.id)],
-      examinedInteractions: [...this.done],
+      examinedInteractions: [...this.done, ...data.interactions.filter(i => /^c-ver/.test(i.id)).map(i => i.id)],
       reachedHypotheses: data.hypotheses
         .filter(h => h.alternatives.some(alt => alt.evidenceIds.every(id => state.knownEvidence.includes(id))))
         .map(h => h.id),
@@ -99,6 +99,33 @@ export class Game {
       this.log = logEvent(this.log, 'lead', { leadId: lead.id, state: 'shown' });
     }
     return leads;
+  }
+
+  // A manhã do Dia 1 tem um lugar de cada vez: Joaquim, Rosa e a casa dela. Quem já saiu investigando por conta própria não fica preso.
+  morning() {
+    if (!this.data.house || this.spent > 5) return null;
+    const did = id => this.done.has(id);
+    if (!did('d-joaquim')) return this.spent < 3 ? { lead: 'L00', text: 'Fale com Joaquim, na saída do cais.' } : null;
+    if (!did('c-convite')) return { lead: 'L-casa', text: 'Rosa perdeu alguma coisa. Ela está na porta de casa, a leste do largo.' };
+    if (!this.shut() && !did('i-e11') && !did('i-rosa-2')) return { lead: 'L-casa-2', text: 'Entre na casa de Rosa e procure a agulha de rede.' };
+    return null;
+  }
+  // Artur trancou a casa: por duas ações, nada aponta para ela.
+  shut() { return this.spent < (this.choices.volta ?? 0); }
+  // O que vale seguir agora: um lugar de manhã, até três no meio do dia, nenhum quando só falta o lagarto.
+  focus() {
+    const all = this.leads(), first = this.morning();
+    if (first) return all.filter(l => l.id === first.lead);
+    if (this.accused && this.lizardOut()) return [];
+    return all.filter(l => (l.id !== 'L-casa-2' || this.done.has('c-convite')) && !(this.shut() && l.target.id === this.data.house)).slice(-3);
+  }
+  // Coisas que ainda contam algo num lugar. As que só mostram quem mora ali não entram na conta.
+  left(label) { return this.things().filter(t => t.place === label && !/^c-ver/.test(t.id)).length; }
+  // Quem roda sem achar nada ouve Lara ou Breno. Mostra o lugar, nunca o culpado.
+  remind() {
+    const lead = this.focus().at(-1);
+    if (!lead) return null;
+    return lead.target.type === 'place' ? `Breno: «E se a gente olhar ali, Nilão? ${lead.target.id}. Tá marcado no mapa.»` : `Lara: «Vale ouvir ${this.first(lead.target.id)}, gênio. Está no mapa.»`;
   }
 
   objective() {

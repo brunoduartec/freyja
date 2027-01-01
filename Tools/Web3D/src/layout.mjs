@@ -30,6 +30,17 @@ export const colliders = [
   { x: 0, z: 0, r: 2.1, h: .9 }, { x: 26.5, z: -10.5, r: 1.5, h: 1 },
 ];
 
+// A casa de Artur e Rosa por dentro fica longe da ilha, no mesmo mundo. Medidas em metros a partir do centro.
+export const ROOM = { x: 300, z: 0, hw: 5.6, hd: 3, wall: 1.5, door: [17, 2.5], outside: [17, 3.7], entry: [-4.6, 1.05] };
+const FURNITURE = [[-4.1, -2.6, 1.7, .4], [-2.5, .35, .95, .6], [-.3, -2.45, .8, .3], [4.6, -1.9, .78, 1.05], [4.6, .75, .6, .36], [2.7, -2.55, .6, .35], [3.6, 2.35, .98, .45], [ROOM.wall, -1.85, .08, 1.15]];
+export const indoors = x => x > 200;
+const roomFor = (x, z, radius) => {
+  const a = x - ROOM.x, b = z - ROOM.z, r = Math.min(radius, .24);
+  return Math.abs(a) < ROOM.hw - r && Math.abs(b) < ROOM.hd - r && !FURNITURE.some(([fx, fz, hw, hd]) => Math.abs(a - fx) < hw + r && Math.abs(b - fz) < hd + r);
+};
+// Portas das outras moradias: trancadas, com uma frase. Ficam de fora galpão, sala, escola, venda e a casa que abre.
+export const DOORS = HOUSES.map(([m, x, z, q, s], i) => ({ i, x: x + [0, 1, 0, -1][q] * (FOOT[m][1] * s / 2 + .5), z: z + [1, 0, -1, 0][q] * (FOOT[m][1] * s / 2 + .5) })).filter(d => ![0, 1, 2, 3, 11].includes(d.i));
+
 const smooth = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 export function height(x, z) {
   const angle = Math.atan2(z / 35, x / 45);
@@ -42,7 +53,7 @@ export function height(x, z) {
   return h;
 }
 export const onPier = (x, z) => x > PIER.x0 && x < PIER.x1 && z > PIER.z0 && z < PIER.z1;
-export const ground = (x, z) => onPier(x, z) ? Math.max(PIER.y, height(x, z)) : height(x, z);
+export const ground = (x, z) => indoors(x) ? 0 : onPier(x, z) ? Math.max(PIER.y, height(x, z)) : height(x, z);
 
 export function hits(x, z, radius = .35) {
   return colliders.find(c => c.r
@@ -50,6 +61,7 @@ export function hits(x, z, radius = .35) {
     : Math.abs(x - c.x) < c.hw + radius && Math.abs(z - c.z) < c.hd + radius);
 }
 export function walkable(x, z, radius = .35) {
+  if (indoors(x)) return roomFor(x, z, radius);
   const h = ground(x, z);
   return h > .3 && h < 5.2 && !hits(x, z, radius);
 }
