@@ -1,5 +1,6 @@
 using Freyja.Prototype.Missions;
 using Freyja.NpcScheduling.Unity;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Freyja.Prototype
@@ -62,8 +63,79 @@ namespace Freyja.Prototype
             AskJoaquim = Knows(EntryId.VillageBelief) && !Knows(EntryId.LizardCalms),
             LizardUnexplained = CaughtLizard && !Knows(EntryId.LizardCalms),
             Lead = LatestSharedLead.Text,
+            Ideas = Ideas(hour),
             Own = Missions != null ? Missions.HintFor(LatestSharedLead.Id) : null
         };
+
+        private const float ThinkSeconds = 2f;
+        private readonly HashSet<string> compared = new();
+        private CompanionHints.Line[] ideas = System.Array.Empty<CompanionHints.Line>();
+        private float nextThought;
+        private Vector3Int thoughtAt;
+
+        /// <summary>O último registro combina com outro que Nilo já tinha: Lara repara logo depois da conversa.</summary>
+        internal CompanionHints.Line? FreshLink { get; private set; }
+
+        /// <summary>Deduções do momento. Refeitas a cada descoberta ou a cada dois segundos, porque as pessoas andam.</summary>
+        internal CompanionHints.Line[] Ideas(float hour)
+        {
+            var now = new Vector3Int(notebook.Count, StoryDay, compared.Count);
+            if (now == thoughtAt && Time.unscaledTime < nextThought) return ideas;
+            thoughtAt = now;
+            nextThought = Time.unscaledTime + ThinkSeconds;
+            FreshLink = null;
+            ideas = System.Array.Empty<CompanionHints.Line>();
+            // Na isca, diante da mina e perto da dupla do continente, só interessa o que está acontecendo ali.
+            if (StoryDay > Campaign.LastDay || Cured(StoryDay) || Missions?.Get<LureMission>()?.GardenHint != null ||
+                Missions?.Get<MineMission>()?.MouthHint != null || cinematics != null && cinematics.PatrolWithin(player.position, 24f)) return ideas;
+
+            var thoughts = new List<CompanionHints.Line>();
+            string today = $"Dia {StoryDay} ";
+            int from = notebook.FindIndex(entry => entry.Time.StartsWith(today, System.StringComparison.Ordinal));
+            if (from >= 0)
+            {
+                var links = CompanionIdeas.Links(notebook.ConvertAll(entry => entry.Id), from, compared);
+                if (links.Count > 0)
+                {
+                    thoughts.Add(CompanionIdeas.Compare(TitleOf(links[0].Old), TitleOf(links[0].New)));
+                    if (links[0].New == notebook[notebook.Count - 1].Id) FreshLink = thoughts[0];
+                }
+            }
+            if (NearestWitness() is { } witness)
+                thoughts.Add(CompanionIdeas.Unheard(witness.Name,
+                    BuildingReveal.At(witness.Anchor.position)?.DisplayName ?? FindNearestLandmark(witness.Anchor.position).Name));
+            if ((thoughts.Count > 0 || LatestSharedLead.Text != null) && CompanionIdeas.Sun(hour) is { } sun) thoughts.Add(sun);
+            return ideas = thoughts.ToArray();
+        }
+
+        private string TitleOf(string id) => notebook.Find(entry => entry.Id == id).Title;
+
+        // Registros que servem para comparar ou para sustentar uma entrega, de qualquer pessoa.
+        private static readonly HashSet<string> telling = new(System.Linq.Enumerable.Concat(Confrontations.Records, Campaign.Signs));
+
+        /// <summary>Quem está mais perto e já teria o que contar, se Nilo perguntasse agora.</summary>
+        private Resident NearestWitness()
+        {
+            Resident nearest = null;
+            float closest = float.PositiveInfinity;
+            foreach (Resident resident in residents)
+            {
+                if (resident.Anchor == null || !resident.Anchor.gameObject.activeInHierarchy || IsCompanion(resident) || IsDeadResident(resident.Name)) continue;
+                // À ilhota só se vai pela mina, e as dicas de Joaquim já cuidam disso.
+                if (resident.Name == "Joaquim Neves" && !visitedPlaces.Contains(Islet)) continue;
+                float distance = (resident.Anchor.position - player.position).sqrMagnitude;
+                if (distance >= closest || !System.Array.Exists(resident.Topics, HasNews)) continue;
+                nearest = resident;
+                closest = distance;
+            }
+            return nearest;
+        }
+
+        private bool HasNews(Topic topic)
+        {
+            string record = topic.Record ?? (topic.Entry != EntryId.None ? topic.Entry.ToString() : null);
+            return record != null && !topic.Familiar && telling.Contains(record) && !HasEntry(record) && !askedTopics.Contains(topic) && IsAvailable(topic);
+        }
 
         private (string Id, string Text) LatestSharedLead
         {

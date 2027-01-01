@@ -18,6 +18,8 @@ namespace Freyja.Prototype
         internal const float EarshotDistance = 15f;
         /// <summary>Intervalo mínimo entre duas falas que ninguém pediu.</summary>
         internal const float SpacingSeconds = 60f;
+        /// <summary>Depois de uma conversa, o tempo de Lara ligar o que acabou de ouvir.</summary>
+        private const float LinkSeconds = 8f;
         private const float FirstSeconds = 40f, DirectionSeconds = 120f;
         // Uma pista passa a contar de perto e fica para trás quando Nilo se afasta.
         private const float PassingDistance = 4f, LeavingDistance = 7f, SameFloor = 2.5f;
@@ -36,7 +38,9 @@ namespace Freyja.Prototype
         // Falas espontâneas já feitas neste passo desde o último avanço: as observações e, por fim, a direção.
         private int turn;
         private readonly HashSet<(string Step, string Text)> volunteered = new();
-        private bool heard;
+        // Ligações que Lara já comentou sem ninguém pedir.
+        private readonly HashSet<string> linked = new();
+        private bool heard, directed;
         private float idle, lastUnasked = float.NegativeInfinity, nextCheck, lastCheck;
         private string lastText, lastKey;
         private string speaker, speech;
@@ -112,6 +116,7 @@ namespace Freyja.Prototype
             idle = 0f;
             turn = 0;
             heard &= !changed;
+            directed &= !changed;
         }
 
         // A pedido
@@ -120,6 +125,8 @@ namespace Freyja.Prototype
         {
             if (hint == null) return;
             Asked = true;
+            // Quem já sabe aonde ir e pergunta de novo ouve o que mais a dupla deduziu.
+            if (directed && !hint.Quiet && Think()) return;
             bool direct = heard || hint.DirectionFirst;
             CompanionHints.Line line = direct ? hint.Direction : Remark(0);
             if (Near(line.Speaker) == null)
@@ -136,6 +143,7 @@ namespace Freyja.Prototype
                 if (hint.DirectionFirst || Near(CompanionHints.Lara) != null || Near(CompanionHints.Breno) != null)
                 {
                     idle = 0f;
+                    directed = true;
                     Show("Próximo passo", hint.Direction.Text, hint);
                     return;
                 }
@@ -145,7 +153,30 @@ namespace Freyja.Prototype
             // Quem já ouviu aonde ir não precisa que insistam.
             if (!hint.DirectionFirst) turn = heard ? hint.Remarks.Length + 1 : Mathf.Max(turn, 1);
             idle = 0f;
+            directed |= direct;
             Tell(line);
+        }
+
+        /// <summary>A próxima dedução ainda não dita neste passo. Ditas todas, a vez volta à direção.</summary>
+        private bool Think()
+        {
+            CompanionHints.Line[] ideas = panels.Dialogue.Ideas(clock.Hour);
+            foreach (CompanionHints.Line idea in ideas)
+            {
+                if (volunteered.Contains((hint.Key, idea.Text)) || Near(idea.Speaker) == null) continue;
+                Suggest(idea);
+                return true;
+            }
+            foreach (CompanionHints.Line idea in ideas) volunteered.Remove((hint.Key, idea.Text));
+            return false;
+        }
+
+        private void Suggest(CompanionHints.Line idea)
+        {
+            idle = 0f;
+            volunteered.Add((hint.Key, idea.Text));
+            panels.Dialogue.NameCited(idea.Text);
+            Show(idea.Speaker, idea.Text);
         }
 
         // Longe dos dois, Nilo só tem o que já ouviu.
@@ -161,9 +192,27 @@ namespace Freyja.Prototype
         private void Volunteer()
         {
             int remarks = hint.Remarks.Length;
-            if (hint.Quiet || turn > remarks) return;
+            if (hint.Quiet || Time.unscaledTime - lastUnasked < SpacingSeconds) return;
+            if (idle >= LinkSeconds && panels.Dialogue.FreshLink is { } link && Near(link.Speaker) != null && linked.Add(link.Text))
+            {
+                lastUnasked = Time.unscaledTime;
+                Suggest(link);
+                return;
+            }
+            if (turn > remarks)
+            {
+                if (idle < DirectionSeconds) return;
+                foreach (CompanionHints.Line idea in panels.Dialogue.Ideas(clock.Hour))
+                {
+                    if (volunteered.Contains((hint.Key, idea.Text)) || Near(idea.Speaker) == null) continue;
+                    lastUnasked = Time.unscaledTime;
+                    Suggest(idea);
+                    return;
+                }
+                return;
+            }
             float wait = turn == 0 ? FirstSeconds : turn < remarks ? SpacingSeconds : DirectionSeconds;
-            if (idle < wait || Time.unscaledTime - lastUnasked < SpacingSeconds) return;
+            if (idle < wait) return;
             CompanionHints.Line line = turn < remarks ? Remark(turn) : hint.Direction;
             if (Near(line.Speaker) == null || volunteered.Contains((hint.Key, line.Text)))
             {

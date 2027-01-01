@@ -107,7 +107,8 @@ namespace Freyja.Prototype
         public List<string> Collected = new();
 
         public bool LaraGuided, HintAsked;
-        public List<string> Commented = new();
+        // Compared: pares do caderno que o jogador já pôs lado a lado.
+        public List<string> Commented = new(), Compared = new();
 
         /// <summary>Missões, polícia e outros estados pequenos, pelo <see cref="SavedPage"/>.</summary>
         public List<string> Facts = new();
