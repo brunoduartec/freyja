@@ -68,6 +68,9 @@ namespace Freyja.Environment
             return block;
         }
 
+        // Superleve mantém o solo pintado e suprime só as instâncias decorativas.
+        internal bool DrawGroundCover => mode != RenderMode.Off && QualitySettings.GetQualityLevel() != 0;
+
         private void LateUpdate()
         {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -78,7 +81,7 @@ namespace Freyja.Environment
             SubmittedInstances = 0;
             SubmittedBatches = 0;
 
-            if (mode == RenderMode.Off || !gameplayCamera || !gameplayCamera.isActiveAndEnabled ||
+            if (!DrawGroundCover || !gameplayCamera || !gameplayCamera.isActiveAndEnabled ||
                 !layout || !grassMaterial || !grassMaterial.enableInstancing ||
                 submissions.Length == 0 || !SystemInfo.supportsInstancing)
                 return;

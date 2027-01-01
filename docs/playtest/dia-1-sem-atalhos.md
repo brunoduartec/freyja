@@ -65,3 +65,11 @@ Essas sugestões não alteraram falas, ritmo ou dificuldade. A corda foi recuper
 Encontrei a Ruína dos mineiros, recolhi o pé de cabra e [examinei a bancada](dia-1/43-bancada.png). A bancada informou que alguém levou o chapéu do prego marcado “planta”. Na entrada da mina, [soltei as tábuas com E](dia-1/44-tabuas.png). O jogo confirmou a abertura e deixou Lara e Breno do lado de fora. Entrei e [caminhei pela galeria escura](dia-1/45-mina.png). Um pilar encobriu Nilo em alguns pontos.
 
 Junto aos carrinhos, a interação com uma alavanca informou que Nilo não a puxaria sem uma planta. A interrupção do acesso aos controles deixou a sessão avançar sozinha até o fim do terceiro dia. Esse trecho não foi jogado nem validado. Permanecem sem teste o chapéu e a planta, acender a luz, encontrar Joaquim e os dois desfechos pedidos para o Dia 1.
+
+## Opção gráfica Superleve
+
+A opção em Configurações → Qualidade renderiza a cena com metade da largura e altura, mantém a interface na resolução da tela, desliga sombras e reflexos automáticos e deixa de desenhar grama e flores decorativas. Os níveis anteriores continuam disponíveis. A aparência é intencionalmente simplificada para teste funcional.
+
+Na cópia isolada, `SamplingTest.Compare` passou no Unity 6000.3.25f1. Conferiu a resolução da câmera e a retirada da vegetação em Superleve, a renderização e a volta às qualidades Baixa, Média e Alta. [Captura da ilha em Superleve](dia-1/46-superleve.png). A cópia de teste era anterior à branch atual.
+
+Na branch atual, o Editor compilou e abriu o jogo. Escolhi Superleve pelo menu, conferi o título, as legendas na abertura e o comando de movimento no hotel. A partida ficou pausada no hotel. A mina, os documentos e as demais cenas ainda precisam ser conferidos com essa qualidade. Não há medição de desempenho.

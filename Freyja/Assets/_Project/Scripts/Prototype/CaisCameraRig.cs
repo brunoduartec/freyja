@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Freyja.Prototype
 {
@@ -364,8 +365,80 @@ namespace Freyja.Prototype
             ResetView(yaw);
         }
 
+        private RenderTexture sampledScene;
+        private Camera presenter;
+        private CommandBuffer upscale;
+        private Camera sampledCamera;
+
+        // No Built-in a câmera principal desenha a cena, incluindo as cinematics e os contornos.
+        // A segunda câmera só amplia o resultado antes que o OnGUI desenhe texto e menus.
+        private void UpdateSampling()
+        {
+            Camera view = ViewCamera;
+            if (QualitySettings.GetQualityLevel() != 0 || !view || !view.isActiveAndEnabled ||
+                (view.targetTexture && view.targetTexture != sampledScene))
+            {
+                ReleaseSampling();
+                return;
+            }
+            int width = Mathf.Max(1, Screen.width / 2);
+            int height = Mathf.Max(1, Screen.height / 2);
+            if (sampledScene && sampledCamera == view && sampledScene.width == width && sampledScene.height == height)
+                return;
+
+            ReleaseSampling();
+            sampledScene = new RenderTexture(width, height, 24)
+            {
+                name = "Ilha em meia resolução",
+                hideFlags = HideFlags.HideAndDontSave,
+                filterMode = FilterMode.Point
+            };
+            if (!sampledScene.Create())
+            {
+                ReleaseSampling();
+                return;
+            }
+
+            sampledCamera = view;
+            var screen = new GameObject("Ampliação da ilha") { hideFlags = HideFlags.HideAndDontSave };
+            screen.transform.SetParent(transform, false);
+            presenter = screen.AddComponent<Camera>();
+            presenter.cullingMask = 0;
+            presenter.clearFlags = CameraClearFlags.Nothing;
+            presenter.depth = view.depth + 1f;
+            presenter.targetDisplay = view.targetDisplay;
+            presenter.allowHDR = presenter.allowMSAA = presenter.useOcclusionCulling = false;
+            upscale = new CommandBuffer { name = "Freyja • ampliar cena" };
+            upscale.Blit(sampledScene, BuiltinRenderTextureType.CameraTarget);
+            presenter.AddCommandBuffer(CameraEvent.AfterEverything, upscale);
+            view.targetTexture = sampledScene;
+        }
+
+        private void ReleaseSampling()
+        {
+            if (sampledCamera && sampledCamera.targetTexture == sampledScene)
+                sampledCamera.targetTexture = null;
+            sampledCamera = null;
+            if (presenter)
+            {
+                presenter.enabled = false;
+                presenter.RemoveCommandBuffer(CameraEvent.AfterEverything, upscale);
+                Destroy(presenter.gameObject);
+                presenter = null;
+            }
+            upscale?.Release();
+            upscale = null;
+            if (sampledScene)
+            {
+                sampledScene.Release();
+                Destroy(sampledScene);
+                sampledScene = null;
+            }
+        }
+
         private void LateUpdate()
         {
+            UpdateSampling();
             Tick(Time.deltaTime);
             UpdateWindow(Time.deltaTime);
             houses ??= new ClosedHouses(ViewCamera);
@@ -375,6 +448,7 @@ namespace Freyja.Prototype
 
         private void OnDisable()
         {
+            ReleaseSampling();
             window?.Dispose();
             window = null;
             silhouette?.Dispose();
