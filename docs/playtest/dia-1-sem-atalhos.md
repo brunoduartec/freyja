@@ -79,3 +79,11 @@ Na branch atual, o Editor compilou e abriu o jogo. Escolhi Superleve pelo menu, 
 Em Play Mode, percorri o corredor do hotel com WASD, embarquei com E e acompanhei a chegada. O resgate de Breno funcionou com a ajuda de Lara e os comandos de puxar, soltar e esperar a onda. As instruções permaneceram legíveis e Breno chegou ao cais.
 
 Ao tentar ir ao Galpão, o controle da área de trabalho expirou. As tentativas posteriores de reconexão também expiraram, inclusive depois de parar a captura. O Editor continuou em execução sem que eu conseguisse observar ou pausar a partida. A investigação, a mina e os dois desfechos continuam pendentes nesta tentativa. Nenhum trecho ocorrido durante a perda de controle foi considerado testado.
+
+### Partida reiniciada em Superleve
+
+Recomecei pelo menu e acompanhei a abertura sem pular. No resgate, usei as instruções de ajuda e corda exibidas na tela. Artur contou 32 e depois 33. Li o aviso de Ivo, conversei com Nuno e Caio e encontrei Ivo perto da escadaria. Ele explicou o conserto e indicou procurar Mauro na horta para obter uma cunha. Encaixei as pedras circular, quadrada e triangular nos respectivos vãos. Examinei também a marmita, que estava cheia e com o nó ainda fechado.
+
+Encontrei a entrada da mina no mapa e vi as tábuas bloqueando a passagem. O comando para examiná-las apareceu, mas não observei resposta às tentativas nesta partida. Não obtive o pé de cabra nem entrei na mina nesta tentativa. O caderno indicava buscar a cunha com Mauro e perguntar a Luana sobre a marmita. A horta ainda não tinha nome no mapa, e não consegui encontrar Mauro. Cheguei ao salão indicado, mas não conversei com Luana antes do anoitecer.
+
+Ao fim do dia, o jogo anunciou a morte de Raul Marçal. Vi Lara e Breno deitados na cabine do barco e Nilo permanecer no cais. A fala de Breno ainda usa a palavra “bote”. Esta partida chegou ao fim do Dia 1 sem uma entrega ou cura. Não identifiquei o possuído. A tentativa não valida os dois desfechos solicitados, a planta, a luz da mina ou o encontro com Joaquim. Não foram feitas novas capturas para esta tentativa.
