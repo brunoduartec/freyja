@@ -96,6 +96,9 @@ namespace Freyja.Prototype.Missions
             : Dialogue.Has(Rod) ? "Pescar na ponta do píer com a vara emprestada."
             : missing ? "Pedir uma vara a Vítor ou André, no cais, ou buscar na casa dos Gomes." : null);
 
+        /// <summary>O bilhete da garrafa já chegou a quem pesca.</summary>
+        internal bool Told => Shown;
+
         private bool Shown => Dialogue.HasEntry(ItemReactions.RecordOf(Bottle, Father)) || Dialogue.HasEntry(ItemReactions.RecordOf(Bottle, Son));
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null

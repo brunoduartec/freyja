@@ -43,6 +43,7 @@ namespace Freyja.Prototype
         private float time, lastTalk;
         private int calls;
         private bool invited, repeated;
+        internal bool Ongoing => phase != Phase.Over;
         internal bool Calling => phase == Phase.Running && (calls == 0 || calls == 1 && scenes.Voice.Spoken != null);
 
         internal void Init(CinematicDirector director, IslandInterfacePanels owner, CoastalDayNight current)

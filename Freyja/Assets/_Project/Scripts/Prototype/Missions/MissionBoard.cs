@@ -60,6 +60,7 @@ namespace Freyja.Prototype.Missions
             Open<Lighthouse>();
             Open<ChurchBell>();
             Open<IslandTouches>();
+            Open<CompanionTasks>();
             Open<IslandNight>();
         }
 

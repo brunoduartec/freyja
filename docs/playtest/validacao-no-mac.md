@@ -128,4 +128,17 @@ Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
 10. **Lembranças:** curar e conversar de novo; sem cura, perguntar do sono no dia seguinte.
 11. Rodar o roteiro automático com e sem cura, até a última página.
 
+## 14. Tarefas de Lara e Breno (01/01)
+
+Spec 257, tudo por código. Atalhos no F3: “257: propor agora” e “257: terminar a tarefa”. A proposta só sai depois da primeira chuva e, no Dia 1, depois de Luana.
+
+1. **Propor e responder:** um dos dois propõe na legenda e aponta. Conversar com quem propôs: a saudação repete a proposta, com mandar e “Agora não”. Conversar com o outro: “Vai você”.
+2. **Ir e trabalhar:** quem foi anda até o lugar, para ao lado da pessoa e olha para ela, sem entrar em móvel. Passar por perto: uma fala, uma vez. O outro continua com Nilo.
+3. **Voltar:** cerca de uma hora do jogo (90 s) depois, chega, conta e aponta. O caderno ganha o próximo passo. Nada entra nos registros antes de Nilo perguntar ou mexer.
+4. **Achados:** gorro e garrafa no cais, folha no salão, tábua na horta e régua no salão. Ver se aparecem no chão, à vista e ao alcance, e se o gorro parece um gorro.
+5. **Ouvido:** mandar Lara ouvir no largo. A frase aparece em Hipóteses, e não nos registros.
+6. **Confiança:** na ficha da pessoa, “Casa … : desconfia / conversa / confia”. Sobe com a ajuda e cai com a entrega errada.
+7. **Salvar com alguém fora** e continuar; deixar anoitecer com alguém fora; chuva, cena e polícia durante a tarefa. A pessoa sempre volta.
+8. **Dias 2 e 3:** ver se um discorda do outro e se os chamados rareiam depois de três ignorados.
+
 *Depois do passo 7, atualizar `tasks.md` da 245, da 252 e da 253 e `NOTES.md`.*

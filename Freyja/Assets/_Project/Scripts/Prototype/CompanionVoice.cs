@@ -56,6 +56,22 @@ namespace Freyja.Prototype
         internal bool Available => scenes != null && scenes.AtNight || hint != null && !hint.Quiet &&
             (Near(CompanionHints.Lara) != null || Near(CompanionHints.Breno) != null);
 
+        /// <summary>Faz este tempo que ninguém fala sem ser chamado, e a legenda está livre.</summary>
+        internal bool Rested(float seconds) => Spoken == null && Exploring && Time.unscaledTime - lastUnasked >= seconds;
+
+        private CompanionTasks Tasks => panels.Dialogue.Missions?.Get<CompanionTasks>();
+        // A pista para a qual um dos dois chamou, até Nilo ler ou o amigo desistir.
+        private string called;
+
+        private bool Read(string clue) => clue == CompanionHints.Notice ? panels.Dialogue.NoticeRead : panels.Dialogue.HasEntry(clue);
+
+        private void Answered()
+        {
+            if (called == null || !Read(called) && scenes.Party.OnErrand) return;
+            Tasks?.Called(Read(called));
+            called = null;
+        }
+
         /// <summary>A fala na tela, ou nulo.</summary>
         internal string Spoken => speech != null && Time.unscaledTime - saidAt <= seconds ? speaker + ": " + speech : null;
 
@@ -102,6 +118,7 @@ namespace Freyja.Prototype
             Refresh();
             if (hint == null) return;
             WatchClues();
+            Answered();
             if (!panels.Dialogue.ReadyForCinematic) return;
             idle += elapsed;
             if (!FetchClue(elapsed)) Volunteer();
@@ -200,7 +217,7 @@ namespace Freyja.Prototype
         // Nilo está perto de uma pista e não repara nela: um dos dois vai até lá e chama. Uma vez por pista.
         private bool FetchClue(float elapsed)
         {
-            if (hint.Quiet || scenes.Party == null || scenes.Party.OnErrand || Time.unscaledTime - lastUnasked < FetchRest || Spoken != null ||
+            if (hint.Quiet || scenes.Party == null || scenes.Party.OnErrand || Time.unscaledTime - lastUnasked < CompanionMind.Rest(FetchRest, Tasks != null ? Tasks.Ignored : 0) || Spoken != null ||
                 scenes.PatrolWithin(panels.Player.position, 24f)) return false;
             if (!panels.Dialogue.NoticeRead && panels.NoticeAnchor is { } notice && notice != null &&
                 Fetch(CompanionHints.Notice, notice, () => !panels.Dialogue.NoticeRead, elapsed)) return true;
@@ -228,6 +245,7 @@ namespace Freyja.Prototype
                 return false;
             }
             commented.Add(clue);
+            called = clue;
             Say(line.Speaker, line.Text, () => place != null ? place.position : (Vector3?)null);
             return true;
         }
@@ -293,6 +311,7 @@ namespace Freyja.Prototype
             if (distance <= PassingDistance && Mathf.Abs(offset.y) <= SameFloor) approached.Add(clue);
             else if (distance >= LeavingDistance && approached.Remove(clue))
             {
+                Tasks?.PassedBy();
                 // Se não é hora de falar, fica para a próxima vez que ele passar.
                 if (Time.unscaledTime - lastUnasked < SpacingSeconds || Spoken != null ||
                     !(CompanionHints.Passed(clue) is CompanionHints.Line line) || Near(line.Speaker) == null) return;

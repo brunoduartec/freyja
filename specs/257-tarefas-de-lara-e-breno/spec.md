@@ -1,6 +1,6 @@
 # 257 · Lara e Breno pensam e têm tarefas
 
-*01/01/2027 · Aprovada pelo Bruno em 01/01. A etapa 1 só começa depois do teste do PR 30 no Unity 6. Pedido: “Eu quero que Lara e Breno sejam inteligentes. Podemos usar alguma técnica de IA? Faz sentido eles terem algumas missões? Tipo procurar alguma pista ou fazer alguma tarefa para ganhar confiança das pessoas?” Abre o que a [244](../244-companheiros-do-nilo/spec.md) deixou de fora: missões próprias dos dois.*
+*01/01/2027 · Aprovada pelo Bruno em 01/01. As três etapas foram feitas de uma vez a pedido dele (16h28: “Implemente e implante tudo no unity e mande pra main”), sem Unity 6 nem Play Mode. Pedido: “Eu quero que Lara e Breno sejam inteligentes. Podemos usar alguma técnica de IA? Faz sentido eles terem algumas missões? Tipo procurar alguma pista ou fazer alguma tarefa para ganhar confiança das pessoas?” Abre o que a [244](../244-companheiros-do-nilo/spec.md) deixou de fora: missões próprias dos dois.*
 
 Hoje os dois reagem a regras fixas. Com esta spec, cada um escolhe o que fazer, explica por quê e, com o aceite de Nilo, sai para fazer. O jogador passa a dividir o dia com dois amigos, e não só a ouvi-los.
 
@@ -44,10 +44,14 @@ Três estados por casa, em palavras, na página de rostos: **desconfia**, **conv
 - Nenhuma tarefa escreve prova no caderno sozinha.
 - Salvar com alguém fora e continuar: a pessoa termina e volta.
 
-## Antes de começar
+## Como ficou
 
-O andar e o apontar do PR 30 ainda não foram vistos no Unity 6, e as tarefas dependem deles.
+- `CompanionMind` dá as notas, `CompanionTasks` cuida do dia, `CompanionTaskList` guarda as 12 tarefas (seis no Dia 1, três em cada um dos outros) e `CompanionParty` leva e traz quem sai. As falas estão em [falas.md](falas.md).
+- **Como responder:** quem propõe fala na legenda. Nilo responde na conversa com ele: mandar, “Agora não” ou mandar o outro.
+- **Ouvido de segunda mão** vai para a página de hipóteses, e nunca para os registros.
+- **Confiança por casa**, e não por sobrenome: há duas casas Marçal e três Faria. Casa que confia abre a porta sem conversa antes.
+- **Divergência:** possuídos, Rosa e Nuno dizem a mesma coisa sem o jeito de sempre, como em todas as outras falas deles (250). Com o jeito, a resposta os inocentaria.
 
-## Por decidir
+## Falta ver no Unity 6
 
-As perguntas novas de Rosa e Nuno e todas as falas vão para leitura do Bruno antes da etapa 1.
+Roteiro no [passo 14 da validação](../../docs/playtest/validacao-no-mac.md).
