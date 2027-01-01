@@ -406,5 +406,12 @@ namespace Freyja.Prototype.Tests
         public void WhoeverLeadsWaitsForNiloAndGivesUpWhenHeLeaves(bool guiding, bool arrived, float left, float gap, bool waiting,
             float stood, string expected) =>
             Assert.That(CompanionErrand.Decide(guiding, arrived, left, .5f, gap, waiting, stood).ToString(), Is.EqualTo(expected));
+
+        [TestCase(.5f, false)]
+        [TestCase(2f, true)]
+        [TestCase(5.5f, false)]
+        [TestCase(8f, true)]
+        public void WhoFoundTheCluePointsAndRestsTheArm(float stood, bool points) =>
+            Assert.That(CompanionErrand.Points(stood), Is.EqualTo(points));
     }
 }

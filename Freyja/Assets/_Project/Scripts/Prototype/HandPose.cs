@@ -47,16 +47,28 @@ namespace Freyja.Prototype
             wrist.rotation = turned;
         }
 
-        /// <summary>Dobra os quatro dedos em direção à palma, em graus somados à pose do clipe.</summary>
-        public static void Curl(Animator animator, bool left, float knuckle, float joints)
+        /// <summary>Dobra os quatro dedos em direção à palma, em graus somados à pose do clipe. Apontando, o indicador fica esticado.</summary>
+        public static void Curl(Animator animator, bool left, float knuckle, float joints, bool pointing = false)
         {
             Vector3 axis = Frame(animator, left,
                 animator.GetBoneTransform(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand)) * Vector3.right;
             HumanBodyBones first = left ? HumanBodyBones.LeftIndexProximal : HumanBodyBones.RightIndexProximal;
-            for (int joint = 0; joint < 12; joint++)
+            for (int joint = pointing ? 3 : 0; joint < 12; joint++)
             {
                 Transform finger = animator.GetBoneTransform(first + joint);
                 if (finger != null) finger.rotation = Quaternion.AngleAxis(joint % 3 == 0 ? knuckle : joints, axis) * finger.rotation;
+            }
+        }
+
+        /// <summary>Estica o indicador na direção dada: nos clipes ele descansa dobrado, uns 25 graus fora da mira.</summary>
+        public static void Index(Animator animator, bool left, Vector3 way, float weight)
+        {
+            HumanBodyBones first = left ? HumanBodyBones.LeftIndexProximal : HumanBodyBones.RightIndexProximal;
+            for (int joint = 0; joint < 2; joint++)
+            {
+                Transform bone = animator.GetBoneTransform(first + joint), next = animator.GetBoneTransform(first + joint + 1);
+                if (bone == null || next == null) return;
+                bone.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(next.position - bone.position, way), weight) * bone.rotation;
             }
         }
 

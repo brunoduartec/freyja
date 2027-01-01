@@ -46,6 +46,10 @@ namespace Freyja.Prototype
             public Vector3 Post, Refuge, Room;
             public Transform RoomFor;
             public RainGuard Guard;
+            public PointingArm Arm;
+            // Mostra alguém por um instante, já fora da saída.
+            public Vector3 Shown;
+            public float ShowUntil;
             // Telhado procurado em anéis em volta de RoofFrom, um por passo.
             public bool RoofSought, HasRoof;
             public Vector3 RoofFrom, Roof;
@@ -86,7 +90,7 @@ namespace Freyja.Prototype
             public Vector3 Point, Goal;
         }
 
-        private const float GuidePace = 3.6f, FetchPace = 4.4f, LongestGuide = 120f, LongestFetch = 22f;
+        private const float GuidePace = 3.6f, FetchPace = 4.4f, LongestGuide = 120f, LongestFetch = 22f, ShowSeconds = 2.6f;
         private Errand errand;
 
         /// <summary>Nilo está num lugar em que os três não cabem.</summary>
@@ -144,10 +148,18 @@ namespace Freyja.Prototype
             // Para do lado da pista, e não em cima dela, para Nilo caber.
             Vector3 aside = CompanionTrail.Flat(going.Friend.Root.position - point);
             if (going.There) return true;
-            Vector3 beside = point + (aside.sqrMagnitude > .01f ? aside.normalized : Vector3.forward) * .9f;
+            Vector3 beside = point + (aside.sqrMagnitude > .01f ? aside.normalized : Vector3.forward) * 1.2f;
             if (going.Left == float.PositiveInfinity &&
                 (!Ground(beside, .6f, out going.Goal) && !Ground(point, 1.4f, out going.Goal) || Mathf.Abs(going.Goal.y - point.y) > 1.8f)) return false;
             return Connected(going.Friend.Root.position, going.Goal, out going.Left);
+        }
+
+        // O que o amigo aponta agora. Aponta, descansa o braço olhando para Nilo e aponta de novo.
+        private Vector3? Showing(Companion friend)
+        {
+            if (scenes.Busy(friend.Name) || panels.Dialogue.Partner != null) return null;
+            if (Time.time < friend.ShowUntil) return friend.Shown;
+            return errand != null && errand.Friend == friend && errand.There && CompanionErrand.Points(errand.Stood) ? errand.Point : (Vector3?)null;
         }
 
         private bool Run(Companion friend, Vector3 nilo)
@@ -186,7 +198,12 @@ namespace Freyja.Prototype
                 errand.Stood = 0f;
                 Action arrived = errand.Arrived;
                 // Quem guiou já cumpriu o papel e volta para o lado de Nilo.
-                if (errand.Guiding) errand = null;
+                if (errand.Guiding)
+                {
+                    friend.Shown = errand.Point + Vector3.up * 1.1f;
+                    friend.ShowUntil = Time.time + ShowSeconds;
+                    errand = null;
+                }
                 arrived?.Invoke();
             }
             return true;
@@ -249,7 +266,11 @@ namespace Freyja.Prototype
             if (scenes.Staged || scenes.Campaign.Police.Sleeping)
             {
                 errand = null;
-                foreach (Companion friend in companions) Stop(friend);
+                foreach (Companion friend in companions)
+                {
+                    Stop(friend);
+                    if (friend.Arm != null) friend.Arm.Point(null);
+                }
                 cut = started;
                 return;
             }
@@ -287,8 +308,9 @@ namespace Freyja.Prototype
                 if (!friend.Following || friend.Lent) continue;
                 if (friend.Away) Regroup(friend, nilo);
                 // Chama olhando para Nilo e depois olha para o que achou.
-                bool showing = errand != null && errand.Friend == friend && errand.There && errand.Stood > 1.5f;
-                Face(friend, showing ? errand.Point : nilo, showing ? 15f : 65f);
+                Vector3? shown = Showing(friend);
+                Face(friend, shown ?? nilo, shown.HasValue ? 15f : 65f);
+                friend.Arm.Point(friend.Walker.Velocity.sqrMagnitude < .25f ? shown : null);
             }
 
             if (Time.time < nextStep) return;
@@ -378,6 +400,7 @@ namespace Freyja.Prototype
                 friend.Motion = friend.Routine.GetComponent<NpcAnimationDriver>();
                 friend.Body = friend.Routine.GetComponent<Collider>();
                 friend.Guard = RainGuard.For(friend.Routine);
+                friend.Arm = PointingArm.For(friend.Routine);
             }
             if (!friend.Held && friend.Routine.Suspended) return false;
             if (friend.Walker == null || !friend.Routine.isActiveAndEnabled || !friend.Routine.IsReady ||
@@ -401,6 +424,8 @@ namespace Freyja.Prototype
             if (!friend.Held && friend.Routine.Suspended) return;
             friend.Held = friend.RoofSought = friend.HasRoof = false;
             if (friend.Guard != null) friend.Guard.Raised = false;
+            if (friend.Arm != null) friend.Arm.Point(null);
+            friend.ShowUntil = 0f;
             Pass(friend, false);
             if (friend.Walker != null) friend.Walker.EndFollowing();
             friend.Routine.EndSuspension();

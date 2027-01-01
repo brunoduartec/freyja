@@ -62,7 +62,7 @@ Nos dias 2 e 3, essas falas vêm antes da leitura do caderno. Calam-se na isca, 
 
 - **Mostrar uma pista.** Nilo fica 6 s a menos de 14 m de uma pista que não leu, no mesmo ambiente: um dos dois vai até ela, chama e espera ao lado, olhando para ela. Uma vez por pista. L “Ô, gênio. Tem um aviso aqui. Vem ler.” · L “Gênio, tem uma folha no chão aqui. Vem antes que ela voe.” · B “Nilão, vem ver isto. Ficou um rastro no canteiro.” · B “Nilão, chega aqui. Largaram uma marmita nas pedras.” · Outras: B “Nilão, vem cá. Isto aqui você ainda não olhou.”
 - **Levar até alguém.** Depois de “Falta ouvir…”, Breno anda na frente, espera quando Nilo fica 7 m para trás e desiste se ele for para outro lado. Ao chegar: B “Pronto, Nilão. Dalva é contigo. Eu fico quietinho.”
-- Um sai de cada vez. A saída acaba com conversa, cena, chuva, fuga da polícia ou casa apertada. Não há gesto de apontar: quem acha se vira para a pista.
+- Um sai de cada vez. A saída acaba com conversa, cena, chuva, fuga da polícia ou casa apertada. Quem acha uma pista vira para ela e aponta com o indicador por 4 s, descansa o braço e repete; Breno aponta a pessoa ao chegar (`PointingArm`). O braço mira o alvo de verdade: nenhum clipe do projeto aponta.
 
 ## Sem dica escrita
 

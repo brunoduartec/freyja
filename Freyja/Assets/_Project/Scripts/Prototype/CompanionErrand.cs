@@ -14,6 +14,9 @@ namespace Freyja.Prototype
         internal const float Lost = 18f;
         internal const float WaitSeconds = 14f, ThereSeconds = 20f;
 
+        /// <summary>Chama olhando para Nilo, aponta por um tempo, descansa o braço e repete.</summary>
+        internal static bool Points(float stood) => stood > 1.2f && (stood - 1.2f) % 6.5f < 4f;
+
         /// <param name="guiding">Vai na frente, à vista de Nilo; falso, vai direto.</param>
         /// <param name="left">Quanto falta andar.</param>
         /// <param name="gap">Distância até Nilo.</param>
