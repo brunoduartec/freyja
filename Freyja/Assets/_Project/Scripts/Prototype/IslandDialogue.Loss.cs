@@ -16,9 +16,9 @@ namespace Freyja.Prototype
             "Raul Marçal" => ("a Nina", "Nina perdeu o pai. Ver como ela está, perto da escadaria do largo."),
             "Lídia Pires" => ("a Bia", "Bia perdeu a mãe. Ver como ela está, no salão comunitário."),
             "Marina Costa" => ("a Inês", "Inês perdeu Marina. Ver como ela está. Ela faz visitas a domicílio."),
-            "Teresa Faria" => ("a Clara", "Clara perdeu a mãe. Ver como ela está."),
-            "Clara Faria" => ("a Teresa", "Teresa perdeu a filha. Ver como ela está."),
-            "Joana Nogueira" => ("o Bento", "Bento perdeu Joana. Ver como ele está."),
+            "Teresa Faria" => ("a Clara", "Clara perdeu a mãe. Ver como ela está. Depois das 11h, ela fica no largo."),
+            "Clara Faria" => ("a Teresa", "Teresa perdeu a filha. Ver como ela está, no salão comunitário."),
+            "Joana Nogueira" => ("o Bento", "Bento perdeu Joana. Ver como ele está, na venda."),
             _ => null
         };
 
@@ -41,7 +41,7 @@ namespace Freyja.Prototype
             if (NurseOnVisit is not { } nurse) return;
             string where = NurseLocation(nurse);
             if (where == null) return;
-            string next = where == "Casa dos Costa" ? "Passar em casa, a leste do largo."
+            string next = where == "Casa dos Costa" ? "Passar em casa, acima da casa dos Batista."
                 : HouseAccess.IsPrivate(where) ? "Bater à porta da " + where + "."
                 : "Procurá-la por aqui · " + where;
             leads[leads.FindIndex(lead => lead.Scene == LossLead)] = (LossLead, "Inês perdeu Marina. Ver como ela está. " + next);

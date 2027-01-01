@@ -326,7 +326,8 @@ namespace Freyja.Prototype
             lizardFirst = Lizard != null && Lizard.InReach(player.position) && (alone || nearbyUse != null ||
                 LizardCost(Lizard.Position) <= LizardCost(nearby.Anchor.position));
             nearbySpot = FindMissionSpot(alone);
-            if (pendingNotebookNotice)
+            // O aviso que já está na tela termina primeiro.
+            if (pendingNotebookNotice && Time.unscaledTime >= explorationNoticeUntil)
             {
                 pendingNotebookNotice = false;
                 ShowExplorationNotice("Registrado no caderno");
@@ -624,6 +625,7 @@ namespace Freyja.Prototype
             RememberReply(speaker.Name, topic.FollowUp);
             topic.Then?.Invoke();
             foreach (string place in MentionedPlaces(topic.Entry)) NamePlace(place);
+            if (!observation) NameCited(answer);
             if (topic.Scene != null) CloseLead(topic.Scene);
             if (topic.Entry == EntryId.IvoDeparture || record == "M01_Tira") CloseLead("TiraAzul");
             if (topic.Clue != null) CloseLead(topic.Clue);

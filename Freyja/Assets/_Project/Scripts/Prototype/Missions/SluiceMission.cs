@@ -135,14 +135,16 @@ namespace Freyja.Prototype.Missions
             if (!Today) return;
             string next = Campaign.CuredToday || Keeper.Held ? null
                 : Wet >= 0 ? "O lagarto está no canteiro molhado."
-                : searched && !Dialogue.Has(Crank) ? "As comportas pedem uma manivela. Procurar na bancada do galpão do cais."
-                : Dialogue.HasEntry(Dry) && !KnowsEarth && !searched ? "Perguntar a Duda, Nina ou Osvaldo de onde vem o barro claro."
-                : Dialogue.HasEntry(Dry) || searched ? "Nas comportas da horta, juntar a água em um ramal só. O lagarto procura terra úmida." : null;
+                : searched && !Dialogue.Has(Crank) ? "As comportas pedem uma manivela. Procurar na bancada do Armazém do cais."
+                : Dialogue.HasEntry(Dry) && !KnowsEarth && !searched ? "Perguntar de onde vem o barro claro: a Osvaldo, na cisterna, a Nina, na oficina perto da escadaria, ou a Duda."
+                : Dialogue.HasEntry(Dry) || searched ? "Na horta das casas altas, juntar a água das comportas em um ramal só. O lagarto procura terra úmida." : null;
             Dialogue.SetLead(Lead, next);
         }
 
         internal override CompanionHints.Hint HintFor(string lead) => lead != Lead ? null
-            : searched && !Dialogue.Has(Crank) ? CompanionHints.Make("M07-manivela", CompanionHints.Says("Breno", "A bancada do galpão do cais deve ter manivela. Tem de tudo lá, menos lanche."))
+            : searched && !Dialogue.Has(Crank) ? CompanionHints.Make("M07-manivela", CompanionHints.Says("Breno", "A bancada do Armazém do cais deve ter manivela. Tem de tudo lá, menos lanche."))
+            // Com outro passo no caderno, Lara lê esse passo em vez de falar das comportas.
+            : Wet >= 0 || !searched && !KnowsEarth ? null
             : CompanionHints.Make("M07-comportas", CompanionHints.Says("Lara", "Olha a corrente. Mexeu numa, a vizinha vai junto. Que nem fofoca."),
                 CompanionHints.Says("Breno", "É pouca água. Se dividir, não chega em lugar nenhum. Que nem pão, Nilão."),
                 CompanionHints.Says("Lara", "De manhã os dois esperam o barco no píer. A horta fica livre."));
@@ -286,7 +288,7 @@ namespace Freyja.Prototype.Missions
             }
             if (!active) return;
             if (!searched && !Dialogue.HasEntry(Dry) && !Dialogue.HasLead(Lead) && Near(Clay, 6f))
-                Dialogue.SetLead(Lead, "A horta secou. Ver de onde vem o barro claro no chão.");
+                Dialogue.SetLead(Lead, "A horta das casas altas, a leste do salão, secou. Ver de onde vem o barro claro no chão.");
             int wet = Wet;
             if (wet >= 0 && at != wet) Come(wet);
             else if (wet < 0 && at >= 0 && !turning) Hide();

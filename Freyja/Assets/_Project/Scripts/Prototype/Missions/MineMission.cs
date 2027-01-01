@@ -141,8 +141,8 @@ namespace Freyja.Prototype.Missions
         {
             bool dated = Dialogue.HasEntry(Date), read = Dialogue.HasEntry(Register), earth = earthTaken;
             string next = earth && heardMaura ? Campaign.Day >= 2 && !Scenes.HasPlayed(SamePier) ? "De manhã, do píer, ver até onde André rema." : null
-                : earth ? read ? "Contar a Joaquim o que diz o registro da manhã de Celina." : dated ? "No Armazém do cais, procurar no registro o dia de Celina."
-                    : "Perguntar a Rosa quando Celina parou a rede."
+                : earth ? read ? "Contar a Joaquim, na ilhota, o que diz o registro da manhã de Celina." : dated ? "No Armazém do cais, procurar no registro o dia de Celina."
+                    : "Perguntar a Rosa, no cais, quando Celina parou a rede."
                 : sided ? "Seguir a galeria norte da mina até a ilhota e falar com Joaquim."
                 : MineOpen && !Lit ? HasPlan ? "Na mina, puxar a alavanca da luz. A planta a marca junto dos vagonetes."
                     : Dialogue.Has(CrabHunt.HatId) ? "Na bolsa, examinar o papel dobrado na fita do chapéu."
@@ -156,24 +156,28 @@ namespace Freyja.Prototype.Missions
                 // A mina é o único caminho até Joaquim, e sem ele não há festa.
                 : Campaign.Day >= 2 ? "Falta ouvir Joaquim, na ilhota. O caminho é pela mina, na encosta, e está fechado com tábuas."
                 : Dialogue.HasEntry(Hut) ? "Joaquim mora na ilhota. O caminho é pela mina, na encosta, fechada com tábuas. Procurar um ferro na oficina em ruínas."
-                : Dialogue.HasEntry("VillageBelief") && !Dialogue.HasEntry("LizardCalms") ? "Perguntar a Elisa Neves como se chega ao casebre de Joaquim, na ilhota." : null;
+                : Dialogue.HasEntry("VillageBelief") && !Dialogue.HasEntry("LizardCalms") ? "Perguntar a Elisa Neves, em casa, ao lado da horta, como se chega ao casebre de Joaquim, na ilhota." : null;
             Dialogue.SetLead(Lead, next);
         }
 
         internal override CompanionHints.Hint HintFor(string lead)
         {
-            if (lead != Lead) return null;
+            if (lead != Lead || earthTaken) return null;
             if (sided) return CompanionHints.Make("M04-ilhota", CompanionHints.Says("Breno", "O caminho do norte tá livre. A gente fica aqui fora, vigiando o sol. Difícil."));
             if (MineOpen && !Lit)
                 return HasPlan ? CompanionHints.Make("M04-luz", CompanionHints.Says("Lara", "A planta marca a alavanca da luz junto dos vagonetes. Vai devagar, gênio."),
                         CompanionHints.Says("Breno", "Vagonete fica no trilho. Se topar com um, é ali. De preferência com a canela."))
                     : Dialogue.Has(CrabHunt.HatId) ? CompanionHints.Make("M04-chapeu", CompanionHints.Says("Lara", "Tem papel na fita desse chapéu. Abre a bolsa e lê."),
                         CompanionHints.Says("Breno", "Chapéu de mineiro, papel de mineiro. Eu leria antes de entrar."))
-                    : CompanionHints.Make("M04-escuro", CompanionHints.Says("Lara", "O Tomás anda de chapéu de mineiro lá na praia. Tem papel na fita."),
+                    : CompanionHints.Make("M04-escuro", CompanionHints.Says("Lara", Dialogue.CrabMission is { Called: true }
+                            ? "O Tomás anda de chapéu de mineiro lá na praia. Tem papel na fita."
+                            : "Chapéu de mineiro? Isso é coisa do Tomás. Salão de manhã, largo depois."),
                         CompanionHints.Says("Breno", "Tá um breu aí dentro, Nilão. Mineiro nenhum trabalhava assim. Tem luz em algum canto."));
             if (MineOpen) return CompanionHints.Make("M04-mina", CompanionHints.Says("Lara", "A mina abriu. Segue os vagonetes e a placa. A gente guarda a saída. E volta, tá?"),
                 CompanionHints.Says("Breno", "Vagonete anda sozinho se o trilho deixa. Olha as setas. E sai da frente."));
             if (Dialogue.Has(Crowbar)) return CompanionHints.Make("M04-tabuas", CompanionHints.Says("Breno", "Com esse ferro, as tábuas da mina saem fácil. É logo abaixo da ruína, Nilão."));
+            // Antes de saber da mina, o passo é ouvir Elisa.
+            if (Campaign.Day < 2 && !triedBoards && !Near(Boards, 14f) && !Dialogue.HasEntry(Register) && !Dialogue.HasEntry(Date) && !Dialogue.HasEntry(Hut)) return null;
             if (Dialogue.HasEntry(Register) || !Dialogue.HasEntry(Date) || Near(Boards, 14f))
                 return CompanionHints.Make("M04-ferro", CompanionHints.Says("Lara", "A oficina em ruínas, lá na encosta, tem ferramenta. Caindo aos pedaços, tipo o Breno."),
                     CompanionHints.Says("Breno", "Tábua pregada não sai com a mão. Eu tentei. Tem que ser com ferro."));

@@ -75,7 +75,7 @@ namespace Freyja.Prototype.Missions
         {
             Dialogue.Note(Found, false, "Etiqueta de mesa", "Sala de aula", "A etiqueta de Luana estava na mesa dela, com o nome riscado. A letra é a mesma das outras.");
             Close();
-            Dialogue.SetLead(Lead, "Perguntar a Sara como Luana costuma arrumar a sala.");
+            Dialogue.SetLead(Lead, "Perguntar a Sara, no salão, como Luana costuma arrumar a sala.");
         }
 
         private void Update()

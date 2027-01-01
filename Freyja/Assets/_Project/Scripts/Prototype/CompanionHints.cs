@@ -11,6 +11,8 @@ namespace Freyja.Prototype
         internal const string Lara = "Lara", Breno = "Breno";
         /// <summary>Ivo larga a obra e vai para casa.</summary>
         internal const float IvoLeavesAt = 17f;
+        /// <summary>Artur troca o registro, no Armazém, pelas cordas.</summary>
+        internal const float ArturMovesAt = 14f;
 
         internal readonly struct Line
         {
@@ -158,7 +160,9 @@ namespace Freyja.Prototype
             Step.Mauro => Make("mauro", Says(Breno, "A horta é lá em cima, do lado da casa dos Neves. Sobe."),
                 Says(Breno, "O cara vai embora e tá preocupado com o muro dos outros."),
                 Says(Lara, "O Mauro não sabe do recado do Ivo. Adivinha quem é o correio.")),
-            _ => Make("cais", Says(Breno, "O Artur fica no cais, perto do galpão. Pisa de leve."),
+            _ => Make("cais", Says(Breno, hour < ArturMovesAt
+                    ? "O Artur tá no Armazém do cais, com o registro. Pisa de leve."
+                    : "O Artur tá no cais, mexendo nas cordas. Pisa de leve."),
                 Says(Lara, "Trinta e três. Por que ele conta a gente? A gente é carga?"),
                 Says(Lara, "Sair antes do pôr do sol, tá. Por quê? Aí ninguém sabe."))
         };

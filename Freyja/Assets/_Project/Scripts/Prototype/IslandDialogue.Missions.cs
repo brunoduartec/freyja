@@ -114,6 +114,7 @@ namespace Freyja.Prototype
         internal void Tell(string message)
         {
             pendingNotebookNotice = false;
+            NameCited(message);
             if (HasLocalModal) noticeAfterTalk = message;
             else Announce(message);
         }

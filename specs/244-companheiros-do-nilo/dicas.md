@@ -12,7 +12,7 @@
 | Pediu para ajudar com o degrau, sem ter falado com Luana | L “A cunha do Ivo tá com o Mauro. Ele devolve. Com desculpas.” · B “Ou deixa o degrau e vai na Luana, no salão. Subida também.” | B “A horta é lá em cima, do lado da casa dos Neves. Sobe.” |
 | Falar com Ivo | L “Todo mundo fala pelo Ivo. Falta ouvir o Ivo.” · L “A Helena queria o Ivo aqui quando o bebê nascer.” (com a marmita, B “Leva logo esse almoço, antes que esfrie.”) | B “Ele está na escadaria, entre o largo e a igreja.” Depois das 17h: B “A essa hora ele já deve estar em casa, a oeste do largo.” |
 | Levar o recado | B “Promessa de muro é coisa séria.” · L “O Mauro ainda não sabe do recado do Ivo.” | B “A horta fica lá em cima, ao lado da casa dos Neves.” |
-| Voltar ao cais | L “O Artur falou em trinta e três. Por que contar a gente?” · L “Ninguém explicou por que temos que sair antes do pôr do sol.” | B “O Artur trabalha no cais, perto do galpão.” |
+| Voltar ao cais | L “O Artur falou em trinta e três. Por que contar a gente?” · L “Ninguém explicou por que temos que sair antes do pôr do sol.” | B “O Artur tá no Armazém do cais, com o registro.” Depois das 14h: B “O Artur tá no cais, mexendo nas cordas.” |
 
 ## M02 (só no dia 1)
 
@@ -48,7 +48,7 @@ Do dia 2 em diante, com a mina fechada e sem pista de Celina, o caderno ganha: �
 
 ## Sem dica escrita
 
-- **Há um próximo passo aberto no caderno** (assuntos paralelos e dias 2 e 3): L “Ficou coisa aberta no caderno.” Depois ela lê o passo mais recente. O pedido de Joaquim fica de fora, porque só Nilo sabe.
+- **Há um próximo passo aberto no caderno** (assuntos paralelos e dias 2 e 3): L “Ficou coisa aberta no caderno.” Depois ela lê o passo mais recente. Vale também quando a missão tem dica própria, mas o passo é outro (M04, M06, M07 e M08). O pedido de Joaquim fica de fora, porque só Nilo sabe.
 - **Nada aberto:** B “Por hoje, acho que é isso. Dá para andar até o sol cair.”
 
 ## Ao passar por uma pista sem examinar

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using Freyja.Prototype.Missions;
 using UnityEngine;
 
@@ -36,6 +37,7 @@ namespace Freyja.Prototype
             new("Largo", "A praça fica no alto da subida do cais.", new(396f, 7f, -5f), 14f, 42f),
             new("Venda", "A banca fica no lado oeste do largo.", new(391.4f, 6.8f, 1.3f), -26f, 16f),
             new("Degraus", "A escadaria sobe do largo para a igreja.", new(405.5f, 8f, 7f), 10f, -34f),
+            new("Cisterna", "Osvaldo vigia a água ao lado da escadaria da igreja.", new(410f, 10.8f, 12f), 18f, 12f),
             new("Horta", "Mauro cuida dos canteiros ao lado da casa dos Neves.", new(380.8f, 18.5f, 28.7f), -62f, -8f),
             new("Salão comunitário", "A escola e o salão ficam no lado leste do largo.", new(413.2f, 6.8f, -5f), 70f, 10f, "Salão\ncomunitário"),
             new("Casa dos Batista", "Ivo, Helena e Luana moram no alto da trilha a oeste do largo.", new(369.2f, 15.4f, 23f), -80f, 26f, "Casa dos\nBatista"),
@@ -83,8 +85,14 @@ namespace Freyja.Prototype
             _ => System.Array.Empty<string>()
         };
 
+        /// <summary>O que Nilo ouviu ou leu ganha nome no mapa (specs 233 e 241).</summary>
+        internal void NameCited(string text)
+        {
+            foreach (string place in SpokenPlaces.Cited(text)) NamePlace(place);
+        }
+
         private int Destination => PierObjective == null ? -1 :
-            System.Array.FindIndex(Landmarks, landmark => landmark.Name == (SeekingWedge ? "Horta" : FirstMission.Place(MissionStep)));
+            System.Array.FindIndex(Landmarks, landmark => landmark.Name == (SeekingWedge ? "Horta" : FirstMission.Place(MissionStep, MissionHour)));
 
         /// <summary>Entre os caminhos abertos depois de Nuno, o jogador escolheu o degrau de Ivo.</summary>
         private bool SeekingWedge => MissionStep == FirstMission.Step.Luana && Missions?.Get<StepMission>() is { SeekingWedge: true };
@@ -311,6 +319,33 @@ namespace Freyja.Prototype
             GUI.matrix = matrix * Matrix4x4.TRS(start, rotation, Vector3.one);
             Fill(new Rect(0f, -width / 2f, direction.magnitude, width), color);
             GUI.matrix = matrix;
+        }
+    }
+
+    /// <summary>Lugares do mapa ditos numa fala, num aviso ou num próximo passo.</summary>
+    internal static class SpokenPlaces
+    {
+        // Como o texto do jogo chama cada lugar. A horta das casas altas não é a de Mauro.
+        private static readonly (string Place, Regex Name)[] Spoken = System.Array.ConvertAll(new[]
+        {
+            ("Largo", "(o|no|do|ao|pelo) largo"), ("Venda", "(na|da|pela) venda"), ("Degraus", "escadaria"), ("Cisterna", "cisterna"),
+            ("Horta", "horta(?! das casas altas)"), ("Salão comunitário", "salão"), ("Casa dos Batista", "casa dos Batista"),
+            ("Igreja", "igreja"), ("Padaria", "padaria"), ("Mirante", "mirante"), ("Farol", "farol"), ("Praia", "praia"),
+            ("Entrada da mina", "(a|na|da|pela|à) mina")
+        }, name => (name.Item1, new Regex(@"\b" + name.Item2 + @"\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)));
+
+        /// <summary>Lugares do mapa que um texto cita. A ilhota só conta quando ele também diz o caminho, pela mina.</summary>
+        internal static IEnumerable<string> Cited(string text)
+        {
+            if (string.IsNullOrEmpty(text)) yield break;
+            bool mine = false;
+            foreach (var (place, name) in Spoken)
+            {
+                if (!name.IsMatch(text)) continue;
+                mine |= place == "Entrada da mina";
+                yield return place;
+            }
+            if (mine && text.IndexOf("Ilhota", System.StringComparison.OrdinalIgnoreCase) >= 0) yield return "Ilhota";
         }
     }
 }

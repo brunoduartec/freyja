@@ -36,17 +36,18 @@ namespace Freyja.Prototype
             Step.Luana => pageDropped ? "Escolha por onde seguir: Luana no salão ou Rosa no cais."
                 : hour < CaioLeavesAt ? "Escolha por onde seguir: Luana no salão, ou Rosa e Caio no cais."
                 : "Escolha por onde seguir: Luana no salão, Rosa no cais ou Caio no largo.",
-            Step.Ivo => "Encontre Ivo na escadaria entre o largo e a igreja.",
+            Step.Ivo => hour < CompanionHints.IvoLeavesAt ? "Encontre Ivo na escadaria entre o largo e a igreja."
+                : "Encontre Ivo na casa dos Batista, a oeste do largo.",
             Step.Mauro => "Leve o recado de Ivo a Mauro, na horta.",
-            Step.Harbour => "Volte ao cais e procure Artur.",
+            Step.Harbour => hour < CompanionHints.ArturMovesAt ? "Volte ao cais e procure Artur, no Armazém." : "Volte ao cais e procure Artur, junto das cordas.",
             _ => null
         };
 
         /// <summary>Lugar do mapa do caderno para onde a etapa leva.</summary>
-        public static string Place(Step step) => step switch
+        public static string Place(Step step, float hour = 8f) => step switch
         {
             Step.Luana => "Salão comunitário",
-            Step.Ivo => "Degraus",
+            Step.Ivo => hour < CompanionHints.IvoLeavesAt ? "Degraus" : "Casa dos Batista",
             Step.Mauro => "Horta",
             Step.Notice or Step.Done => null,
             _ => "Cais"
