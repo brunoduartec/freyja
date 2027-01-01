@@ -56,7 +56,9 @@ namespace Freyja.Prototype.Cinematics
         private PoliceRounds.Round ChooseRound()
         {
             GatherQuiet();
-            return PoliceRounds.Choose(PoliceRounds.Planned(Campaign.Day, clock.Hour, Campaign.Police.Called), quiet);
+            // O sino tocado há pouco leva a dupla à igreja (spec 256).
+            bool bell = Missions != null && Missions.Get<Prototype.Missions.ChurchBell>() is { Calling: true };
+            return PoliceRounds.Choose(bell ? PoliceRounds.Round.Church : PoliceRounds.Planned(Campaign.Day, clock.Hour, Campaign.Police.Called), quiet);
         }
 
         private void GatherQuiet()

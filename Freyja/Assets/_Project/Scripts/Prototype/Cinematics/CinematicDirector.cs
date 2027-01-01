@@ -296,6 +296,7 @@ namespace Freyja.Prototype.Cinematics
             absent.AddRange(Party.Bodies());
             absent.AddRange(PatrolBodies());
             take = new CinematicTake(script, anchor, cast, absent, stage?.Yaw ?? 0f, stage?.Target, Campaign.Ashore, Campaign.Missing);
+            if (script.Id == "M08_Mesa" && Missions != null) Missions.Get<Prototype.Missions.VillageChoices>()?.Furnish(take);
             if (PoliceLanding.Directs(script.Id)) dock = PoliceLanding.Begin(take, panels, opening, Campaign);
             take.PrepareDialogue(panels.Dialogue.Memory);
             if (script.ShowHour >= 0f) clock.PreviewHour = script.ShowHour;

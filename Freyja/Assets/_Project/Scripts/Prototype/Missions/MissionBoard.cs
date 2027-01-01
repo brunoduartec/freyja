@@ -59,6 +59,7 @@ namespace Freyja.Prototype.Missions
             Open<FishingMission>();
             Open<Lighthouse>();
             Open<ChurchBell>();
+            Open<VillageChoices>();
             Open<IslandTouches>();
         }
 

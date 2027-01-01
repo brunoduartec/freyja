@@ -176,6 +176,7 @@ namespace Freyja.Prototype.Missions
         internal bool Listed => listed;
         internal int Lit => lamps.Count(lamp => lamp.Lit);
         internal float Fuel => fuel;
+        internal bool PathLit => lamps.Count > 0 && Lit == lamps.Count;
         internal bool Blowing => blowing;
         internal override bool Running => burning;
 
