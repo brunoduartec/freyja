@@ -25,6 +25,25 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void OMarApagaAPegadaDaBeira()
+        {
+            Assert.AreEqual(GroundMarks.WashedLife, GroundMarks.SandLifeAt(0f), .001f);
+            Assert.AreEqual(GroundMarks.SandLife, GroundMarks.SandLifeAt(1f), .001f);
+            Assert.That(GroundMarks.SandLifeAt(.35f), Is.InRange(40f, 120f));
+        }
+
+        [Test]
+        public void APegadaNaAreiaGuardaFunduraRumoELado()
+        {
+            Color walk = GroundMarks.Sunk(new Vector3(0f, 3f, -2f), GroundMarks.WalkDepth, true);
+            Assert.AreEqual(GroundMarks.WalkDepth, walk.r, .001f);
+            Assert.AreEqual(.5f, walk.g, .001f);
+            Assert.AreEqual(0f, walk.b, .001f);
+            Assert.AreEqual(0f, walk.a);
+            Assert.AreEqual(1f, GroundMarks.Sunk(Vector3.right, 1f, false).a);
+        }
+
+        [Test]
         public void OsPesSeAlternamNoRumoDoPasso()
         {
             var gait = new GroundMarks.Gait();
@@ -32,21 +51,31 @@ namespace Freyja.Prototype.Tests
             int steps = 0;
             for (int i = 0; i <= 100; i++)
             {
-                if (!gait.Advance(new Vector3(i * .05f, 0f, 0f), out Vector3 heading, out bool left)) continue;
+                if (!gait.Advance(new Vector3(i * .05f, 0f, 0f), i * .02f, out Vector3 heading, out bool left)) continue;
                 Assert.AreEqual(1f, heading.x, .001f);
                 if (last.HasValue) Assert.AreNotEqual(last.Value, left);
                 last = left;
                 steps++;
             }
             Assert.That(steps, Is.InRange(7, 8));
+            Assert.AreEqual(2.5f, gait.Pace, .2f);
+        }
+
+        [Test]
+        public void OPeDoMoradorSegueAAlturaSemExagero()
+        {
+            Assert.AreEqual(1f, ResidentTracks.Size(.9f, .9f), .001f);
+            Assert.AreEqual(.8f, ResidentTracks.Size(.72f, .9f), .001f);
+            Assert.That(ResidentTracks.Size(.1f, .9f), Is.InRange(.6f, .7f));
+            Assert.AreEqual(1f, ResidentTracks.Size(0f, .9f));
         }
 
         [Test]
         public void UmSaltoDeLugarNaoDeixaPegada()
         {
             var gait = new GroundMarks.Gait();
-            gait.Advance(Vector3.zero, out _, out _);
-            Assert.IsFalse(gait.Advance(new Vector3(20f, 0f, 0f), out _, out _));
+            gait.Advance(Vector3.zero, 0f, out _, out _);
+            Assert.IsFalse(gait.Advance(new Vector3(20f, 0f, 0f), .02f, out _, out _));
         }
 
         [Test]

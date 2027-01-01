@@ -65,10 +65,10 @@ namespace Freyja.Prototype
             if (airborne)
             {
                 if (!player.Body.isGrounded) return;
-                airborne = false;
                 Step(RunVolume * 1.25f, 0f);
                 Mark(leftFoot, true);
                 Mark(rightFoot, false);
+                airborne = false;
                 return;
             }
             if (player.GroundSpeed <= 0.15f)
@@ -105,7 +105,8 @@ namespace Freyja.Prototype
         {
             Vector3 heading = player.PlanarVelocity.sqrMagnitude > .04f ? player.PlanarVelocity : transform.forward;
             var at = new Vector3(foot.position.x, transform.position.y, foot.position.z);
-            GroundMarks.Footprint(at + transform.forward * .05f, heading, left);
+            GroundMarks.Footprint(at + transform.forward * .05f, heading, left,
+                airborne || player.IsRunning ? GroundMarks.RunDepth : GroundMarks.WalkDepth);
         }
 
         private Ground FindGround()
