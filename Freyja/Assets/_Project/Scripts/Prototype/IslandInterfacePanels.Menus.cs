@@ -36,9 +36,9 @@ namespace Freyja.Prototype
         };
         private const float SubtitleMaximum = 1.4f;
 
-        // Os dois níveis mais baixos da Unity desligam as sombras e descaracterizam a vila.
-        private static readonly int[] QualityLevels = { 2, 3, 5 };
-        private static readonly string[] QualityNames = { "Baixa", "Média", "Alta" };
+        // Os índices 0, 1 e 2 já estão gravados em freyja.quality.
+        private static readonly int[] QualityLevels = { 2, 3, 5, 0 };
+        private static readonly string[] QualityNames = { "Baixa", "Média", "Alta", "Superleve" };
 
         private readonly List<(string Label, Action Choose)> menu = new();
         private readonly List<Vector2Int> resolutions = new();
@@ -266,13 +266,13 @@ namespace Freyja.Prototype
         private float Choice(Rect row, string label, string value, Action<int> change)
         {
             // A seta da esquerda vem antes na ordem dos cliques; no resto da linha, clicar avança.
-            var previous = new Rect(row.xMax - 178, row.y, 34, row.height);
+            var previous = new Rect(row.xMax - 196, row.y, 34, row.height);
             if (GUI.Button(previous, GUIContent.none, GUIStyle.none)) change(-1);
             if (focus.Add(row, () => change(1), change)) MarkSetting(row);
-            GUI.Label(new Rect(row.x + 8, row.y, row.width - 180, row.height), label, settingName);
+            GUI.Label(new Rect(row.x + 8, row.y, row.width - 198, row.height), label, settingName);
             settingValue.alignment = TextAnchor.MiddleCenter;
             GUI.Label(previous, "‹", settingValue);
-            GUI.Label(new Rect(previous.xMax, row.y, 110, row.height), value, settingValue);
+            GUI.Label(new Rect(previous.xMax, row.y, 128, row.height), value, settingValue);
             GUI.Label(new Rect(row.xMax - 34, row.y, 34, row.height), "›", settingValue);
             settingValue.alignment = TextAnchor.MiddleRight;
             return row.yMax;
@@ -290,7 +290,7 @@ namespace Freyja.Prototype
             get
             {
                 int level = QualitySettings.GetQualityLevel();
-                return level >= 4 ? 2 : level == 3 ? 1 : 0;
+                return level == 0 ? 3 : level >= 4 ? 2 : level == 3 ? 1 : 0;
             }
         }
 

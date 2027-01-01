@@ -61,7 +61,7 @@ namespace Freyja.Environment
         {
             SubmittedInstances = SubmittedTriangles = 0;
             if (!grass || !layout || !material || detailed.Length == 0 || simple.Length != detailed.Length ||
-                grass.Mode == CoastalGrass.RenderMode.Off || !SystemInfo.supportsInstancing)
+                !grass.DrawGroundCover || !SystemInfo.supportsInstancing)
                 return;
             Camera view = grass.ViewCamera;
             if (!view || !view.isActiveAndEnabled)
