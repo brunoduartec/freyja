@@ -73,3 +73,9 @@ A opção em Configurações → Qualidade renderiza a cena com metade da largur
 Na cópia isolada, `SamplingTest.Compare` passou no Unity 6000.3.25f1. Conferiu a resolução da câmera e a retirada da vegetação em Superleve, a renderização e a volta às qualidades Baixa, Média e Alta. [Captura da ilha em Superleve](dia-1/46-superleve.png). A cópia de teste era anterior à branch atual.
 
 Na branch atual, o Editor compilou e abriu o jogo. Escolhi Superleve pelo menu, conferi o título, as legendas na abertura e o comando de movimento no hotel. A partida ficou pausada no hotel. A mina, os documentos e as demais cenas ainda precisam ser conferidos com essa qualidade. Não há medição de desempenho.
+
+### Nova tentativa em Superleve
+
+Em Play Mode, percorri o corredor do hotel com WASD, embarquei com E e acompanhei a chegada. O resgate de Breno funcionou com a ajuda de Lara e os comandos de puxar, soltar e esperar a onda. As instruções permaneceram legíveis e Breno chegou ao cais.
+
+Ao tentar ir ao Galpão, o controle da área de trabalho expirou. As tentativas posteriores de reconexão também expiraram, inclusive depois de parar a captura. O Editor continuou em execução sem que eu conseguisse observar ou pausar a partida. A investigação, a mina e os dois desfechos continuam pendentes nesta tentativa. Nenhum trecho ocorrido durante a perda de controle foi considerado testado.
