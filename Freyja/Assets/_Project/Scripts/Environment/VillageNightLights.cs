@@ -50,6 +50,29 @@ namespace Freyja.Environment
                 if (fixture.Source == source) fixture.Forced = lit;
         }
 
+        // Mais que isso é o lampião de outro andar.
+        private const float SameFloor = 1.6f;
+
+        /// <summary>O lampião mais perto deste lugar, no mesmo andar, ou nulo.</summary>
+        internal Light Nearest(Vector3 place, float reach)
+        {
+            Light best = null;
+            foreach (Fixture fixture in fixtures)
+            {
+                if (fixture.Source == null || Mathf.Abs(fixture.Source.transform.position.y - place.y) > SameFloor) continue;
+                float far = Vector3.Distance(fixture.Source.transform.position, place);
+                if (far >= reach) continue;
+                reach = far;
+                best = fixture.Source;
+            }
+            return best;
+        }
+
+        internal bool IsLit(Light source) => Array.Exists(fixtures, fixture => fixture.Source == source && fixture.Amount > .5f);
+
+        /// <summary>O que o relógio faria com o lampião agora, sem ninguém mexer.</summary>
+        internal bool ClockLights(Light source) => Array.Exists(fixtures, fixture => fixture.Source == source && fixture.ByClock > .5f);
+
         private void ApplyHour(float hour)
         {
             foreach (Fixture fixture in fixtures)
@@ -58,7 +81,8 @@ namespace Freyja.Environment
                     DuskStart + fixture.DelayHours + TransitionHours, hour);
                 float dawn = Mathf.InverseLerp(DawnStart + fixture.DelayHours + TransitionHours,
                     DawnStart + fixture.DelayHours, hour);
-                fixture.SetAmount(fixture.Forced is bool lit ? lit ? 1f : 0f : Mathf.SmoothStep(0f, 1f, Mathf.Max(dusk, dawn)), glassProperties);
+                fixture.ByClock = Mathf.SmoothStep(0f, 1f, Mathf.Max(dusk, dawn));
+                fixture.SetAmount(fixture.Forced is bool lit ? lit ? 1f : 0f : fixture.ByClock, glassProperties);
             }
         }
 
@@ -74,6 +98,8 @@ namespace Freyja.Environment
             public float DelayHours => delayHours;
             public Light Source => source;
             public bool? Forced { get; set; }
+            public float ByClock { get; set; }
+            public float Amount => lastAmount;
             private float lastAmount = -1f;
 
             public void SetAmount(float amount, MaterialPropertyBlock properties)

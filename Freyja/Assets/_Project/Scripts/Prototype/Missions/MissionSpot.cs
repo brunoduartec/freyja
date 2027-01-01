@@ -16,6 +16,8 @@ namespace Freyja.Prototype.Missions
         internal bool Once;
         /// <summary>Deixar ou recolher a fruta na horta.</summary>
         internal bool Bait;
+        /// <summary>Mexer por mexer: qualquer outra ação passa na frente.</summary>
+        internal bool Idle;
         /// <summary>O objeto que o contorno marca (spec 245); nulo, o lugar não tem um.</summary>
         internal Func<Transform> Thing;
 

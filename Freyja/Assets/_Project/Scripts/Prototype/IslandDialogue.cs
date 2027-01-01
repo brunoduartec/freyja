@@ -325,7 +325,7 @@ namespace Freyja.Prototype
             // Com um uso ao alcance a conversa já não apareceria: o lagarto passa na frente dos dois.
             lizardFirst = Lizard != null && Lizard.InReach(player.position) && (alone || nearbyUse != null ||
                 LizardCost(Lizard.Position) <= LizardCost(nearby.Anchor.position));
-            nearbySpot = FindMissionSpot(alone);
+            nearbySpot = FindMissionSpot(alone) ?? FindTouch();
             // O aviso que já está na tela termina primeiro.
             if (pendingNotebookNotice && Time.unscaledTime >= explorationNoticeUntil)
             {
@@ -564,7 +564,9 @@ namespace Freyja.Prototype
             if (speaker != null) pendingNotebookNotice = false;
             speaker = nearby = knocked = null;
             nearbySpot = null;
+            MissionScreen cut = openScreen;
             openScreen = null;
+            cut?.Dropped();
             conversationLines.Clear();
             readingNotebook = readingInventory = readingPlan = choosingEvidence = typing = false;
             CancelAccusation();
