@@ -166,6 +166,29 @@ namespace Freyja.Prototype
                 ? PlaceIn(lead, notice) ?? PersonIn(lead, float.PositiveInfinity) : null;
         }
 
+        /// <summary>Onde este morador está agora; nulo, morto ou fora de vista.</summary>
+        internal Vector3? Whereabouts(string name)
+        {
+            Resident who = name != null ? FindResident(name) : null;
+            return who?.Anchor != null && who.Anchor.gameObject.activeInHierarchy && !IsDeadResident(name) ? who.Anchor.position : (Vector3?)null;
+        }
+
+        /// <summary>O nome do lugar em que este morador está agora.</summary>
+        internal string PlaceOf(string name) => Whereabouts(name) is Vector3 there
+            ? BuildingReveal.At(there)?.DisplayName ?? FindNearestLandmark(there).Name : null;
+
+        internal string PartnerName => speaker?.Name;
+
+        /// <summary>Ids do caderno; com <paramref name="day"/> (“Dia 2 ”), só os daquele dia.</summary>
+        internal IEnumerable<string> RecordsOf(string day)
+        {
+            foreach (NotebookEntry entry in notebook)
+                if (day == null || entry.Time.StartsWith(day, System.StringComparison.Ordinal)) yield return entry.Id;
+        }
+
+        /// <summary>O que a casa desta pessoa pensa de Nilo; nulo, ela não tem casa na ilha.</summary>
+        private HouseTrust? TrustIn(string person) => person.Contains(" ") ? Missions?.Get<CompanionTasks>()?.TrustOf(Campaign.HouseOf(person)) : null;
+
         /// <summary>O morador mais perto entre os que servem, ou nulo.</summary>
         internal Vector3? Nearest(System.Predicate<string> wanted)
         {

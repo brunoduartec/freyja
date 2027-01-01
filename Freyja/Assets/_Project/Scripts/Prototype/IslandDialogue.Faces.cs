@@ -92,6 +92,7 @@ namespace Freyja.Prototype
             GUILayout.Label("Última conversa", paperMeta);
             GUILayout.Label(face.Place, paperMeta);
             GUILayout.Label(face.Time, paperMeta);
+            if (TrustIn(face.Name) is HouseTrust trust) GUILayout.Label($"Casa {Campaign.HouseOf(face.Name)}: {HouseTrusts.Word(trust)}", paperMeta);
             GUILayout.EndVertical();
             GUILayout.EndHorizontal();
             GUILayout.Space(8f);
