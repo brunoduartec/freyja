@@ -114,6 +114,20 @@ Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
 7. **Prioridade do botão:** ao lado de um morador, de uma pista e de um item, a placa deve oferecer essas ações, e não o objeto. Conversar com Lara e Breno perto de móveis continua possível.
 8. **Desempenho e ruído:** andar pelas casas e ver se a placa troca de texto demais. Peça comum perde para as outras em `Weight`; para tirar uma, apagar a linha em `IslandTouches.Rules.cs`.
 
+## 13. Morte às escondidas, noites e lembranças (spec 258, 01/01)
+
+1. Importar, conferir o Console (`M02_Faca`, `M02_FacaVista`, `Faca_Cozinha.prefab`) e rodar o EditMode.
+2. **Isca:** no Dia 1 sem cura, às 16h30, seguir a vítima. Ela avisa "Me chamaram ali atrás", anda até os fundos de uma casa e o possuído já espera. Entregar o lagarto às 17h30 cura, e os dois voltam à rotina.
+3. **Facada sem ver:** longe dos dois às 18h. Sombra preta, mão tremendo com a faca para baixo, grito, braço no alto e corte para o preto antes do golpe. Repetir com os quatro suspeitos e nos Dias 2 e 3. Ver se a câmera não entra na parede e se a faca fica na mão.
+4. **Facada vista:** a menos de 16 m, com vista livre. Aparece o rosto, e o caderno diz quem foi.
+5. **Trancos:** só sem morador por perto, nunca com a casa cheia.
+6. **Noite 1:** Nilo no cais às 20h, lanterna, relógio parado, vila vazia, portas trancadas com vozes. Achar a faca, ler o registro no Armazém, pegar o chapéu na praia, seguir a luz até a mina e falar com Joaquim.
+7. Guardar no meio da noite, fechar e continuar: mesma noite, mesma faca. Deitar: galo, desembarque e moradores andando.
+8. **Noite 2:** bater na casa dos Marçal, manivela, cisterna, recibo, bombas e Joaquim. Deitar também no casebre.
+9. **Manhã seguinte:** quem matou não lembra, Vítor culpa outra pessoa e Cecília não acredita. Sem saber quem foi, nenhuma pergunta entrega o nome.
+10. **Lembranças:** curar e conversar de novo; sem cura, perguntar do sono no dia seguinte.
+11. Rodar o roteiro automático com e sem cura, até a última página.
+
 ## 14. Tarefas de Lara e Breno (01/01)
 
 Spec 257, tudo por código. Atalhos no F3: “257: propor agora” e “257: terminar a tarefa”. A proposta só sai depois da primeira chuva e, no Dia 1, depois de Luana.

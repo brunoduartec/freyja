@@ -9,7 +9,7 @@ namespace Freyja.Prototype
     public static class NotebookTitles
     {
         public const int Longest = 28;
-        private const string Death = "morte_", Delivery = "entrega_";
+        private const string Death = "morte_", Delivery = "entrega_", Scream = "grito_", Seen = "vi_";
 
         public static readonly IReadOnlyDictionary<string, string> ById = new Dictionary<string, string>
         {
@@ -135,11 +135,18 @@ namespace Freyja.Prototype
             ["T257_Ata"] = "O que não está na ata",
             ["T257_Regua"] = "Dois lados da régua",
             ["T257_Retrato"] = "Um nome raspado",
-            ["T257_Trinco"] = "O trinco não emperrou"
+            ["T257_Trinco"] = "O trinco não emperrou",
+            ["lembranca_1"] = "A mulher da mala",
+            ["lembranca_2"] = "A noite da vasilha",
+            ["lembranca_3"] = "A mesa onde ninguém sentou",
+            ["pesadelo_1"] = "O sonho do cais",
+            ["pesadelo_2"] = "O sonho da prateleira",
+            ["pesadelo_3"] = "O sonho dos pratos"
         };
 
         /// <summary>Um objeto examinado já tem nome próprio e fica com ele.</summary>
         public static string Of(string id, string source) =>
-            ById.TryGetValue(id, out string title) ? title : id.StartsWith(Death) ? "A morte de " + source : id.StartsWith(Delivery) ? "A entrega do lagarto" : source;
+            ById.TryGetValue(id, out string title) ? title : id.StartsWith(Death) ? "A morte de " + source : id.StartsWith(Delivery) ? "A entrega do lagarto" :
+            id.StartsWith(Scream) ? "Uma voz sem dono" : id.StartsWith(Seen) ? "O que só eu vi" : source;
     }
 }

@@ -53,7 +53,7 @@ namespace Freyja.Prototype
         internal bool Asked { get; private set; }
 
         /// <summary>Há dica e alguém por perto para falar.</summary>
-        internal bool Available => hint != null && !hint.Quiet &&
+        internal bool Available => scenes != null && scenes.AtNight || hint != null && !hint.Quiet &&
             (Near(CompanionHints.Lara) != null || Near(CompanionHints.Breno) != null);
 
         /// <summary>Faz este tempo que ninguém fala sem ser chamado, e a legenda está livre.</summary>
@@ -143,6 +143,12 @@ namespace Freyja.Prototype
 
         private void Ask()
         {
+            // De noite os dois dormem a bordo: Nilo segue o que anotou.
+            if (scenes.AtNight)
+            {
+                Show("Próximo passo", scenes.Nights.Step);
+                return;
+            }
             if (hint == null) return;
             Asked = true;
             // Quem já sabe aonde ir e pergunta de novo ouve o que mais a dupla deduziu.

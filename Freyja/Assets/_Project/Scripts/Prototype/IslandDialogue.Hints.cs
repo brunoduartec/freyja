@@ -8,8 +8,8 @@ namespace Freyja.Prototype
     // O que Lara e Breno podem ler do caderno para dar uma dica (spec 244). Nada aqui escreve nele.
     public sealed partial class IslandDialogue
     {
-        // O segredo de Joaquim é só de Nilo (M08), e o aviso do sino das quatro já aponta o possuído do dia.
-        private static readonly string[] unshared = { "C16", "E03" };
+        // O segredo de Joaquim é só de Nilo (M08), e o aviso do sino das quatro já aponta o possuído do dia. Quem matou, só Nilo sabe (spec 258).
+        private static readonly string[] unshared = { "C16", "E03", "vi_1", "vi_2", "vi_3", "faca_1", "faca_2", "faca_3" };
 
         /// <summary>O jogador anda pela ilha ou usa um banco, sem painel nem conversa.</summary>
         internal bool Exploring => CanExplore;

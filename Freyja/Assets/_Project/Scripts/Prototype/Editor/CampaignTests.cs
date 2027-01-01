@@ -154,6 +154,74 @@ namespace Freyja.Prototype.Tests
         }
 
         [Test]
+        public void OnlyNiloKnowsWhoItWas()
+        {
+            string page = Campaign.Reckoning(new Dictionary<int, bool> { [1] = true }, new[] { "Clara Faria" }, known: day => day == 2);
+            Assert.That(page, Does.Contain("Dia 2: não deu tempo. Foi Luana, e só eu sei."));
+            Assert.That(page, Does.Contain("Dia 3: não descobri a tempo quem não estava em si."));
+            // O título não entrega o nome.
+            Assert.That(NotebookTitles.Of(Campaign.Scream(2), "Uma voz ao pôr do sol"), Is.EqualTo("Uma voz sem dono"));
+        }
+
+        [TestCase(16.4f, false, false)]
+        [TestCase(16.5f, false, true)]
+        [TestCase(17.5f, false, true)]
+        [TestCase(17.5f, true, false)]
+        [TestCase(18f, false, false)]
+        public void TheCallLastsFromLateAfternoonToSunset(float hour, bool cured, bool expected) =>
+            Assert.That(SecretMeeting.Calls(hour, cured), Is.EqualTo(expected));
+
+        [Test]
+        public void EveryKnifeNamesItsOwnKitchen()
+        {
+            var facts = new HashSet<string>();
+            foreach (string killer in Campaign.Killers)
+            {
+                Assert.That(KnifeMarks.Fact(killer), Does.Contain(killer.Split(' ')[0]), killer);
+                Assert.That(facts.Add(KnifeMarks.Fact(killer)), Is.True, killer);
+                Assert.That(KnifeMarks.Lines(killer).Length, Is.EqualTo(3));
+            }
+            Assert.That(facts.Count, Is.EqualTo(Campaign.Suspects.Length + Campaign.LastDay - 1));
+            foreach (string victim in Campaign.Victims) Assert.That(Campaign.Killers, Does.Not.Contain(victim));
+        }
+
+        [TestCase(8f, 0)]
+        [TestCase(12f, 1)]
+        [TestCase(14.9f, 1)]
+        [TestCase(15f, 2)]
+        [TestCase(18f, 0)]
+        [TestCase(2f, 0)]
+        public void TheSignsGrowWithTheDay(float hour, int stage) => Assert.That(PossessionSigns.StageAt(hour), Is.EqualTo(stage));
+
+        [Test]
+        public void TheFitsGetLongerAndCloser()
+        {
+            var (early, wait) = PossessionSigns.Fit(1);
+            var (late, rest) = PossessionSigns.Fit(2);
+            Assert.That(late, Is.GreaterThan(early));
+            Assert.That(rest, Is.LessThan(wait));
+        }
+
+        [TestCase("M02_Faca", true)]
+        [TestCase("M02_FacaVista", false)]
+        public void TheKnifeSceneCutsBeforeTheBlow(string id, bool hidden)
+        {
+            var script = Resources.Load<CinematicScript>("Cinematics/" + id);
+            Assert.That(script, Is.Not.Null);
+            float When(CinematicScript.Move kind) => System.Array.Find(script.Beats, beat => beat.Kind == kind).Start;
+            Assert.That(When(CinematicScript.Move.Scream), Is.GreaterThan(When(CinematicScript.Move.Tremble)));
+            Assert.That(System.Array.Exists(script.Sounds, sound => sound.Key == "Grito" && sound.Start == When(CinematicScript.Move.Scream)), Is.True);
+            CinematicScript.Beat stab = System.Array.Find(script.Beats, beat => beat.Kind == CinematicScript.Move.Stab);
+            // A mão desce em 0,22 s: a tela já está preta antes de ela chegar.
+            Assert.That(script.Duration, Is.InRange(stab.Start + stab.Seconds, stab.Start + stab.Seconds + .15f));
+            Assert.That(System.Array.Exists(script.Beats, beat => beat.Kind == CinematicScript.Move.Shroud), Is.EqualTo(hidden));
+            // Sem ter visto, nada na cena diz quem é.
+            Assert.That(System.Array.Exists(script.Lines, line => line.Text.Contains("{possuido}")), Is.EqualTo(!hidden));
+            foreach (CinematicScript.Prop prop in script.Props) Assert.That(prop.Prefab, Is.Not.Null);
+            foreach (CinematicScript.Sound sound in script.Sounds) Assert.That(Freyja.Audio.FreyjaAudio.Clip(sound.Key), Is.Not.Null, sound.Key);
+        }
+
+        [Test]
         public void EveryHouseRefusesAndEveryCuredPersonForgives()
         {
             var houses = new Dictionary<string, string[]>

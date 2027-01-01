@@ -1,0 +1,158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574543a544ced434398fa1ddf1806d28, type: 3}
+  m_Name: M02_Faca
+  m_EditorClassIdentifier: Assembly-CSharp::Freyja.Prototype.Cinematics.CinematicScript
+  id: M02_Faca
+  duration: 5.6
+  fadeIn: 0.5
+  fadeOut: 0.1
+  trigger:
+    Center: {x: 0, y: 0, z: 0}
+    Radius: 0
+    Place: 
+    AlsoInside: 
+    FromHour: 0
+    ToHour: 0
+    After: 
+    EarlyAfter: 
+    HappensUnseen: 0
+    Also: []
+    Unless: 
+  anchor: {x: 0, y: 0, z: 0}
+  objective: 
+  clearRadius: 5
+  trace:
+    Prefab: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+  sounds:
+  - Key: Tensao_Braam
+    Start: 0.4
+    Volume: 0.5
+  - Key: Grito
+    Start: 4.1
+    Volume: 0.85
+  shots:
+  - Note: De frente, com alguem atras
+    Start: 0
+    Eye: {x: 0.45, y: 1.5, z: -2.9}
+    EyeEnd: {x: 0.35, y: 1.45, z: -2.3}
+    Focus: {x: 0, y: 1.3, z: 0.2}
+    FocusEnd: {x: 0.02, y: 1.35, z: 0.3}
+    Fov: 40
+    FovEnd: 36
+  - Note: A mao que treme
+    Start: 2.6
+    Eye: {x: -1.15, y: 1.02, z: 0.85}
+    EyeEnd: {x: -0.95, y: 1, z: 0.9}
+    Focus: {x: -0.12, y: 0.86, z: 1.25}
+    FocusEnd: {x: -0.12, y: 0.88, z: 1.25}
+    Fov: 32
+    FovEnd: 28
+  - Note: O grito e a faca no alto
+    Start: 4.1
+    Eye: {x: 0.4, y: 1.4, z: -1.9}
+    EyeEnd: {x: 0.3, y: 1.42, z: -1.6}
+    Focus: {x: 0.03, y: 1.5, z: 0.6}
+    FocusEnd: {x: 0.03, y: 1.6, z: 0.7}
+    Fov: 46
+    FovEnd: 42
+  actors:
+  - Role: Alvo
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 180
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  - Role: "Possu\xEDdo"
+    Position: {x: 0.1, y: 0, z: 1.25}
+    Yaw: 180
+    Stays: 0
+    Leaves: 0
+    Optional: 0
+    Aboard: 0
+  props:
+  - Prefab: {fileID: 7000000000000000001, guid: 0b65db86d5515f858c4ed549b8b8c1cd, type: 3}
+    Role: "Possu\xEDdo"
+    Position: {x: 0, y: 0, z: 0}
+    Yaw: 0
+    FoldUntil: 0
+    Hand: 3
+    Pitch: 0
+    KeepRotation: 0
+  beats:
+  - Role: "Possu\xEDdo"
+    Start: 0
+    Kind: 20
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 0
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Possu\xEDdo"
+    Start: 0.4
+    Kind: 18
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 3.7
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Possu\xEDdo"
+    Start: 4.1
+    Kind: 19
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.5
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  - Role: "Possu\xEDdo"
+    Start: 4.3
+    Kind: 21
+    Clip: {fileID: 0}
+    Loop: 0
+    LoopFrom: 0
+    LoopTo: 0
+    Speed: 1
+    Seconds: 1.2
+    Yaw: 0
+    TargetRole: 
+    Target: {x: 0, y: 0, z: 0}
+  lines:
+  - Speaker: Alvo
+    Text: "Oi? Quem foi que me chamou?"
+    Start: 0.7
+    Seconds: 1.8
+    Card: 0
+  glides: []
+  record:
+    Id: 
+    Source: 
+    Location: 
+    Text: 
+    Testimony: 0
+    Lead: 
+  live: 0
+  showHour: 17.9

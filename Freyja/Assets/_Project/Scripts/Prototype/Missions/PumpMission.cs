@@ -11,8 +11,8 @@ namespace Freyja.Prototype.Missions
     /// </summary>
     internal sealed class PumpMission : CampaignMission
     {
-        internal const string Order = "Ordem", Matched = "M06_Furos", Canal = "M06_Canal";
-        private const string Lead = "M06", Written = "M06_Ordem", SecondMouth = "M06_Boca", Joaquim = "M06_Joaquim", Accused = "M06_Acusacao",
+        internal const string Order = "Ordem", Matched = "M06_Furos", Canal = "M06_Canal", Joaquim = "M06_Joaquim";
+        private const string Lead = "M06", Written = "M06_Ordem", SecondMouth = "M06_Boca", Accused = "M06_Acusacao",
             Corrected = "M06_Correcao", Dalva = "M06_Dalva", Offer = "M06_Oferta", Ivo = "M06_Ivo", OfferScene = "M06_DalvaSeOferece";
         private const int Parts = 3;
         private const float Floor = -29.5f, Bed = Floor - .3f, Deep = .27f, Half = 1.35f;
@@ -383,6 +383,8 @@ namespace Freyja.Prototype.Missions
             Kept(Order, "Ordem sem assinatura", "Pegar o papel no cesto", new Vector3(378.3f, 1.92f, -37.7f), 25f, "Uma ordem velha, com dois furos na margem.",
                 later, () => false, Read);
 
+            noteOrder = Read;
+
             void Read()
             {
                 Dialogue.Note(Written, false, "Ordem sem assinatura", "Casa de Rosa", "A ordem manda recolher a vasilha da casa da água e fechar a levada de baixo. O nome de Maura está riscado. Ninguém assina.");
@@ -424,6 +426,17 @@ namespace Freyja.Prototype.Missions
             Talk("Ivo Batista", "Você quer pedir para ficar?",
                 "Olha ali, uma pedra… Não. Quero. Toda vez que eu ia dizer, alguém já tava falando da passagem, e aí eu fazia uma piada. Se tiver um jeito de eu ficar sem tirar o lugar de ninguém, eu peço.", Ivo,
                 () => later() && !Dialogue.HasEntry("M07_Adiado") && !(Campaign.Day == 3 && !Campaign.CuredToday) && (Scenes.HasPlayed(OfferScene) || Dialogue.HasEntry(Offer) || Dialogue.HasEntry(Canal)), Follow);
+        }
+
+        private Action noteOrder;
+
+        /// <summary>À noite a casa não abre: o papel sai por baixo da porta (spec 258).</summary>
+        internal bool SlipOrder()
+        {
+            if (Dialogue.Has(Order) || Dialogue.HasEntry(Matched)) return false;
+            Dialogue.Give(Order, "Ordem sem assinatura", "Um papel sai por baixo da porta. Uma ordem velha, com dois furos na margem.");
+            noteOrder();
+            return true;
         }
 
         private bool Blamed => Dialogue.HasEntry(Accused) && !Dialogue.HasEntry(Corrected);

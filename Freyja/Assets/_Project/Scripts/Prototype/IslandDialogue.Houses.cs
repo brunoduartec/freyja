@@ -15,7 +15,7 @@ namespace Freyja.Prototype
         private string DoorAtHand => houses != null ? houses.AtHand : null;
 
         /// <summary>Casa em que Nilo ainda não pode entrar.</summary>
-        internal bool HouseClosed(string house) => !HouseAccess.IsOpen(house,
+        internal bool HouseClosed(string house) => AtNight && NightPlan.Locks(house) || !HouseAccess.IsOpen(house,
             name => faces.All.Any(face => face.Name == name), IsDeadResident) &&
             // Casa que confia abre a porta mesmo sem conversa antes.
             !(HouseAccess.IsPrivate(house) && Missions?.Get<CompanionTasks>()?.TrustOf(house) == HouseTrust.Confia);
@@ -29,7 +29,7 @@ namespace Freyja.Prototype
             houses = gameObject.AddComponent<HouseDoors>();
             houses.Init(nilo, cinematics, residents.Select(resident => resident.Anchor).ToArray(),
                 residents.Select(resident => resident.Name == "Lara" || resident.Name == "Breno").ToArray(),
-                house => !HouseClosed(house), ShowExplorationNotice);
+                house => !HouseClosed(house), notice => ShowExplorationNotice(AtNight ? NightPlan.Locked : notice));
             nilo.Gate = HoldAtFacade;
         }
 
@@ -48,6 +48,11 @@ namespace Freyja.Prototype
         private bool Knock()
         {
             string house = DoorAtHand;
+            if (AtNight && NightPlan.Locks(house))
+            {
+                cinematics.Nights.Knock(house);
+                return true;
+            }
             Resident nurse = NurseOnVisit;
             Resident host = nurse != null && CanAnswer(nurse, house) ? nurse
                 : System.Array.Find(residents, resident => HouseAccess.Residents[house].Contains(resident.Name) && CanAnswer(resident, house));

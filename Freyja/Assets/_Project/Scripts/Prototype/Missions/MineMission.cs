@@ -13,7 +13,8 @@ namespace Freyja.Prototype.Missions
     internal sealed class MineMission : CampaignMission
     {
         internal const string Crowbar = "Pe_De_Cabra", PaleEarth = "Terra_Clara";
-        private const string SamePier = "M04_MesmoPier", Lead = "M04", Date = "M04_Data", Register = "M04_Registro", Maura = "M04_Maura", Lizard = "M04_Lagarto", Earth = "M04_Terra",
+        internal const string Register = "M04_Registro", Maura = "M04_Maura";
+        private const string SamePier = "M04_MesmoPier", Lead = "M04", Date = "M04_Data", Lizard = "M04_Lagarto", Earth = "M04_Terra",
             Hut = "M04_Casebre", Nail = "M04_Prego";
         private const int PlankCount = 4;
         private const float RollSpeed = 3.4f, Clearance = 1f;
@@ -121,8 +122,8 @@ namespace Freyja.Prototype.Missions
 
         private void ReadRegister()
         {
-            // No terceiro dia, basta procurar as manhãs em que a conta passou de trinta.
-            if (!Dialogue.HasEntry(Date) && !Board.Get<PierMission>().Arguing)
+            // No terceiro dia, basta procurar as manhãs em que a conta passou de trinta. À noite, o livro ficou aberto na página.
+            if (!Scenes.AtNight && !Dialogue.HasEntry(Date) && !Board.Get<PierMission>().Arguing)
             {
                 Dialogue.Tell(Dialogue.HasEntry("Celina") ? "Anos de chegadas. Rosa deve lembrar o dia." : "Anos de chegadas e partidas. Sem um dia, não sei o que procurar.");
                 return;

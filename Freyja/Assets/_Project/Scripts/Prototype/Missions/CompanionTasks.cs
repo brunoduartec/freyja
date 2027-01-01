@@ -379,7 +379,8 @@ namespace Freyja.Prototype.Missions
             if (day != Today) Dawn();
             if (Time.unscaledTime < nextCheck) return;
             nextCheck = Time.unscaledTime + CheckSeconds;
-            if (Scenes.Staged || Campaign.Police.Sleeping) return;
+            // À noite os dois dormem a bordo (spec 258): quem estava fora conta ao amanhecer.
+            if (Scenes.Staged || Scenes.AtNight || Campaign.Police.Sleeping) return;
             Remember();
             if (Dialogue.PartnerName != null || Dialogue.ScreenOpen) return;
             switch (phase)
