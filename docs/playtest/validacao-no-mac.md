@@ -114,4 +114,15 @@ Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
 7. **Prioridade do botão:** ao lado de um morador, de uma pista e de um item, a placa deve oferecer essas ações, e não o objeto. Conversar com Lara e Breno perto de móveis continua possível.
 8. **Desempenho e ruído:** andar pelas casas e ver se a placa troca de texto demais. Peça comum perde para as outras em `Weight`; para tirar uma, apagar a linha em `IslandTouches.Rules.cs`.
 
+## 13. Cinco técnicas visuais (01/01)
+
+Tudo por código, sem mexer na cena. Nada disso rodou no Unity 6.
+
+1. **Testes:** `GroundMarksTests`, `JumpGraceTests` e `LoosePartsTests` em EditMode. Console sem erro em `GroundMarks.shader` e `CaisVisualProof.shader` e sem aviso de `LooseParts`.
+2. **Marcas:** pegadas de Nilo, Lara e Breno na areia e na terra, na direção do passo, sumindo em até 45 s e ausentes em pedra e madeira. Patas da pista até o lagarto, sumindo quando ele é pego. Patas no barro da calha. Marca de arrasto junto ao corpo, só enquanto ele está lá.
+3. **Conversas:** os dois rostos nítidos e o fundo desfocado, de perto, com alguém sentado e na câmera elevada. Conferir o halo em volta das pessoas e a saída para uma cena. Ajuste no F4, `Desfoque nas conversas`; em 0, desliga.
+4. **Tranco:** na captura pela polícia (e Nilo reaparece longe), na batida do motor, na queda do marinheiro e no auge da cura. O tempo volta ao normal sempre, também pausando durante ele.
+5. **Pulo:** pular logo ao sair de um degrau e apertar pouco antes de pousar. Um aperto, um pulo; nenhum depois de fechar uma conversa.
+6. **Partes soltas:** Rosa, Dalva, Elisa e Joana andando (saia sem rasgar nem atravessar demais as pernas), cabelo de Lara e mochila de Nilo correndo. Contorno de interação e cenas sem mudança. Anotar o custo no Profiler com o largo cheio.
+
 *Depois do passo 7, atualizar `tasks.md` da 245, da 252 e da 253 e `NOTES.md`.*

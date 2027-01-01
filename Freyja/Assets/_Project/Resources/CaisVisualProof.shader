@@ -2,7 +2,7 @@
 // Passes (índice): 0 AO, 1 AO blur H, 2 AO blur V, 3 AO aplicar,
 // 4 bloom prefiltro, 5 blur H (bloom/DoF), 6 blur V (bloom/DoF), 7 bloom compor, 8 só bloom (depuração),
 // 9 reduzir (DoF), 10 DoF compor, 11 vinheta + correção de cor, 12 névoa, 13 contorno, 14 filtro pictórico (Kuwahara), 15 rampa de cor por hora, 16 bandas de sombra, 17 contorno de tinta (irregular, com boil),
-// 18 dithering, 19 meio-tom, 20 tom nítido, 21 nitidez.
+// 18 dithering, 19 meio-tom, 20 tom nítido, 21 nitidez, 22 reduzir o que está fora de foco, 23 e 24 blur H e V dele.
 Shader "Hidden/Freyja/CaisVisualProof"
 {
     Properties { _MainTex ("Image", 2D) = "white" {} }
@@ -208,16 +208,47 @@ Shader "Hidden/Freyja/CaisVisualProof"
         return fixed4(c * 0.25, 1);
     }
 
-    fixed4 fragDofCompose(v2f i) : SV_Target
+    // 0 em foco, até a força pedida fora dele; céu conta como distante.
+    float OutOfFocus(float2 uv)
     {
         float3 n;
-        float d = SampleDepthNormal(i.uv, n);
-        fixed4 sharp = tex2D(_MainTex, i.uv);
-        float3 blur = tex2D(_ProofDof, i.uv).rgb;
-        // fora de foco: depois da faixa; céu conta como distante
+        float d = SampleDepthNormal(uv, n);
         float coc = saturate((abs(d - _ProofDofParams.x) - _ProofDofParams.y * 0.5) / max(_ProofDofParams.y, 0.01));
-        coc = smoothstep(0.0, 1.0, coc) * _ProofDofParams.z;
-        sharp.rgb = lerp(sharp.rgb, blur, saturate(coc));
+        return smoothstep(0.0, 1.0, coc) * _ProofDofParams.z;
+    }
+
+    // Só o que está fora de foco entra no desfoque: sem isso, a cor de quem conversa vazaria para o fundo.
+    float4 fragDofDown(v2f i) : SV_Target
+    {
+        float2 t = _ProofTexel.xy * 0.5;
+        float2 o[4] = { float2(-t.x, -t.y), float2(t.x, -t.y), float2(-t.x, t.y), float2(t.x, t.y) };
+        float4 sum = 0;
+        for (int k = 0; k < 4; k++)
+        {
+            float w = OutOfFocus(i.uv + o[k]);
+            sum += float4(tex2Dlod(_MainTex, float4(i.uv + o[k], 0, 0)).rgb * w, w);
+        }
+        return sum * 0.25;
+    }
+
+    float4 DofBlur(v2f i, float2 dir)
+    {
+        const float w[5] = { 0.2270270, 0.1945946, 0.1216216, 0.0540541, 0.0162162 };
+        float2 step1 = dir * _ProofTexel.xy * _ProofBloomParams.w;
+        float4 c = tex2D(_MainTex, i.uv) * w[0];
+        for (int k = 1; k < 5; k++)
+            c += (tex2D(_MainTex, i.uv + step1 * k) + tex2D(_MainTex, i.uv - step1 * k)) * w[k];
+        return c;
+    }
+
+    float4 fragDofBlurH(v2f i) : SV_Target { return DofBlur(i, float2(1, 0)); }
+    float4 fragDofBlurV(v2f i) : SV_Target { return DofBlur(i, float2(0, 1)); }
+
+    fixed4 fragDofCompose(v2f i) : SV_Target
+    {
+        fixed4 sharp = tex2D(_MainTex, i.uv);
+        float4 blur = tex2D(_ProofDof, i.uv);
+        sharp.rgb = lerp(sharp.rgb, blur.rgb / max(blur.a, 1e-3), OutOfFocus(i.uv) * step(1e-3, blur.a));
         return sharp;
     }
 
@@ -568,6 +599,21 @@ Shader "Hidden/Freyja/CaisVisualProof"
         Pass { CGPROGRAM
             #pragma vertex vert
             #pragma fragment fragSharpen
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragDofDown
+            #pragma target 3.0
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragDofBlurH
+            #pragma target 3.0
+        ENDCG }
+        Pass { CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment fragDofBlurV
+            #pragma target 3.0
         ENDCG }
     }
     Fallback Off

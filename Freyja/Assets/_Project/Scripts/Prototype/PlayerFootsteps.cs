@@ -67,6 +67,8 @@ namespace Freyja.Prototype
                 if (!player.Body.isGrounded) return;
                 airborne = false;
                 Step(RunVolume * 1.25f, 0f);
+                Mark(leftFoot, true);
+                Mark(rightFoot, false);
                 return;
             }
             if (player.GroundSpeed <= 0.15f)
@@ -81,7 +83,10 @@ namespace Freyja.Prototype
             float width = Mathf.Abs(spread);
             bool growing = left == leftLeads && width > lastSpread;
             if (spreading && !growing && lastSpread > MinimumStride && Time.time - lastStep >= MinimumInterval)
+            {
                 Step(player.IsRunning ? RunVolume : WalkVolume, leftLeads ? -0.06f : 0.06f);
+                Mark(leftLeads ? leftFoot : rightFoot, leftLeads);
+            }
             spreading = growing || left != leftLeads;
             leftLeads = left;
             lastSpread = width;
@@ -93,6 +98,14 @@ namespace Freyja.Prototype
             LastGround = FindGround();
             StepCount++;
             FreyjaAudio.Play("Passo_" + LastGround, AudioBus.Effects, volume, 0.07f, pan);
+        }
+
+        // A pegada sai sob o pé que apoiou, no rumo do passo.
+        private void Mark(Transform foot, bool left)
+        {
+            Vector3 heading = player.PlanarVelocity.sqrMagnitude > .04f ? player.PlanarVelocity : transform.forward;
+            var at = new Vector3(foot.position.x, transform.position.y, foot.position.z);
+            GroundMarks.Footprint(at + transform.forward * .05f, heading, left);
         }
 
         private Ground FindGround()

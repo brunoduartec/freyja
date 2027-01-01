@@ -281,6 +281,7 @@ namespace Freyja.Prototype
                 fallGraph.Connect(fallen, 0, fallMixer, 1);
                 AnimationPlayableOutput.Create(fallGraph, "Marinheiro", sailor.Body).SetSourcePlayable(fallMixer);
                 fallGraph.Play();
+                HitStop.Hold(.12f);
             }
             float fall = Progress(t, 3.7f, 4.49f);
             fallMixer.SetInputWeight(0, 1 - fall);

@@ -33,6 +33,7 @@ namespace Freyja.Prototype
         private bool missingCameraReported;
         private bool runHeld;
         private bool jumpPressed;
+        private JumpGrace grace;
 
         public Transform CameraTransform
         {
@@ -125,6 +126,7 @@ namespace Freyja.Prototype
             HasMoveIntent = false;
             IsJumping = false;
             SetTraversalInput(false, false);
+            grace = default;
             body.enabled = wasEnabled;
         }
 
@@ -135,7 +137,7 @@ namespace Freyja.Prototype
             if (body == null || !body.enabled || deltaTime <= 0f)
                 return;
 
-            bool startJump = ControlEnabled && jumpPressed && body.isGrounded;
+            bool startJump = grace.Step(ControlEnabled, jumpPressed, body.isGrounded, IsJumping, deltaTime);
             jumpPressed = false;
             Vector3 desiredPlanarVelocity = Vector3.zero;
             if (ControlEnabled && moveInput.sqrMagnitude > 0f)
@@ -286,6 +288,7 @@ namespace Freyja.Prototype
             stairGroundNormal = Vector3.zero;
             verticalVelocity = 0f;
             IsJumping = false;
+            grace = default;
             SetTraversalInput(false, false);
         }
 
