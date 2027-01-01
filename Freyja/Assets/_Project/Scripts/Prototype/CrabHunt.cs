@@ -196,6 +196,19 @@ namespace Freyja.Prototype
             panels.Dialogue.ReceiveHat();
         }
 
+        /// <summary>Nilo ainda não ganhou o chapéu na corrida.</summary>
+        internal bool HatLoose => challenge != null && !Running && Stage != CrabChallenge.Stage.Done;
+
+        /// <summary>Achado na areia, à noite: a troca já não faz falta.</summary>
+        internal void FindHat()
+        {
+            if (!HatLoose) return;
+            challenge.Resume(CrabChallenge.Stage.Done, Misses);
+            if (hat != null) Destroy(hat);
+            hat = null;
+            panels.Dialogue.ReceiveHat(found: true);
+        }
+
         private static readonly string[] Units = { "", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove",
             "dez", "onze", "doze", "treze", "catorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove" };
         private static readonly string[] Tens = { "", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa" };

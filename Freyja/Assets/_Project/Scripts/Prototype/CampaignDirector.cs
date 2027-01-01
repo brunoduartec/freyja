@@ -268,7 +268,7 @@ namespace Freyja.Prototype
                 if (pending()) pending = null;
                 return;
             }
-            if (Day > Campaign.LastDay || scenes.IsPlaying) return;
+            if (Day > Campaign.LastDay || scenes.IsPlaying || scenes.AtNight) return;
             // Escondida da dupla no cais, Lara espera para falar de quem ficou.
             if (remark != null && SunUp && scenes.Free && !panels.Dialogue.HasLead(CinematicDirector.PierLead))
             {
@@ -300,7 +300,7 @@ namespace Freyja.Prototype
             if (scenes.Lizard.Held) scenes.Lizard.Escape();
             panels.Dialogue.CloseLead("PatrulhaNoCais");
             scenes.StopPatrol();
-            Action after = Day == 1 ? NightAtPier : Day < Campaign.LastDay ? Turn : Feast;
+            Action after = Day == 1 ? NightAtPier : Day < Campaign.LastDay ? Night : Feast;
             lost = null;
             // O fim do dia diz se a cura foi prova ou palpite (spec 245); Lara fala de manhã, até 85 caracteres.
             if (CuredToday) remark = ProvedToday ? "Você juntou as peças antes de entregar. Deu certo por mérito."
@@ -375,7 +375,16 @@ namespace Freyja.Prototype
         }
 
         private void NightAtPier() =>
-            Next(() => scenes.Perform("M02_NoiteNoBote", Police.Sleep, null, Turn));
+            Next(() => scenes.Perform("M02_NoiteNoBote", Police.Sleep, null, Night));
+
+        /// <summary>Nilo ganha a noite para andar sozinho (spec 258); a virada espera ele se deitar.</summary>
+        private void Night()
+        {
+            if (scenes.Nights is { } night) Next(night.Begin);
+            else Turn();
+        }
+
+        internal void EndNight() => Turn();
 
         private void Landing() =>
             Next(() => scenes.Perform("M05_Desembarque", null, null, () =>

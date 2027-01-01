@@ -53,6 +53,10 @@ namespace Freyja.Prototype.Cinematics
         internal CrabHunt Crabs { get; private set; }
         /// <summary>As outras missões da campanha (spec 243).</summary>
         internal MissionBoard Missions { get; private set; }
+        /// <summary>As duas noites para jogar (spec 258), ou nulo.</summary>
+        internal IslandNight Nights => nights != null ? nights : nights = Missions != null ? Missions.Get<IslandNight>() : null;
+        private IslandNight nights;
+        internal bool AtNight => Nights != null && Nights.Active;
         /// <summary>Lara e Breno andam com Nilo (spec 244).</summary>
         internal CompanionParty Party { get; private set; }
         /// <summary>Moradores fogem da chuva (spec 245).</summary>
