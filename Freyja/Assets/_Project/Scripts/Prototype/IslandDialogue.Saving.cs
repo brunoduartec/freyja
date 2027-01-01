@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace Freyja.Prototype
 {
-    // Caderno, perguntas, rostos e mapa na partida guardada (spec 245).
+    // Caderno, perguntas, lacunas, rostos e mapa na partida guardada (spec 245).
     public sealed partial class IslandDialogue
     {
         /// <summary>Muda sempre que Nilo anota, pergunta, conhece alguém ou chega a um lugar.</summary>
@@ -13,8 +13,10 @@ namespace Freyja.Prototype
                 int steps = 0;
                 // O próximo passo muda com quase tudo o que uma missão guarda.
                 foreach (var (scene, text) in leads) steps = (steps, scene, text).GetHashCode();
-                return (notebook.Count, askedTopics.Count, faces.All.Count, steps, visitedPlaces.Count, hypothesis, accusations.Mark, drawingDay,
-                    FirstMissionStarted).GetHashCode();
+                int words = 0;
+                foreach (var pair in filled) words = (words, pair.Key, string.Join("|", pair.Value)).GetHashCode();
+                return (notebook.Count, askedTopics.Count, faces.All.Count, steps, visitedPlaces.Count, words, accusations.Mark, drawingDay,
+                    FirstMissionStarted, compared.Count).GetHashCode();
             }
         }
 
@@ -62,6 +64,7 @@ namespace Freyja.Prototype
             game.NamedPlaces.AddRange(namedPlaces);
             game.VisitedPlaces.AddRange(visitedPlaces);
             game.Hypothesis = hypothesis;
+            foreach (var (part, given) in filled) game.Answers.Add(new SavedGame.Said { Who = part, Text = string.Join("|", given) });
             accusations.Capture(game);
             game.Compared.AddRange(compared);
             game.Pinned = pinnedEntry != null ? pinnedEntry.Id : string.Empty;
@@ -97,6 +100,10 @@ namespace Freyja.Prototype
             namedPlaces.UnionWith(game.NamedPlaces);
             visitedPlaces.UnionWith(game.VisitedPlaces);
             hypothesis = game.Hypothesis ?? string.Empty;
+            filled.Clear();
+            // Partida antiga não tem lacunas.
+            if (game.Answers != null)
+                foreach (SavedGame.Said answer in game.Answers) filled[answer.Who] = answer.Text.Split('|');
             accusations.Restore(game);
             compared.Clear();
             // Partida antiga não tem comparações.

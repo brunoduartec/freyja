@@ -44,6 +44,7 @@ namespace Freyja.Prototype.Tests
             });
             game.Suspect = "Rosa Marçal";
             game.Compared.Add("CaioOnRosa|DalvaOnRosa");
+            game.Answers.Add(new SavedGame.Said { Who = "celina-conta", Text = "n31|" });
             game.Lost = "Raul Marçal";
             game.Known.Add("Nuno Pires");
             game.Heard.Add(new SavedGame.Said { Who = "Nuno Pires", Text = "Fala baixo, seu Nilo." });
