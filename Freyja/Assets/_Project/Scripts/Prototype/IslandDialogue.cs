@@ -619,6 +619,7 @@ namespace Freyja.Prototype
                 registered = RegisterEntry(record, topic.Kind, source, TalkPlace, answer);
             }
 
+            if (!observation) Hear(speaker.Name, answer, Altered(speaker.Name) && answer == topic.Plain);
             string stamp = topic.Hand?.Invoke();
             BeginExchange();
             if (!observation) AddLine(LineKind.Question, topic.Question);

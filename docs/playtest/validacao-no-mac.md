@@ -192,3 +192,17 @@ Feito na nuvem, sem Unity 6. O shader foi desenhado num navegador com a areia e 
 4. **Tempo:** longe da água a pegada dura 2 min e meio. Na beira, some em uns 9 s. Com chuva, some cinco vezes mais depressa.
 5. **Moradores:** todos deixam rastro na areia e na terra, do tamanho do próprio pé. Seguir Artur ou Caio perto do cais e Tomás no lugar dos caranguejos. O rastro de Nilo não some por causa deles. Ver o custo no Profiler ao meio-dia.
 6. Na terra, a pegada lisa de antes continua igual. Patas, arrasto e mancha também.
+
+## 19. Regras ditas e festa ligada às curas (01/01, spec 259)
+
+Feito na nuvem, sem Unity 6. Só as regras foram testadas. Os atalhos ficam no F3.
+
+1. Importar, conferir o Console e rodar `MannersTests`, `FeastTiesTests` e `FeastDialogueTests`.
+2. **Regras:** no Dia 1, não falar com Dalva até as 10h30. Breno e Lara contam os três dias e o lagarto, sem atropelar cena nem conversa. O caderno guarda "Regras" e o objetivo mostra "Dia 1 de 3". Repetir falando com Dalva antes: a conversa deles não toca.
+3. **Jeito de falar:** "Anotar o jeito de falar" aparece para todos, cabe na tela com teclado e controle e não empurra outra opção para fora. Anotar o possuído e mais um objeto cura com prova; anotar alguém normal não prova nada.
+4. **Duas pistas:** na entrega, escolher uma terceira solta a mais antiga, e o contador mostra "n de 2".
+5. **Passeio:** curar antes das 17h e aceitar o convite. A pessoa anda até o píer (Dia 1), a cisterna (Dia 2) ou o largo (Dia 3) sem travar. O achado não flutua nem afunda. F3, `Passeio: começar o do dia`, pula a espera. Às 17h30 acaba sozinho.
+6. **Festa com curas:** os curados oferecem chamar uma casa, e mais uma com o passeio. Quem foi curado por palpite só oferece depois da explicação.
+7. **Festa com morte:** deixar alguém morrer no Dia 1. O enlutado entrega o objeto, ele fica no banco do largo perto da lista, e só então a casa vem. Na mesa, objetos assentam no tampo.
+8. **Última página:** quem trouxe quem e os lugares vazios cabem na página.
+9. Guardar e continuar no meio do passeio e com o objeto do luto na mão.

@@ -1,6 +1,8 @@
 # GDD — Freyja
 
-*Versão 0.7.8 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+*Versão 0.7.9 · Documento interno com spoilers · Freyja é o título definitivo escolhido pelo usuário em 13/11/2026.*
+
+**Changelog v0.7.9 (2027-01-01, spec 259; `docs/canon/decisoes-v0.7.9.md`).** As regras são ditas no Dia 1. A entrega aceita duas pistas, e o jeito de falar conta como fala. Quem foi curado ajuda a trazer casas à festa, e cada morte dos Dias 1 e 2 pede um gesto de luto.
 
 **Changelog v0.7.8 (2027-01-01; `docs/canon/decisoes-v0.7.8.md`).** Morte às escondidas: sem cura, o possuído atrai a vítima para trás de uma casa, grita e a apunhala. Só Nilo fica sabendo quem foi. Duas noites jogáveis, depois dos Dias 1 e 2. Quem foi possuído guarda lembranças de Maura.
 
@@ -48,7 +50,7 @@ Há muito tempo, Maura, uma bruxa boa, foi viver na ilha para encontrar paz e es
 
 A vila acredita que a bruxa era má; o jogador começa compartilhando essa versão. Pistas sobre sua vida e seus atos revelam gradualmente sua bondade, os conflitos dos moradores e a credibilidade de um idoso desacreditado. Esse idoso conheceu a bruxa pessoalmente e sabe que ela era boa. Ela lhe contou que a maldição acabaria quando fosse feita a festa de ações de graças e todos levassem algo de bom grado, sem saber que o faziam para encerrar a maldição. Ele tenta convencer os moradores a se unirem, mas é visto como louco e vive sozinho em uma casa pequena e afastada (a L4), entre as 12 moradias da ilha.
 
-O jogador precisa conhecer os moradores, entender seus conflitos e favorecer uma união sincera para realizar a festa. Revelar a condição da maldição não substitui a contribuição de bom grado e sem essa finalidade conhecida. O idoso nunca pode ser possuído nem morto por um possuído, pois entendia a bruxa. Ele é excluído tanto do sorteio de possessão quanto de todas as listas de vítimas. O idoso é Joaquim Neves, que vive sozinho na casa afastada L4. Todos significa os moradores vivos que ainda estejam na ilha no momento da festa. Mortos, moradores que partiram e visitantes não são participantes obrigatórios. O idoso é a única exceção entre os moradores: ele conhece a finalidade contra a maldição e também contribui de bom grado. O protagonista pode descobrir o segredo e não está entre os participantes obrigatórios.
+O jogador precisa conhecer os moradores, entender seus conflitos e favorecer uma união sincera para realizar a festa. Revelar a condição da maldição não substitui a contribuição de bom grado e sem essa finalidade conhecida. O idoso nunca pode ser possuído nem morto por um possuído, pois entendia a bruxa. Ele é excluído tanto do sorteio de possessão quanto de todas as listas de vítimas. O idoso é Joaquim Neves, que vive sozinho na casa afastada L4. Todos significa os moradores vivos que ainda estejam na ilha no momento da festa. Mortos, moradores que partiram e visitantes não são participantes obrigatórios. O idoso é a única exceção entre os moradores: ele conhece a finalidade contra a maldição e também contribui de bom grado. Quem foi curado convence uma casa, ou duas se Nilo refez com ele o trajeto de que lembra. A casa de quem morreu nos Dias 1 e 2 só vem depois do gesto de luto no largo (v0.7.9). O protagonista pode descobrir o segredo e não está entre os participantes obrigatórios.
 
 ## Ciclo diário da possessão
 
@@ -90,7 +92,7 @@ O caderno proposto guarda quem disse cada coisa e onde um objeto foi encontrado.
 
 Regras da spec 245, no código desde 29/12 e **ainda sem Play Mode**.
 
-- **Prova ou palpite.** Entregar à pessoa certa sempre cura. Com uma coisa achada e uma fala sobre ela, de origens distintas e que não sejam fala da própria pessoa, a escolha foi provada (spec 256). Sem isso, o caderno e Lara dizem que foi palpite. Uma peça que só cita o nome não é sinal.
+- **Prova ou palpite.** Entregar à pessoa certa sempre cura. Com uma coisa achada e uma fala sobre ela, de origens distintas e que não sejam fala da própria pessoa, a escolha foi provada (spec 256). Sem isso, o caderno e Lara dizem que foi palpite. Uma peça que só cita o nome não é sinal. A entrega aceita no máximo duas pistas, e o jeito de falar anotado por Nilo vale como fala (v0.7.9).
 - **Confrontar.** Dois registros respondem "Contradiz", "Apoia a mesma leitura" ou "Nada a concluir". O caderno nunca diz quem está possuído.
 
 | Dia | Possuído | Suspeitos que não são | Quem cobre a verdade |

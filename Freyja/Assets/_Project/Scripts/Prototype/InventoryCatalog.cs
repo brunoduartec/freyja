@@ -37,6 +37,7 @@ namespace Freyja.Prototype
             ["Chave_Cisterna"] = new Look("Item_Chave_Cisterna", "Uma chave pesada, com o ferro gasto na ponta."),
             ["Gravador"] = new Look("Item_Gravador", "Um gravador pequeno, com uma fita dentro."),
             ["Acendedor"] = new Look("Item_Acendedor", "Uma vara curta com pavio na ponta."),
+            ["Embrulho_Mesa"] = new Look("InventoryLunch", "Um embrulho pequeno, com nó. Guarda o lugar de alguém na mesa."),
             // Só na cena de demonstração.
             ["fishing-float"] = new Look("InventoryFloat", "Uma boia de madeira, vermelha e branca, com a tinta gasta."),
             ["line-spool"] = new Look("InventorySpool", "Linha enrolada num carretel de madeira.")

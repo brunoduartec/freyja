@@ -25,6 +25,7 @@ namespace Freyja.Prototype
             string subject = missed ?? person.Mood?.Invoke() ?? CurrentSubject(name);
             if (pending && !StillPossessed(name) && CanChat(name) && !(name == "Tomás Faria" && CrabsCalled)) subject = reply.Text;
             string line = Memory.Once(name, subject);
+            Hear(name, line, missed == null && Altered(name) && subject == CurrentSubject(name));
             // "a Nina" é a de quem o caderno fala; o luto dos outros não conta como visita.
             if (loss != null && VisitAfter(LostYesterday)?.Mourner.Substring(2) == name.Split(' ')[0]) CloseLead(LossLead);
             if (!first) return line ?? string.Empty;

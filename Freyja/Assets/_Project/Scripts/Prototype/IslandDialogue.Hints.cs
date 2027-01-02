@@ -61,7 +61,7 @@ namespace Freyja.Prototype
             PatrolNear = cinematics != null && cinematics.PatrolWithin(player.position, 24f),
             Nearby = Missions != null ? Missions.Get<MineMission>()?.MouthHint : null,
             AskJoaquim = Knows(EntryId.VillageBelief) && !Knows(EntryId.LizardCalms),
-            LizardUnexplained = CaughtLizard && !Knows(EntryId.LizardCalms),
+            LizardUnexplained = CaughtLizard && !Knows(EntryId.LizardCalms) && !RulesKnown,
             Lead = LatestSharedLead.Text,
             Ideas = Ideas(hour),
             Own = Missions != null ? Missions.HintFor(LatestSharedLead.Id) : null

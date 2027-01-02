@@ -107,6 +107,7 @@ namespace Freyja.Prototype.Missions
                 if (beat.Kind == CinematicScript.Move.Offer) busy.Add(new Vector2(beat.Target.x, beat.Target.z));
             List<string> dishes = FeastTable.Dishes(net == 1, Board.Get<FeastMission>().PathLit, ribbon == 2,
                 Dialogue.HasEntry(PumpMission.Canal), Dialogue.HasEntry);
+            dishes.AddRange(Board.Get<FeastMission>().Keepsakes);
             foreach ((string model, Vector3 place) in FeastTable.Lay(dishes, tables, busy))
                 take.Furnish(Put(model, take.Script.Anchor + place));
         }
@@ -168,7 +169,8 @@ namespace Freyja.Prototype.Missions
         {
             ["Jarra_Flores"] = (-.85f, .09f, .07f), ["Vela_Mesa"] = (1.25f, .08f, .08f), ["Toalha_Remendada"] = (2.3f, .18f, .13f),
             ["Caneca_Colada"] = (-1.05f, .06f, .05f), ["Pote_Sementes"] = (1.1f, .06f, .06f), ["Manta_Bordada"] = (-2.35f, .18f, .14f),
-            ["Tampa_Vasilha"] = (2.05f, .13f, .13f), ["Agulha_Osso"] = (-.65f, .09f, .03f), ["Balde"] = (2.7f, .19f, .18f)
+            ["Tampa_Vasilha"] = (2.05f, .13f, .13f), ["Agulha_Osso"] = (-.65f, .09f, .03f), ["Balde"] = (2.7f, .19f, .18f),
+            ["Papel_Dobrado"] = (-1.6f, .08f, .07f), ["Caderno_Aberto"] = (1.65f, .15f, .12f)
         };
 
         internal static (float X, float Z) Half(string model) => (Models[model].HalfX, Models[model].HalfZ);

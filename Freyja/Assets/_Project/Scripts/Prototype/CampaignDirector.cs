@@ -206,7 +206,7 @@ namespace Freyja.Prototype
             var pointed = new List<(string Source, string Id)>();
             if (marked == null) return pointed;
             foreach (int i in marked)
-                if (i >= 0 && i < sources.Count) pointed.Add(sources[i]);
+                if (i >= 0 && i < sources.Count && pointed.Count < Accusations.Pieces) pointed.Add(sources[i]);
             return pointed;
         }
 
@@ -460,6 +460,7 @@ namespace Freyja.Prototype
         }
 
         private void End() => Next(() => Conclude("O livro do que se reparte",
-            "Quarto amanhecer. Trinta em terra seria só um número.\n\n" + Reckoning, () => { }));
+            "Quarto amanhecer. Trinta em terra seria só um número.\n\n" + Reckoning +
+            (scenes.Missions?.Get<Missions.FeastMission>()?.Account() is { } table ? "\n" + table : ""), () => { }));
     }
 }

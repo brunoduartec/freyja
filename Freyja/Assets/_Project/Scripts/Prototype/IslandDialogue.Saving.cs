@@ -58,6 +58,7 @@ namespace Freyja.Prototype
                     if (askedTopics.Contains(resident.Topics[i])) game.Asked.Add(keys[i]);
             }
             Memory.Capture(game);
+            CaptureManners(game);
             game.Wondered.AddRange(wondered);
             foreach (var (name, reply) in unfinished)
                 if (reply.Day == StoryDay) game.Unfinished.Add(new SavedGame.Said { Who = name, Text = reply.Text });
@@ -93,6 +94,7 @@ namespace Freyja.Prototype
                     if (asked.Contains(keys[i])) askedTopics.Add(resident.Topics[i]);
             }
             Memory.Restore(game);
+            RestoreManners(game);
             wondered.Clear();
             wondered.AddRange(game.Wondered);
             unfinished.Clear();

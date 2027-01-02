@@ -9,7 +9,7 @@ namespace Freyja.Prototype
     public static class NotebookTitles
     {
         public const int Longest = 28;
-        private const string Death = "morte_", Delivery = "entrega_", Scream = "grito_", Seen = "vi_";
+        private const string Death = "morte_", Delivery = "entrega_", Scream = "grito_", Seen = "vi_", Seat = "lugar_";
 
         public static readonly IReadOnlyDictionary<string, string> ById = new Dictionary<string, string>
         {
@@ -33,6 +33,7 @@ namespace Freyja.Prototype
             ["RosaCrossedNames"] = "Os nomes riscados",
             ["CaioTired"] = "Só cansado, diz Caio",
             ["CaioAdmits"] = "Caio admite o medo",
+            ["Regras"] = "O que se diz na fonte",
             ["VillageBelief"] = "O dia em que falta um",
             ["LizardCalms"] = "O bicho que acalma",
             ["NunoNumbers"] = "Nuno chama por número",
@@ -160,6 +161,9 @@ namespace Freyja.Prototype
             ["lembranca_1"] = "A mulher da mala",
             ["lembranca_2"] = "A noite da vasilha",
             ["lembranca_3"] = "A mesa onde ninguém sentou",
+            ["passeio_1"] = "A mala sem dono",
+            ["passeio_2"] = "A marca da vasilha",
+            ["passeio_3"] = "Dez casas, uma mesa",
             ["pesadelo_1"] = "O sonho do cais",
             ["pesadelo_2"] = "O sonho da prateleira",
             ["pesadelo_3"] = "O sonho dos pratos"
@@ -168,6 +172,7 @@ namespace Freyja.Prototype
         /// <summary>Um objeto examinado já tem nome próprio e fica com ele.</summary>
         public static string Of(string id, string source) =>
             ById.TryGetValue(id, out string title) ? title : id.StartsWith(Death) ? "A morte de " + source : id.StartsWith(Delivery) ? "A entrega do lagarto" :
-            id.StartsWith(Scream) ? "Uma voz sem dono" : id.StartsWith(Seen) ? "O que só eu vi" : source;
+            id.StartsWith(Scream) ? "Uma voz sem dono" : id.StartsWith(Seen) ? "O que só eu vi" :
+            id.StartsWith(Seat) ? "O lugar guardado" : Manners.Is(id) ? Manners.Origin(source) : source;
     }
 }

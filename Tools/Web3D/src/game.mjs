@@ -5,10 +5,17 @@ import { activeLeads, currentObjective, idleHint, initialKnown } from '../rules/
 import { createLog, exportLog, logEvent } from '../rules/session-log.mjs';
 import { Island } from './ilha.mjs';
 
+// Dois jeitos de gastar o dia (spec 259): cada ação gasta luz, ou o relógio corre sozinho enquanto Nilo anda, como no Unity.
+// No Unity a hora dura 90 s; aqui dura 45, porque a ilha é menor. Conversa e caderno param o relógio nos dois.
+export const HOUR_SECONDS = 45, DAY_HOURS = 10;
+
 
 export class Game {
-  constructor(data, { seed = Math.floor(Math.random() * 4294967296), saved = null, ilha = null } = {}) {
+  constructor(data, { seed = Math.floor(Math.random() * 4294967296), saved = null, ilha = null, pace = 'acao' } = {}) {
     this.data = data;
+    this.pace = saved ? saved.pace ?? 'acao' : pace; // 'acao' ou 'corrido'
+    this.ran = saved?.ran ?? 0;          // segundos corridos desde a última fração de luz
+    this.played = saved?.played ?? 0;    // segundos de jogo, para comparar os dois jeitos
     this.ilha = new Island(data.island?.day ?? 1, saved?.ilha ?? ilha);
     this.items = new Set(saved?.items);       // o que Nilo carrega no bolso
     this.choices = saved?.choices ?? {};      // escolhas que alguém vai lembrar
@@ -53,10 +60,31 @@ export class Game {
       state: { ...this.state, dialogue: null }, day: this.day, log: this.log, done: [...this.done],
       seenLeads: [...this.seenLeads], knownAt: [...this.knownAt], sinceClue: this.sinceClue, sunset: this.sunset, signs: this.signs,
       outs: this.outs, accused: this.accused, told: [...this.told],
-      ilha: this.ilha.save(), pairs: this.pairs, cleared: this.cleared, items: [...this.items], choices: this.choices,
+      ilha: this.ilha.save(), pace: this.pace, ran: this.ran, played: this.played, pairs: this.pairs, cleared: this.cleared, items: [...this.items], choices: this.choices,
     };
   }
 
+  get flows() { return this.pace === 'corrido'; }
+  get step() { return HOUR_SECONDS * DAY_HOURS / this.data.clock.actions; }
+  // O relógio que corre sozinho. Devolve true quando a luz baixou mais um ponto.
+  tick(dt) {
+    if (!this.flows || this.over || this.day.over || this.day.remaining <= 0) return false;
+    this.ran += dt;
+    if (this.ran < this.step) return false;
+    this.ran -= this.step;
+    this.day = { ...this.day, remaining: this.day.remaining - 1 };
+    return true;
+  }
+  // Minutos desde a meia-noite: o dia vai das 8h às 18h.
+  get minutes() {
+    const part = (this.spent + (this.flows && this.day.remaining > 0 ? this.ran / this.step : 0)) / this.data.clock.actions;
+    return 8 * 60 + Math.floor(part * DAY_HOURS * 60 / 5 + 1e-6) * 5;
+  }
+  cost(actions) {
+    if (!this.flows) return `${actions} ações`;
+    const minutes = Math.round(actions / this.data.clock.actions * DAY_HOURS * 12) * 5;
+    return `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, '0')}`;
+  }
   get spent() { return this.data.clock.actions - this.day.remaining; }
   get over() { return Boolean(this.sunset); }
   evidence(id) { return this.data.evidence.find(item => item.id === id); }
@@ -155,7 +183,7 @@ export class Game {
     const result = applyAction(this.data, this.state, { type, interactionId: id, evidenceId: interaction.responseToEvidenceId });
     if (!result.ok) return null;
     this.state = result.state;
-    if (type !== 'present' && !interaction.free) this.day = spendAction(this.day, type === 'talk' && this.done.has(id) ? 'reread' : type).day;
+    if (!this.flows && type !== 'present' && !interaction.free) this.day = spendAction(this.day, type === 'talk' && this.done.has(id) ? 'reread' : type).day;
     this.done.add(id);
     this.log = logEvent(this.log, type, { interactionId: id, evidenceId: interaction.responseToEvidenceId, remaining: this.day.remaining });
     for (const lead of leads) {
@@ -208,9 +236,9 @@ export class Game {
   get holding() { return this.day.caterpillar === 'held'; }
 
   catchLizard() {
-    const result = takeCaterpillar(this.data, this.day, this.state.knownEvidence);
+    const before = this.day.remaining, result = takeCaterpillar(this.data, this.day, this.state.knownEvidence);
     if (result.ok) {
-      this.day = result.day;
+      this.day = this.flows ? { ...result.day, remaining: before } : result.day;
       this.log = logEvent(this.log, 'take', { remaining: this.day.remaining });
     }
     return result.ok;
@@ -254,7 +282,7 @@ export class Game {
   nudge() {
     if (this.over || this.day.over) return null;
     const once = (key, text) => { this.told.add(key); return text; }, left = this.day.remaining, source = this.lizardSource();
-    if (!this.told.has('late') && left <= 5 && left > 1 && !source) return once('late', `Lara: «Só mais ${left} ações, gênio. Mesmo sem certeza, entrega o lagarto. Pior é esperar o grito.»`);
+    if (!this.told.has('late') && left <= 5 && left > 1 && !source) return once('late', `Lara: «${this.flows ? 'O sol já tá baixando' : `Só mais ${left} ações`}, gênio. Mesmo sem certeza, entrega o lagarto. Pior é esperar o grito.»`);
     if (!this.told.has('ready') && !this.accused && this.ready) return once('ready', 'Lara: «Já dá pra apontar alguém, gênio. Abre o caderno e escreve de quem você desconfia.»');
     if (!this.told.has('lizard') && source && this.spent >= this.data.clock.actions * .35) {
       return once('lizard', `Breno: «E o bicho rosa, Nilão? Sem ele não adianta saber quem é. ${source.type === 'place' ? `Vamos olhar: ${source.id}.` : `Pergunta pra ${this.person(source.id).name.split(' ')[0]}.`}»`);
@@ -370,5 +398,8 @@ export class Game {
     return this.sunset;
   }
 
-  report() { return exportLog(this.log, this.day, this.state.knownEvidence, Object.fromEntries(this.knownAt)); }
+  report() {
+    const out = JSON.parse(exportLog(this.log, this.day, this.state.knownEvidence, Object.fromEntries(this.knownAt)));
+    return JSON.stringify({ ...out, tempo: this.pace, segundos: Math.round(this.played) }, null, 2);
+  }
 }

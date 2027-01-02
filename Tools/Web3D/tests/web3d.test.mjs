@@ -403,3 +403,32 @@ test('casa de Rosa: ela abre a porta, os objetos se alcançam a pé e a folha mu
   assert.ok(seen.size < 2000);
   for (const [id, { at: [x, z] }] of Object.entries(SPOTS)) assert.ok([...seen].some(k => { const [i, j] = k.split(',').map(Number); return Math.hypot(i / 2 - x, j / 2 - z) < 1.5; }), id);
 });
+
+// Um assunto que gasta luz no tempo por ação.
+const costly = game => game.data.characters.flatMap(c => game.topics({ type: 'character', id: c.id })).find(t => !t.free && !t.done).id;
+
+test('relógio corrido: perguntar não gasta luz, andar gasta, e o dia chega ao fim', () => {
+  const data = cases[0], game = new Game(data, { seed: 1, pace: 'corrido' }), total = data.clock.actions;
+  hear(game, costly(game));
+  assert.equal(game.day.remaining, total);
+  assert.equal(game.tick(game.step - .5), false);
+  const copy = new Game(data, { saved: JSON.parse(JSON.stringify(game.save())) });
+  assert.ok(copy.flows && copy.tick(1));
+  assert.equal(copy.day.remaining, total - 1);
+  assert.equal(copy.minutes, 8 * 60 + 25);
+  for (let i = 0; i < 2000; i += 1) copy.tick(1);
+  assert.equal(copy.day.remaining, 0);
+  assert.equal(copy.minutes, 18 * 60);
+  assert.ok(copy.turned);
+  assert.equal(copy.cost(3), '1h15');
+  assert.equal(JSON.parse(copy.report()).tempo, 'corrido');
+});
+
+test('tempo por ação: o relógio só anda com uma ação', () => {
+  const data = cases[0], game = new Game(data, { seed: 1 });
+  assert.equal(game.tick(9999), false);
+  hear(game, costly(game));
+  assert.equal(game.day.remaining, data.clock.actions - 1);
+  assert.equal(game.cost(3), '3 ações');
+  assert.equal(JSON.parse(game.report()).tempo, 'acao');
+});

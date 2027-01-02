@@ -204,6 +204,8 @@ namespace Freyja.Prototype.Missions
         {
             walker = Player.GetComponent<CaisPlayerController>();
             PrepareReturns();
+            PrepareSeats();
+            PrepareCallers();
             PrepareHouses();
             PrepareReport();
             GameObject list = Put("Quadro", Ground(Easel), 225f);
@@ -272,7 +274,121 @@ namespace Freyja.Prototype.Missions
 
         // As casas
 
-        private bool Willing(House house) => Campaign.Grudge(house.Name) == null && Ready(house);
+        private bool Willing(House house) => Campaign.Grudge(house.Name) == null && Seated(house) && Ready(house);
+
+        // Os lugares de quem morreu (spec 259)
+
+        // 1, o objeto está com Nilo; 2, no banco do largo.
+        private readonly Dictionary<string, int> seats = new Dictionary<string, int>();
+        private readonly Dictionary<string, GameObject> keepsakes = new Dictionary<string, GameObject>();
+        // Junto da lista, que fica a um passo.
+        private static readonly Vector3 Bench = new Vector3(400f, 7.04f, -5f);
+
+        private int SeatOf(string dead) => seats.TryGetValue(dead, out int state) ? state : 0;
+
+        /// <summary>Quem desta casa morreu e ainda não tem lugar guardado; nulo, ninguém.</summary>
+        private string Unseated(House house) =>
+            FeastTies.Seats.Keys.FirstOrDefault(dead => Campaign.IsDead(dead) && Prototype.Campaign.HouseOf(dead) == house.Name && SeatOf(dead) < 2);
+
+        private bool Seated(House house) => Unseated(house) == null;
+
+        private void PrepareSeats()
+        {
+            foreach (var (dead, seat) in FeastTies.Seats)
+            {
+                House house = houses.First(one => one.Name == Prototype.Campaign.HouseOf(dead));
+                bool Waits() => Inviting && Campaign.IsDead(dead) && SeatOf(dead) == 0;
+                Talk(seat.Mourner, seat.Question, seat.Answer, null, () => Waits() && !Campaign.IsDead(seat.Mourner), () =>
+                {
+                    seats[dead] = 1;
+                    Dialogue.Give(FeastTies.Parcel, "Embrulho para a mesa", seat.Thing + ", para o banco do largo.");
+                    Follow();
+                });
+                foreach (var (person, answer) in seat.Kin)
+                    Talk(person, Invitation, answer, null, () => Inviting && !house.Coming && !Campaign.IsDead(person) && Campaign.IsDead(dead) &&
+                        SeatOf(dead) < 2 && Campaign.Grudge(house.Name) == null && !Campaign.Owes(person), () =>
+                    {
+                        house.Asked = true;
+                        Follow();
+                    });
+            }
+            Spot(Bench + Vector3.up * .5f, 2.2f, () => Carried is { } dead ? "Guardar o lugar de " + dead.Split(' ')[0] : null, () =>
+            {
+                string dead = Carried;
+                seats[dead] = 2;
+                // Com dois lutos ao mesmo tempo, o outro embrulho continua na bolsa.
+                if (Carried == null) Dialogue.Take(FeastTies.Parcel);
+                MissionBoard.Sound("Item_Pano", .6f);
+                ShowKeepsakes();
+                string name = dead.Split(' ')[0];
+                Board.Win("Lugar guardado", $"{FeastTies.Seats[dead].Thing} espera a mesa no largo", Bench);
+                Dialogue.Note("lugar_" + dead, false, "Banco do largo", "Largo", $"Deixei no banco do largo o que a família escolheu para o lugar de {name}: {FeastTies.Seats[dead].Thing}.");
+                Follow();
+            }, reaching: true);
+        }
+
+        private string Carried => seats.FirstOrDefault(pair => pair.Value == 1).Key;
+
+        private void ShowKeepsakes()
+        {
+            int nth = 0;
+            foreach (string dead in FeastTies.Seats.Keys)
+            {
+                if (SeatOf(dead) != 2) continue;
+                if (!keepsakes.ContainsKey(dead))
+                    keepsakes[dead] = Put(FeastTies.Seats[dead].Model, Ground(Bench + Vector3.right * (.3f * nth - .15f)), 20f * nth);
+                nth++;
+            }
+        }
+
+        /// <summary>O que vai à mesa da festa no lugar de quem morreu.</summary>
+        internal IEnumerable<string> Keepsakes => FeastTies.Seats.Where(pair => SeatOf(pair.Key) == 2).Select(pair => pair.Value.Model);
+
+        // Quem voltou a si ajuda a chamar (spec 259)
+
+        private readonly HashSet<string> callers = new HashSet<string>();
+        private readonly Dictionary<string, List<string>> brought = new Dictionary<string, List<string>>();
+
+        private int CuredOn(string person) => FeastTies.CuredOn(person, day => Scenes.HasPlayed(Prototype.Campaign.Cure(day)));
+
+        /// <summary>Alguém que voltou a si e ainda não foi chamado a ajudar; nulo, ninguém.</summary>
+        private string FreeCaller => FeastTies.Callers.Keys.FirstOrDefault(person => !callers.Contains(person) && CuredOn(person) > 0 && !Campaign.Owes(person));
+
+        private void PrepareCallers()
+        {
+            foreach (var (person, caller) in FeastTies.Callers)
+                Talk(person, FeastTies.Ask, caller.Answer, null, () => Inviting && !callers.Contains(person) && CuredOn(person) > 0 && !Campaign.Owes(person) &&
+                    houses.Any(house => !house.Coming), () =>
+                {
+                    callers.Add(person);
+                    Follow();
+                });
+        }
+
+        // Cada casa vem assim que nada mais a segura: a visita abre a porta, mas não resolve o que Nilo deve.
+        private void AnswerCallers()
+        {
+            if (!Inviting || Board.Paused) return;
+            foreach (string person in callers)
+            foreach (string name in FeastTies.HousesOf(person, Board.Get<MemoryWalk>()?.Walked(CuredOn(person)) == true))
+            {
+                House house = houses.First(one => one.Name == name);
+                if (house.Coming || !Willing(house) || house.People.All(Campaign.IsDead)) continue;
+                if (!brought.TryGetValue(person, out List<string> list)) brought[person] = list = new List<string>();
+                if (!list.Contains(name)) list.Add(name);
+                Accept(house, person);
+                // Um aviso de cada vez.
+                return;
+            }
+        }
+
+        /// <summary>A parte da festa na última página.</summary>
+        internal string Account()
+        {
+            List<string> lost = Prototype.Campaign.Victims.Where(Campaign.IsDead).ToList();
+            return FeastTies.Account(brought.Select(pair => (pair.Key, (IReadOnlyList<string>)pair.Value.Where(name => houses.First(house => house.Name == name).Coming).ToList())),
+                lost.Where(dead => SeatOf(dead) == 2).ToList(), lost.Where(dead => SeatOf(dead) != 2).ToList());
+        }
 
         private bool Ready(House house) => house.Name switch
         {
@@ -289,7 +405,7 @@ namespace Freyja.Prototype.Missions
                 string invitation = house.People.Length == (reply.Loss == null ? 1 : 2) ? "Vai ter mesa no largo hoje. Você vem?" : Invitation;
                 Talk(reply.Person, invitation, reply.Answer, null, () => Asks() && Willing(house), () => Accept(house));
                 if (reply.Refusal != null)
-                    Talk(reply.Person, invitation, reply.Refusal, null, () => Asks() && Campaign.Grudge(house.Name) == null && !Ready(house), () =>
+                    Talk(reply.Person, invitation, reply.Refusal, null, () => Asks() && Campaign.Grudge(house.Name) == null && Seated(house) && !Ready(house), () =>
                     {
                         house.Asked = true;
                         Follow();
@@ -326,13 +442,14 @@ namespace Freyja.Prototype.Missions
                     });
         }
 
-        private void Accept(House house)
+        private void Accept(House house, string caller = null)
         {
             house.Coming = true;
             MissionBoard.Sound("Etapa", .7f);
             int left = houses.Count(other => !other.Coming);
             if (left == 0) Board.Win("Mesa completa", "Cada casa leva o que quis levar", Player.position);
-            else Dialogue.Tell(left == 1 ? $"A casa {house.Name} vem. Falta uma casa." : $"A casa {house.Name} vem. Faltam {left} casas.");
+            else Dialogue.Tell((caller == null ? $"A casa {house.Name} vem. " : $"{caller.Split(' ')[0]} chamou a casa {house.Name}. Ela vem. ") +
+                (left == 1 ? "Falta uma casa." : $"Faltam {left} casas."));
             Follow();
         }
 
@@ -504,6 +621,7 @@ namespace Freyja.Prototype.Missions
                     house.Asked = true;
                     Dialogue.Tell($"A casa {house.Name} voltou atrás. {hurt.Split(' ')[0]} quer saber como eu sabia.");
                 }
+            AnswerCallers();
             Follow();
         }
 
@@ -523,11 +641,14 @@ namespace Freyja.Prototype.Missions
                     : Dialogue.Has(Tape) ? "Devolver a gravação a Rosa, no cais."
                     : !Inviting ? Everything ? "No terceiro dia, chamar cada casa para a mesa do largo." : "Antes da mesa, devolver o que não é seu: a chave da escola, a da cisterna, a gravação de Rosa. E ler a lista no largo."
                     : stuck != null && Campaign.Grudge(stuck.Name) is { } hurt ? $"Contar a {hurt.Split(' ')[0]} que foi palpite. Sem isso, a casa {stuck.Name} não vem."
+                    : Carried is { } gone ? $"Guardar o lugar de {gone.Split(' ')[0]} no banco do largo, perto da lista."
+                    : stuck != null && Unseated(stuck) is { } missed ? $"Falar com {FeastTies.Seats[missed].Mourner.Split(' ')[0]} sobre o lugar de {missed.Split(' ')[0]} na mesa."
                     : stuck != null ? stuck.Name switch
                     {
                         "Marçal" => "Pedir a Lara a gravação de Rosa.", "Faria" => "Procurar a chave da sala, num prego da parede da escola.",
                         "Seixas" => "Buscar a chave da cisterna com Cecília, no salão até as 11h e depois no largo, ou na mesa da casa dela.", _ => "Ler a lista da mesa, no largo, e conferir os nomes riscados."
                     }
+                    : left.Length > 0 && FreeCaller is { } friend ? $"Pedir a {friend.Split(' ')[0]} que ajude a chamar as casas."
                     : left.Length > 0 ? "Chamar as casas para a mesa do largo: " + string.Join(", ", left.Take(3)) + (left.Length > 3 ? $" e mais {left.Length - 3}." : ".")
                     : Lit < lamps.Count ? Dialogue.Has(Lighter) ? "Acender os dez lampiões, do cais ao largo, antes de escurecer."
                         : Campaign.IsDead("Marina Costa") ? "Buscar o acendedor na bancada do Armazém do cais." : "Pedir o acendedor a Marina, perto da casa dela, acima da casa dos Batista."
@@ -540,7 +661,7 @@ namespace Freyja.Prototype.Missions
         private House Stuck => houses.FirstOrDefault(house => house.Asked && !house.Coming && !Willing(house));
 
         /// <summary>Falta entregar ou buscar algo certo, e o caderno já diz o quê.</summary>
-        private bool OnErrand => Dialogue.Has(RoomKey) || Dialogue.Has(CisternKey) && !Campaign.IsDead("Osvaldo Seixas") || Dialogue.Has(Tape) || Stuck != null;
+        private bool OnErrand => Dialogue.Has(RoomKey) || Dialogue.Has(CisternKey) && !Campaign.IsDead("Osvaldo Seixas") || Dialogue.Has(Tape) || Carried != null || Stuck != null;
 
         private bool Everything => room && water && tape && listed;
 
@@ -567,6 +688,10 @@ namespace Freyja.Prototype.Missions
                 page.Write("pediu " + house.Name, house.Asked);
             }
             for (int i = 0; i < lamps.Count; i++) page.Write("lampiao" + i, lamps[i].Lit);
+            foreach (var (dead, state) in seats) page.Write("lugar " + dead, state);
+            foreach (string person in callers) page.Write("chama " + person, true);
+            foreach (var (person, list) in brought)
+                foreach (string house in list) page.Write("trouxe " + person + house, true);
         }
 
         /// <summary>Os lampiões acendem no primeiro <see cref="Update"/>, que confere o dia.</summary>
@@ -582,6 +707,18 @@ namespace Freyja.Prototype.Missions
                 house.Asked = page.Is("pediu " + house.Name);
             }
             for (int i = 0; i < lamps.Count; i++) lamps[i].Lit = page.Is("lampiao" + i);
+            seats.Clear();
+            foreach (string dead in FeastTies.Seats.Keys)
+                if (page.Count("lugar " + dead) is var state && state > 0) seats[dead] = state;
+            ShowKeepsakes();
+            callers.Clear();
+            brought.Clear();
+            foreach (string person in FeastTies.Callers.Keys)
+            {
+                if (!page.Is("chama " + person)) continue;
+                callers.Add(person);
+                brought[person] = houses.Where(house => page.Is("trouxe " + person + house.Name)).Select(house => house.Name).ToList();
+            }
         }
 
         internal override IEnumerable<(string Name, Action Go)> Rehearsals

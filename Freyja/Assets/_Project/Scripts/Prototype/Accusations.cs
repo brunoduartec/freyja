@@ -138,10 +138,10 @@ namespace Freyja.Prototype
         /// <summary>
         /// Acrescenta ou tira uma peça da escolha. Com as duas já escolhidas, a nova entra no lugar da mais antiga.
         /// </summary>
-        internal static void Toggle(List<string> chosen, string piece)
+        internal static void Toggle<T>(List<T> chosen, T piece)
         {
             if (chosen.Remove(piece)) return;
-            if (chosen.Count == Pieces) chosen.RemoveAt(0);
+            if (chosen.Count >= Pieces) chosen.RemoveAt(0);
             chosen.Add(piece);
         }
 

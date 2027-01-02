@@ -86,6 +86,11 @@ button:focus-visible, canvas:focus-visible { outline:3px solid var(--sun); outli
 #title > * { width:100%; max-width:460px; margin-inline:auto; }
 #title h1 { font-size:68px; font-weight:800; letter-spacing:-.01em; }
 #title p { margin:4px auto 16px; font-size:18px; }
+#pace { margin-bottom:14px; }
+#pace > div { display:flex; gap:8px; margin:6px 0; }
+#pace button { flex:1; padding:9px 12px; background:#fff4df22; color:var(--cream); font-weight:700; border:2px solid transparent; }
+#pace button[aria-pressed=true] { background:var(--cream); color:var(--ink); }
+#pace small { display:block; min-height:2.6em; font-size:15px; line-height:1.3; }
 #days { display:grid; gap:9px; }
 #days button { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 16px; text-align:left; background:var(--cream); color:var(--ink); font-weight:700; }
 #days button.go { background:var(--pink); color:var(--deep); }
