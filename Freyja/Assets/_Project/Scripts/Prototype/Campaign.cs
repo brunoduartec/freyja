@@ -128,8 +128,8 @@ namespace Freyja.Prototype
             return (found[Math.Min(thing, told)], found[Math.Max(thing, told)]);
         }
 
-        /// <summary>A voz na escola: Nilo a anotou como fato, mas ela é uma fala.</summary>
-        internal static bool IsVoice(string id) => id is "C11" or "M05_Voz";
+        /// <summary>A voz na escola e o jeito de falar: Nilo anotou como fato, mas são falas.</summary>
+        internal static bool IsVoice(string id) => id is "C11" or "M05_Voz" || Manners.Is(id);
 
         /// <summary>Um sinal que se acha ou se faz, e não uma fala.</summary>
         internal static bool IsThing(string id) => id != null && signs.ContainsKey(id) && things.ContainsKey(id) && !IsVoice(id);
@@ -140,7 +140,7 @@ namespace Freyja.Prototype
             var found = new List<(string Origin, string Id)>();
             foreach (var (source, id) in pieces)
             {
-                if (id == null || !signs.TryGetValue(id, out var sign) || sign.Resident != resident) continue;
+                if (!Signals(id, resident)) continue;
                 string origin = OriginOf(id, source);
                 if (!string.IsNullOrWhiteSpace(origin) && origin != resident && !found.Exists(one => one.Origin == origin)) found.Add((origin, id));
             }
@@ -149,10 +149,12 @@ namespace Freyja.Prototype
 
         /// <summary>De quem ou de onde veio o registro: a voz ouvida duas vezes é uma só.</summary>
         internal static string OriginOf(string id, string source) =>
+            Manners.Is(id) ? Manners.Origin(Manners.Resident(id)) :
             id != null && signs.TryGetValue(id, out var sign) && sign.Origin != null ? sign.Origin : source;
 
         /// <summary>O registro foi escrito como sinal desta pessoa, possuída ou não.</summary>
-        internal static bool Signals(string id, string resident) => id != null && signs.TryGetValue(id, out var sign) && sign.Resident == resident;
+        internal static bool Signals(string id, string resident) => Manners.Is(id) ? Manners.HasChanged(id) && Manners.Resident(id) == resident :
+            id != null && signs.TryGetValue(id, out var sign) && sign.Resident == resident;
 
         // Como a última página chama o que não é fala de ninguém.
         private static readonly Dictionary<string, string> things = new()
@@ -167,7 +169,7 @@ namespace Freyja.Prototype
         internal static string Reason(string resident, IEnumerable<(string Source, string Id)> pieces)
         {
             if (!Sustained(resident, pieces)) return null;
-            string Name((string Origin, string Id) one) => things.TryGetValue(one.Id, out string thing) ? thing : one.Origin.Split(' ')[0];
+            string Name((string Origin, string Id) one) => Manners.Is(one.Id) ? "o jeito de falar" : things.TryGetValue(one.Id, out string thing) ? thing : one.Origin.Split(' ')[0];
             var (first, second) = Pair(Witnesses(resident, pieces)).Value;
             return Name(first) + " e " + Name(second);
         }

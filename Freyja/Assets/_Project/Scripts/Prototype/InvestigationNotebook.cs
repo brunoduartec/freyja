@@ -334,6 +334,8 @@ namespace Freyja.Prototype
             bool registered = record != null && RegisterEntry(record, EntryKind.Depoimento, speaker.Name, TalkPlace, reaction);
             BeginExchange();
             AddLine(LineKind.Question, "Pista mostrada · " + entry.Title);
+            Hear(speaker.Name, reaction, reaction != null && StoryDay == 1 && Altered(speaker.Name) &&
+                (reaction == Strange(speaker.Name, entry.Id) || speaker.Name == "Artur Marçal" && reaction == ArturOn(entry.Id, true, false)));
             RespondToEvidence(reaction, registered, ResidentGestures.Reading[speaker.Name]);
             if (registered) FocusNextTopic();
         }

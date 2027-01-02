@@ -102,7 +102,7 @@ namespace Freyja.Prototype
                 }
                 index++;
             }
-            focusedChoice = index + 1; // Encerrar, depois de Mostrar.
+            focusedChoice = index + (MannerToNote != null ? 2 : 1); // Encerrar, depois de Anotar e Mostrar.
         }
 
         private Topic AvailableTopic(int index)
@@ -123,11 +123,12 @@ namespace Freyja.Prototype
         private void HandleChoiceInput()
         {
             int topics = CountTopics();
-            int count = topics + 2;
+            bool manner = MannerToNote != null;
+            int show = topics + (manner ? 1 : 0), leave = show + 1, count = show + 2;
             Vector2Int step = IslandInput.Step;
             if (step.y != 0) focusedChoice = (focusedChoice - step.y + count) % count;
             // Mostrar e Encerrar ficam lado a lado.
-            else if (step.x != 0 && focusedChoice >= topics) focusedChoice = step.x > 0 ? topics + 1 : topics;
+            else if (step.x != 0 && focusedChoice >= show) focusedChoice = step.x > 0 ? leave : show;
             if (IslandInput.Scroll != 0f) ScrollConversation(IslandInput.Scroll * 420f * Time.unscaledDeltaTime);
 
             Keyboard keyboard = Keyboard.current;
@@ -142,8 +143,9 @@ namespace Freyja.Prototype
 
             if (!IslandInput.Confirm) return;
             IslandInput.Use();
-            if (focusedChoice == topics + 1) ClosePanel();
-            else if (focusedChoice == topics) OpenEvidencePicker();
+            if (focusedChoice == leave) ClosePanel();
+            else if (focusedChoice == show) OpenEvidencePicker();
+            else if (focusedChoice == topics) WriteManner();
             else SelectTopic(AvailableTopic(focusedChoice));
         }
 
@@ -181,7 +183,9 @@ namespace Freyja.Prototype
             float rowWidth = area.width - inset * 2f;
             float textWidth = rowWidth - numberWidth - 6f;
             float actionHeight = choiceExit.lineHeight + 9f;
-            float blockHeight = inset * 2f + actionHeight + 5f;
+            bool manner = MannerToNote != null;
+            int show = topics + (manner ? 1 : 0);
+            float blockHeight = inset * 2f + actionHeight * (manner ? 2f : 1f) + 5f;
             for (int i = 0; i < topics; i++) blockHeight += ChoiceHeight(AvailableTopic(i), textWidth);
 
             var block = new Rect(area.x, area.yMax - blockHeight, area.width, blockHeight);
@@ -207,11 +211,23 @@ namespace Freyja.Prototype
 
             IslandUiArt.Fill(new Rect(block.x + inset, y + 2f, rowWidth, 1f), new Color(0.98f, 0.93f, 0.85f, 0.2f));
             y += 5f;
+            if (manner)
+            {
+                var note = new Rect(block.x + inset, y, rowWidth, actionHeight);
+                if (focusedChoice == topics || Hovered(note)) IslandUiArt.Fill(note, FocusInk);
+                choiceExit.alignment = TextAnchor.MiddleLeft;
+                if (GUI.Button(note, NoteManner, choiceExit))
+                {
+                    WriteManner();
+                    return -1f;
+                }
+                y += actionHeight;
+            }
             var evidence = new Rect(block.x + inset, y, rowWidth * 0.5f, actionHeight);
             var exit = new Rect(evidence.xMax, y, rowWidth * 0.5f, actionHeight);
-            if (focusedChoice == topics || Hovered(evidence))
+            if (focusedChoice == show || Hovered(evidence))
                 IslandUiArt.Fill(evidence, FocusInk);
-            if (focusedChoice == topics + 1 || Hovered(exit))
+            if (focusedChoice == show + 1 || Hovered(exit))
                 IslandUiArt.Fill(exit, FocusInk);
             choiceExit.alignment = TextAnchor.MiddleLeft;
             if (GUI.Button(evidence, "Mostrar algo", choiceExit))

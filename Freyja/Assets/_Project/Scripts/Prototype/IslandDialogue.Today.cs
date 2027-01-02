@@ -12,8 +12,9 @@ namespace Freyja.Prototype
             {
                 if (StoryDay > Campaign.LastDay) return null;
                 if (Cured(StoryDay)) return "Hoje ninguém morre.";
-                return StoryDay > 1 || Knows(EntryId.SunsetWarning) || Knows(EntryId.VillageBelief)
+                string goal = StoryDay > 1 || Knows(EntryId.SunsetWarning) || RulesKnown
                     ? "Impedir a morte de hoje, antes de o sol baixar." : "Descobrir o que há de errado aqui.";
+                return StoryDay > 1 || RulesKnown ? $"Dia {StoryDay} de {Campaign.LastDay}. {goal}" : goal;
             }
         }
 
@@ -23,6 +24,8 @@ namespace Freyja.Prototype
             DrawHeading("Hoje");
             notebookScroll = GUILayout.BeginScrollView(notebookScroll);
             if (DayGoal is string goal) GUILayout.Label(goal, paperBody);
+            if (RulesKnown && StoryDay <= Campaign.LastDay && !Cured(StoryDay))
+                GUILayout.Label("O lagarto rosa traz de volta quem acordou trocado. Na mão errada, ele foge.", paperMeta);
             GUILayout.Label("E entender o mistério da ilha.", paperMeta);
             List<string> steps = TodaySteps.Pick(PierObjective, leads.ConvertAll(lead => lead.Text));
             if (steps.Count > 0)

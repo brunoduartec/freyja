@@ -64,6 +64,8 @@ namespace Freyja.Prototype.Missions
             Open<IslandTouches>();
             Open<CompanionTasks>();
             Open<IslandNight>();
+            Open<FirstRules>();
+            Open<MemoryWalk>();
         }
 
         // A cena tem milhares de objetos: os nomes são lidos uma vez só, na primeira busca.

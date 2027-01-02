@@ -74,6 +74,18 @@ let room = null;    // o cenário da casa por dentro
 let quiet = 0;      // segundos andando sem achar nada novo
 let outings = [];   // suspeitos que saíram sozinhos agora
 
+// Como o dia passa: por ação ou pelo relógio. A escolha fica para a próxima partida.
+const PACES = [['acao', 'Por ação', 'Cada pergunta, busca ou tarefa gasta um pedaço do dia. Andar não gasta.'], ['corrido', 'Relógio corrido', 'O dia passa enquanto você anda, como na versão do Unity. Perguntar e ler não gastam.']];
+let pace = 'acao';
+try { if (localStorage.getItem('freyja3d-tempo') === 'corrido') pace = 'corrido'; } catch { /* sem armazenamento */ }
+function setPace(value) {
+  pace = value;
+  try { localStorage.setItem('freyja3d-tempo', value); } catch { /* sem armazenamento */ }
+  const box = $('pace');
+  box.replaceChildren(make('b', { textContent: 'Como o tempo passa' }), make('div', {}, ...PACES.map(([id, text]) => make('button', { ariaPressed: String(id === pace), textContent: text, onclick: () => setPace(id) }))),
+    make('small', { textContent: PACES.find(p => p[0] === pace)[2] }));
+}
+
 const store = {
   read() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } },
   write(value) { try { localStorage.setItem(KEY, JSON.stringify(value)); } catch { /* sem armazenamento: joga sem continuar depois */ } },
@@ -104,7 +116,7 @@ async function start(number, from = null) {
   dayNumber = number;
   // Começar pelo Dia 1 do menu esquece a ilha; jogar de novo ou seguir adiante mantém o que Nilo entendeu.
   if (!from && number === 1 && !again.asked) past = {};
-  game = new Game(data, { seed, saved: from?.game, ilha: past.ilha });
+  game = new Game(data, { seed, saved: from?.game, ilha: past.ilha, pace });
   news.clear();
   faces.clear();
   remains?.removeFromParent();
@@ -149,7 +161,7 @@ function opening() {
   sheet(DAYS[dayNumber], [
     make('p', { textContent: data.introduction }),
     make('p', { textContent: data.scenarios[0].opening }),
-    make('p', { className: 'note', textContent: 'Ande com o polegar esquerdo e gire a câmera arrastando no lado direito. No computador, use WASD ou setas, Shift para ir devagar e E para falar. Perguntar e examinar gastam a luz do dia, e ao pôr do sol alguém mata. Os objetos com losango podem ser pegos e virados na mão. O losango rosa mostra onde há uma pista a seguir, e tocar no objetivo dá uma dica. Quando um suspeito sair andando sozinho, siga de longe: isso não gasta luz.' }),
+    make('p', { className: 'note', textContent: `Ande com o polegar esquerdo e gire a câmera arrastando no lado direito. No computador, use WASD ou setas, Shift para ir devagar e E para falar. ${game.flows ? 'O dia passa enquanto você anda e para durante as conversas' : 'Perguntar e examinar gastam a luz do dia'}, e ao pôr do sol alguém mata. Os objetos com losango podem ser pegos e virados na mão. O losango rosa mostra onde há uma pista a seguir, e tocar no objetivo dá uma dica. Quando um suspeito sair andando sozinho, siga de longe${game.flows ? '' : ': isso não gasta luz'}.` }),
   ], make('button', { className: 'main', textContent: 'Começar o dia', onclick: closeSheet }));
 }
 
@@ -360,10 +372,9 @@ function pockets() {
 // Relógio, objetivo e pistas ----------------------------------------------
 function refresh() {
   const total = data.clock.actions, left = game.day.remaining;
-  const minutes = 8 * 60 + Math.round((total - left) / total * 600 / 5) * 5;
-  $('hour').textContent = `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, '0')}`;
+  showHour();
   $('light').firstElementChild.style.width = `${left / total * 100}%`;
-  $('left').textContent = hunt ? 'corra' : left === 1 ? '1 ação até o grito' : `${left} ações até o grito`;
+  $('left').textContent = hunt ? 'corra' : game.flows ? 'o sol se põe às 18h' : left === 1 ? '1 ação até o grito' : `${left} ações até o grito`;
   $('clock').className = hunt || left <= total * .3 ? 'late' : '';
   const { text, hint } = game.objective();
   leads = game.focus();
@@ -382,6 +393,10 @@ function refresh() {
   pockets();
   if (game.lizardOut() && !lizard.group.visible) lizard.appear(PLACES[LIZARD[data.caterpillar.location]]);
   if (game.holding) hold();
+}
+function showHour() {
+  const text = `${Math.floor(game.minutes / 60)}h${String(game.minutes % 60).padStart(2, '0')}`;
+  if ($('hour').textContent !== text) $('hour').textContent = text;
 }
 function goalText() {
   const early = game.morning();
@@ -434,7 +449,7 @@ function topics() {
   if (game.holding && talkTo.type === 'character') nodes.push(make('button', { className: 'row give', textContent: 'Entregar o lagarto', onclick: giving }));
   for (const topic of list) nodes.push(make('button', { className: `row${topic.done ? ' done' : ''}`, onclick: () => speak(topic.id) },
     make('span', { textContent: topic.show ? `Mostrar: ${topic.show}` : topic.title }),
-    make('small', { textContent: topic.done ? 'já ouvido' : topic.free ? 'sem custo' : '1 ação' })));
+    make('small', { textContent: topic.done ? 'já ouvido' : game.flows ? '' : topic.free ? 'sem custo' : '1 ação' })));
   if (!list.length) nodes.push(make('p', { className: 'note', textContent: 'Por enquanto não há o que perguntar aqui.' }));
   box.replaceChildren(...nodes);
   box.scrollTop = 0;
@@ -671,7 +686,7 @@ function giving() {
   const person = game.person(talkTo.id), name = game.first(person.id), picked = new Set();
   if (game.accused?.id === person.id) return sheet(`Entregar a ${name}?`, [
     make('p', { textContent: `Você desconfia de ${name} porque:` }), ...game.accused.evidence.map(id => card(game.evidence(id))),
-    make('p', { className: 'note', textContent: `Se não for ${name}, o lagarto foge e o dia perde ${data.clock.wrongDeliveryCost} ações.` }),
+    make('p', { className: 'note', textContent: `Se não for ${name}, o lagarto foge e o dia perde ${game.cost(data.clock.wrongDeliveryCost)}.` }),
   ], make('button', { className: 'main', textContent: 'Entregar o lagarto', onclick: () => deliverTo(person, game.accused.evidence) }));
   const about = game.clues().filter(c => c.about === name), nodes = about.map(clue => card(clue, { ariaPressed: 'false', onclick: () => {
     if (picked.has(clue.id)) picked.delete(clue.id);
@@ -680,7 +695,7 @@ function giving() {
   } }));
   sheet(`Entregar a ${name}?`, [
     make('p', { textContent: about.length ? `Por que ${name}? Marque até duas pistas, ou entregue por palpite.` : `Você não sabe nada de estranho sobre ${name}. Será um palpite.` }),
-    make('p', { className: 'note', textContent: `Se não for ${name}, o lagarto foge e o dia perde ${data.clock.wrongDeliveryCost} ações.` }), ...nodes,
+    make('p', { className: 'note', textContent: `Se não for ${name}, o lagarto foge e o dia perde ${game.cost(data.clock.wrongDeliveryCost)}.` }), ...nodes,
   ], make('button', { className: 'main', textContent: 'Entregar o lagarto', onclick: () => deliverTo(person, [...picked]) }));
 }
 function deliverTo(person, evidence) {
@@ -734,7 +749,7 @@ function depart() {
   // Quem ainda voltava da saída anterior continua o caminho, ou sai de novo com a mesma casa.
   outings = [...outings.filter(o => !who.includes(o.id)), ...who.map(id => new Outing(id, residents.get(id), OUTINGS[id].to, outings.find(o => o.id === id)?.home))];
   const names = who.map(id => game.person(id).name.split(' ')[0]);
-  toast(`${names.join(' e ')} ${names.length > 1 ? 'saíram andando, para lados diferentes' : 'saiu andando'}, sem dizer aonde. ${names.length > 1 ? 'Siga só uma pessoa, de longe' : 'Vá atrás, de longe'}: não gasta luz.`, 7000);
+  toast(`${names.join(' e ')} ${names.length > 1 ? 'saíram andando, para lados diferentes' : 'saiu andando'}, sem dizer aonde. ${names.length > 1 ? 'Siga só uma pessoa, de longe' : 'Vá atrás, de longe'}${game.flows ? '' : ': não gasta luz'}.`, 7000);
   refresh();
   return true;
 }
@@ -945,6 +960,8 @@ function finish() {
   const actions = [];
   if (dayNumber < 3) actions.push(make('button', { className: 'main', textContent: `Seguir para o Dia ${dayNumber + 1}`, onclick: () => again(dayNumber + 1) }));
   actions.push(make('button', { className: actions.length ? 'plain' : 'main', textContent: `Jogar o Dia ${dayNumber} com outro culpado`, onclick: () => again(dayNumber) }));
+  const other = PACES.find(p => p[0] !== game.pace);
+  actions.push(make('button', { className: 'plain', textContent: `Jogar o Dia ${dayNumber} com o tempo ${other[0] === 'acao' ? 'por ação' : 'de relógio corrido'}`, onclick: () => { setPace(other[0]); again(dayNumber); } }));
   const copy = make('button', { className: 'plain', textContent: 'Copiar registro da partida', onclick: async () => {
     try { await navigator.clipboard.writeText(game.report()); copy.textContent = 'Registro copiado'; } catch { copy.textContent = 'Este aparelho não deixou copiar'; }
   } });
@@ -952,6 +969,7 @@ function finish() {
   $('sheet').replaceChildren(make('div', { id: 'end' },
     make('h2', { textContent: game.ilha.done('saida') && dayNumber === 3 ? (cured ? 'Hoje ninguém morre, e você entendeu a ilha.' : 'Ninguém impediu, mas você entendeu a ilha.') : cured ? 'Hoje ninguém morre.' : 'Ninguém impediu.' }), make('p', { textContent: end.text }),
     make('p', { className: 'note', textContent: `${proof}${game.clues().length === 1 ? '1 pista reunida' : `${game.clues().length} pistas reunidas`}${erros}.` }),
+    make('p', { className: 'note', textContent: `Tempo ${game.flows ? 'de relógio corrido' : 'por ação'}: a partida levou ${Math.max(1, Math.round(game.played / 60))} min.` }),
     make('p', { className: 'note', textContent: `A ilha: ${game.ilha.summary().join(' ') || 'você ainda não perguntou o que aconteceu aqui.'}` }), ...actions, copy));
   $('sheet').hidden = false;
   keep();
@@ -967,7 +985,7 @@ function again(number) {
 async function record() {
   try {
     const db = await window.claude?.use?.('db');
-    await db?.doc(`sessoes/d${dayNumber}-${game.day.seed}`).set({ savedAt: new Date().toString(), who: data.possessed, ilha: [...game.ilha.solved], escolhas: game.choices, comparacoes: game.pairs.length, session: game.report() });
+    await db?.doc(`sessoes/d${dayNumber}-${game.day.seed}`).set({ savedAt: new Date().toString(), who: data.possessed, tempo: game.pace, segundos: Math.round(game.played), ilha: [...game.ilha.solved], escolhas: game.choices, comparacoes: game.pairs.length, session: game.report() });
   } catch { /* sem permissão: o botão de copiar continua valendo */ }
 }
 
@@ -1249,6 +1267,10 @@ function frame(now) {
   if (mode === 'walk') slow = slow * .97 + (dt > .04 ? .03 : 0);
   if (slow > .7 && level < 2) { level += 1; slow = 0; if (level === 1) { pixel = 2.3; resize(); } else world.sun.castShadow = false; }
   let speed = 0;
+  if (game && mode !== 'end' && mode !== 'title') game.played += dt;
+  if (game && mode === 'walk') {
+    if (!hunt && game.flows) { if (game.tick(dt)) { refresh(); keep(); dusk(); } else showHour(); }
+  }
   if (game && mode === 'walk') {
     const move = input();
     if (move.d) {
@@ -1326,6 +1348,7 @@ function menu() {
   $('days').replaceChildren(
     ...(from ? [button(`Continuar o Dia ${from.dia}`, 'de onde parou', true, () => start(from.dia, from).catch(fail))] : []),
     ...[1, 2, 3].map(n => button(DAYS[n], n === 1 && !from ? 'comece aqui' : '', n === 1 && !from, () => start(n).catch(fail))));
+  setPace(pace);
   $('load').hidden = $('bar').hidden = true;
 }
 async function boot(state) {

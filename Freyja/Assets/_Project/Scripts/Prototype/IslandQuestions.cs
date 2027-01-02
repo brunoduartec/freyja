@@ -60,7 +60,8 @@ namespace Freyja.Prototype
             ["RescueCount"] = new[] { "pe", "n32", "n33" },
             ["Aboard"] = new[] { "bordo" },
             ["LandingRule"] = new[] { "pe", "bordo" },
-            ["VillageBelief"] = new[] { "galo" },
+            ["VillageBelief"] = new[] { "galo", "lagarto" },
+            ["Regras"] = new[] { "galo", "lagarto" },
             ["C09"] = new[] { "galo" },
             ["M04_Data"] = new[] { "galo", "mulher" },
             ["M04_Registro"] = new[] { "mulher", "n30", "n31", "bordo" },
@@ -75,6 +76,9 @@ namespace Freyja.Prototype
             ["M06_Canal"] = new[] { "agua", "levada" },
             ["M06_Furos"] = new[] { "ninguem" },
             ["M06_Dalva"] = new[] { "seixas", "ninguem" },
+            ["passeio_1"] = new[] { "mulher", "lagarto" },
+            ["passeio_2"] = new[] { "agua" },
+            ["passeio_3"] = new[] { "mesa" },
             ["C16"] = new[] { "vila", "mesa" },
             ["C17"] = new[] { "vila", "mesa" }
         };
@@ -96,7 +100,7 @@ namespace Freyja.Prototype
             {
                 Id = "maura", Title = "Quem foi Maura?",
                 Truth = "Maura cuidava da água e da gente",
-                Records = new[] { "M03_Verso", "M04_Maura", "M04_Lagarto", "MauraPresente" },
+                Records = new[] { "passeio_1", "M03_Verso", "M04_Maura", "M04_Lagarto", "MauraPresente" },
                 Parts = new[]
                 {
                     new Part { Id = "maura-cuidado", Sentence = "Quem cuidava da água e da gente era {0}. No ombro dela dormia {1}.", Answers = new[] { "maura", "lagarto" } },
@@ -107,7 +111,7 @@ namespace Freyja.Prototype
             {
                 Id = "agua", Title = "O que fizeram com a água?",
                 Truth = "fecharam a água, e quem mandou não assinou",
-                Records = new[] { "M03_Papel", "M06_Boca", "M06_Canal", "M06_Ordem", "M06_Furos", "M06_Joaquim", "M06_Dalva" },
+                Records = new[] { "passeio_2", "M03_Papel", "M06_Boca", "M06_Canal", "M06_Ordem", "M06_Furos", "M06_Joaquim", "M06_Dalva" },
                 Parts = new[]
                 {
                     new Part { Id = "agua-ordem", Sentence = "Uma ordem mandou fechar {0} e riscou o nome de {1}.", Answers = new[] { "levada", "maura" }, When = "levada" },
@@ -118,7 +122,7 @@ namespace Freyja.Prototype
             {
                 Id = "fim", Title = "Como isso acaba?",
                 Truth = "isso acaba com a vila inteira à mesma mesa",
-                Records = new[] { "VillageBelief", "LizardCalms", "C16", "C17" },
+                Records = new[] { "Regras", "VillageBelief", "LizardCalms", "passeio_3", "C16", "C17" },
                 Parts = new[]
                 {
                     new Part { Id = "fim-mesa", Sentence = "Acaba quando {0} se sentar {1}, cada um com o que quis trazer.", Answers = new[] { "vila", "mesa" }, When = "mesa" }

@@ -12,10 +12,16 @@ namespace Freyja.Prototype
         internal const string BottleAfterRowing = "Garrafa+";
         private const string Bottle = "Garrafa", Lunch = "ivo-lunch", Fruit = "Fruta", Crowbar = "Pe_De_Cabra", Hat = "straw-hat", Rod = "Vara_De_Pesca",
             Order = "Ordem", Photos = "Foto", Receipt = "Papel_Dobrado", Crank = "Manivela", RoomKey = "Chave_Sala", CisternKey = "Chave_Cisterna",
-            Tape = "Gravador", Lighter = "Acendedor", Label = "Etiqueta", Earth = "Terra_Clara", Wedge = "Cunha";
+            Tape = "Gravador", Lighter = "Acendedor", Label = "Etiqueta", Earth = "Terra_Clara", Wedge = "Cunha", Parcel = Missions.FeastTies.Parcel;
 
         internal static readonly IReadOnlyDictionary<(string Item, string Who), string> Own = new Dictionary<(string, string), string>
         {
+            [(Parcel, "Nina Marçal")] = "Ainda tá com você? Leva! Banco do largo. Perto da lista. Não. Deixa. Cair.",
+            [(Parcel, "Bia Pires")] = "Não amassa, moço. É o nome dela que tá aí.",
+            [(Parcel, "Inês Costa")] = "Esse é pro banco do largo, olheira. Vai antes que eu peça de volta.",
+            [(Parcel, "Clara Faria")] = "Pode levar pro banco. Eu já me despedi dele. Duas vezes.",
+            [(Parcel, "Teresa Faria")] = "No banco do largo, meu bem. Dobrado, como está.",
+            [(Parcel, "Bento Nogueira")] = "Não tem preço, freguês. Olha eu dizendo isso. Leva pro banco do largo.",
             [(Bottle, "Vítor Gomes")] = "Manhã inteira remando. Isso não é errar caminho. … Guarda seco, marinheiro.",
             [(Bottle, "André Gomes")] = "Quem escreveu isso? Não, deixa. O que eu quis dizer foi: não mostra pro meu pai.",
             [(BottleAfterRowing, "André Gomes")] = "Então não fui só eu.",

@@ -58,7 +58,8 @@ namespace Freyja.Prototype
         private float volume;
         private string recipient;
         private string[] evidence;
-        private bool[] included;
+        // Na ordem em que foram marcadas: a terceira entra no lugar da mais antiga.
+        private readonly List<int> included = new();
         // Diz se as peças marcadas não convencem os amigos (spec 254).
         private Func<IReadOnlyList<int>, bool> doubts;
         private bool doubtful;
@@ -258,11 +259,11 @@ namespace Freyja.Prototype
 
             recipient = recipientName;
             evidence = new string[pieces?.Count ?? 0];
-            included = new bool[evidence.Length];
+            included.Clear();
             for (int i = 0; i < evidence.Length; i++)
             {
                 evidence[i] = pieces[i];
-                included[i] = decided;
+                if (decided) included.Add(i);
             }
             evidenceDecided = decided;
             doubts = unconvincing;
@@ -355,7 +356,7 @@ namespace Freyja.Prototype
             confirmDelivery = null;
             continueDay = null;
             evidence = null;
-            included = null;
+            included.Clear();
             doubts = null;
             doubtful = false;
             if (discussNotice && DiscussNotice(recapture)) return;
@@ -512,7 +513,8 @@ namespace Freyja.Prototype
             GUILayout.Label($"Entregar o lagarto a {recipient}?", heading);
             if (evidence.Length != 0)
             {
-                GUILayout.Label("Pistas que sustentam sua decisão", line);
+                GUILayout.Label(evidenceDecided ? "Pistas que sustentam sua decisão"
+                    : $"Escolha até duas pistas: uma coisa e uma fala ({included.Count} de {Accusations.Pieces})", line);
                 evidenceScroll = GUILayout.BeginScrollView(evidenceScroll);
                 for (int i = 0; i < evidence.Length; i++) DrawEvidence(i);
                 GUILayout.EndScrollView();
@@ -537,12 +539,12 @@ namespace Freyja.Prototype
                 return;
             }
             Rect row = GUILayoutUtility.GetRect(content, evidenceLine, GUILayout.ExpandWidth(true));
-            if (focus.Add(row, () => { included[piece] = !included[piece]; Reconsider(); })) IslandUiArt.Fill(row, Focus);
+            if (focus.Add(row, () => { Accusations.Toggle(included, piece); Reconsider(); })) IslandUiArt.Fill(row, Focus);
             GUI.Label(row, content, evidenceLine);
             var box = new Rect(row.x + 6, row.y + 7, 16, 16);
             IslandUiArt.Fill(box, Ivory);
             IslandUiArt.Fill(new Rect(box.x + 2, box.y + 2, 12, 12), new Color(Navy.r, Navy.g, Navy.b));
-            if (included[piece]) IslandUiArt.Fill(new Rect(box.x + 4, box.y + 4, 8, 8), Ivory);
+            if (included.Contains(piece)) IslandUiArt.Fill(new Rect(box.x + 4, box.y + 4, 8, 8), Ivory);
         }
 
         // Botão de largura inteira. No papel ele é mais claro que a página; no painel, mais claro que o azul.
@@ -560,13 +562,7 @@ namespace Freyja.Prototype
             GUI.Label(row, label, onPaper && !focused ? paperButtonLabel : buttonLabel);
         }
 
-        private List<int> Chosen()
-        {
-            var chosen = new List<int>();
-            for (int i = 0; i < included.Length; i++)
-                if (included[i]) chosen.Add(i);
-            return chosen;
-        }
+        private List<int> Chosen() => new(included);
 
         private void Reconsider() => doubtful = doubts != null && doubts(Chosen());
 
